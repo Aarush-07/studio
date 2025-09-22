@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Clock, Landmark, ShieldCheck } from "lucide-react";
+import { Clock, Landmark, ShieldCheck, Layers } from "lucide-react";
 
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
   <h2 className="font-headline text-3xl font-bold text-center md:text-4xl">{children}</h2>
@@ -24,6 +24,11 @@ const benefits = [
     icon: Landmark,
     title: "Access to All Schemes",
     description: "A single DBT-enabled account makes you eligible for benefits from over 300 government schemes without needing separate applications or accounts."
+  },
+  {
+    icon: Layers,
+    title: "Simplified Process",
+    description: "Once seeded, you don't need to provide bank details repeatedly. This simplifies future applications and reduces paperwork."
   }
 ];
 
@@ -34,7 +39,7 @@ export default function Benefits() {
       <SectionDescription>
         Having a DBT-enabled Aadhaar-seeded bank account is more than a requirement; it's your gateway to hassle-free financial support.
       </SectionDescription>
-      <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         {benefits.map((benefit, index) => (
           <Card key={index} className="text-center shadow-md hover:shadow-xl transition-shadow duration-300">
             <CardHeader className="items-center">
