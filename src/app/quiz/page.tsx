@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
@@ -77,6 +77,21 @@ export default function QuizPage() {
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
   const [showExplanation, setShowExplanation] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
+  const [windowSize, setWindowSize] = useState<{width: number | undefined, height: number | undefined}>({width: undefined, height: undefined});
+
+  useEffect(() => {
+    function handleResize() {
+      setWindowSize({
+        width: window.innerWidth,
+        height: window.innerHeight,
+      });
+    }
+    
+    window.addEventListener("resize", handleResize);
+    handleResize();
+    
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   const handleNext = () => {
     setShowExplanation(false);
@@ -121,7 +136,7 @@ export default function QuizPage() {
               <CardTitle className="font-headline text-3xl text-center">Aadhaar & DBT Quiz</CardTitle>
             </CardHeader>
             <CardContent>
-              {showConfetti && <Confetti width={window.innerWidth} height={window.innerHeight} />}
+              {showConfetti && windowSize.width && windowSize.height && <Confetti width={windowSize.width} height={windowSize.height} />}
               {showResult ? (
                 <div className="text-center">
                   <h3 className="text-2xl font-bold">Quiz Completed!</h3>
