@@ -1,10 +1,17 @@
+
 {
   "placeholderImages": [
     {
       "id": "hero-background",
-      "description": "A diverse group of students smiling and looking forward.",
-      "imageUrl": "https://picsum.photos/seed/students/1600/600",
-      "imageHint": "students education"
+      "description": "A diverse group of Indian students smiling and looking forward.",
+      "imageUrl": "https://picsum.photos/seed/indian-students/1600/900",
+      "imageHint": "indian students education"
+    },
+    {
+      "id": "quiz-cta",
+      "description": "A vibrant illustration of students participating in a quiz.",
+      "imageUrl": "https://picsum.photos/seed/quiz-illustration/800/600",
+      "imageHint": "quiz illustration"
     }
   ]
 }

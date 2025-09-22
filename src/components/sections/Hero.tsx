@@ -6,7 +6,7 @@ export default function Hero() {
   const heroImage = PlaceHolderImages.find(p => p.id === 'hero-background');
 
   return (
-    <section className="relative h-[50vh] min-h-[300px] w-full text-white">
+    <section className="relative h-[60vh] min-h-[400px] w-full text-white">
       {heroImage && (
         <Image
           src={heroImage.imageUrl}
@@ -25,9 +25,14 @@ export default function Hero() {
         <p className="mt-4 max-w-2xl text-lg text-slate-200 md:text-xl">
           Understand the key to timely financial aid: a DBT-enabled, Aadhaar-seeded bank account.
         </p>
-        <Button className="mt-8" size="lg" asChild>
-          <a href="#info-hub">Learn the Difference</a>
-        </Button>
+        <div className="mt-8 flex flex-wrap justify-center gap-4">
+          <Button size="lg" asChild>
+            <a href="#info-hub">Learn the Difference</a>
+          </Button>
+          <Button size="lg" variant="secondary" asChild>
+            <a href="/quiz">Take the Quiz</a>
+          </Button>
+        </div>
       </div>
     </section>
   );

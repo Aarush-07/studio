@@ -1,0 +1,99 @@
+
+'use client';
+
+import { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Download, QrCode } from 'lucide-react';
+
+const SectionTitle = ({ children }: { children: React.ReactNode }) => (
+  <h2 className="font-headline text-3xl font-bold text-center md:text-4xl">{children}</h2>
+);
+
+const SectionDescription = ({ children }: { children: React.ReactNode }) => (
+  <p className="mt-4 max-w-2xl mx-auto text-center text-lg text-muted-foreground">{children}</p>
+);
+
+export default function Resources() {
+  const [link, setLink] = useState('https://uidai.gov.in/en/my-aadhaar/check-aadhaar-bank-linking-status.html');
+  const [qrCodeUrl, setQrCodeUrl] = useState('');
+  
+  const generateQrCode = () => {
+    if (link) {
+      setQrCodeUrl(`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(link)}`);
+    }
+  };
+  
+  // Generate QR for the default link on initial render
+  useState(() => {
+     generateQrCode();
+  });
+
+
+  return (
+    <section id="resources" className="w-full">
+      <SectionTitle>Resources & Tools</SectionTitle>
+      <SectionDescription>
+        Generate QR codes for important links or download informational materials to share.
+      </SectionDescription>
+      <div className="mt-12 grid gap-8 md:grid-cols-2">
+        <Card className="shadow-md">
+            <CardHeader>
+                <CardTitle className="font-headline flex items-center gap-3">
+                    <QrCode className="h-6 w-6" />
+                    QR Code Generator
+                </CardTitle>
+            </CardHeader>
+            <CardContent>
+                <p className="text-muted-foreground mb-4">
+                    Create a QR code for any link to easily share digital resources. Default link checks Aadhaar-bank seeding status.
+                </p>
+                <div className="flex gap-2">
+                    <Input 
+                        value={link}
+                        onChange={(e) => setLink(e.target.value)}
+                        placeholder="Enter URL"
+                    />
+                    <Button onClick={generateQrCode}>Generate</Button>
+                </div>
+                {qrCodeUrl && (
+                    <div className="mt-6 flex flex-col items-center">
+                        <img src={qrCodeUrl} alt="Generated QR Code" className="border-4 border-card-foreground p-1 rounded-lg" />
+                         <Button variant="outline" size="sm" asChild className="mt-4">
+                           <a href={qrCodeUrl} download="aadhaar-resource-qr.png">
+                               <Download className="mr-2 h-4 w-4" />
+                               Download QR
+                           </a>
+                         </Button>
+                    </div>
+                )}
+            </CardContent>
+        </Card>
+        <Card className="shadow-md">
+            <CardHeader>
+                <CardTitle className="font-headline flex items-center gap-3">
+                    <Download className="h-6 w-6" />
+                    Awareness Materials
+                </CardTitle>
+            </CardHeader>
+            <CardContent>
+                <p className="text-muted-foreground mb-4">
+                    Download printable posters and pamphlets to spread awareness in your community or institution.
+                </p>
+                <div className="space-y-4">
+                    <Button className="w-full" disabled>
+                        <Download className="mr-2 h-4 w-4" />
+                        Download Poster (Coming Soon)
+                    </Button>
+                     <Button className="w-full" disabled>
+                        <Download className="mr-2 h-4 w-4" />
+                        Download Pamphlet (Coming Soon)
+                    </Button>
+                </div>
+            </CardContent>
+        </Card>
+      </div>
+    </section>
+  );
+}
