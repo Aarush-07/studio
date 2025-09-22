@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Download, QrCode } from 'lucide-react';
+import Link from 'next/link';
 
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
   <h2 className="font-headline text-3xl font-bold text-center md:text-4xl">{children}</h2>
@@ -82,13 +83,17 @@ export default function Resources() {
                     Download printable posters and pamphlets to spread awareness in your community or institution.
                 </p>
                 <div className="space-y-4">
-                    <Button className="w-full" disabled>
+                    <Button className="w-full" asChild>
+                      <Link href="/poster" target="_blank">
                         <Download className="mr-2 h-4 w-4" />
-                        Download Poster (Coming Soon)
+                        Download Poster
+                      </Link>
                     </Button>
-                     <Button className="w-full" disabled>
-                        <Download className="mr-2 h-4 w-4" />
-                        Download Pamphlet (Coming Soon)
+                     <Button className="w-full" asChild>
+                        <Link href="/pamphlet" target="_blank">
+                          <Download className="mr-2 h-4 w-4" />
+                          Download Pamphlet
+                        </Link>
                     </Button>
                 </div>
             </CardContent>
