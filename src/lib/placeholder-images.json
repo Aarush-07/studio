@@ -1,3 +1,10 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-background",
+      "description": "A diverse group of students smiling and looking forward.",
+      "imageUrl": "https://picsum.photos/seed/students/1600/600",
+      "imageHint": "students education"
+    }
+  ]
 }
