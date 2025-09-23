@@ -1,16 +1,15 @@
-
 {
   "placeholderImages": [
     {
       "id": "hero-background",
-      "description": "A diverse group of Indian students smiling and looking forward.",
-      "imageUrl": "https://picsum.photos/seed/indian-students/1600/900",
-      "imageHint": "indian students education"
+      "description": "A grand university building, representing education and scholarships.",
+      "imageUrl": "https://images.unsplash.com/photo-1606761568499-6d2451b23c66?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx1bml2ZXJzaXR5JTIwY2FtcHVzfGVufDB8fHx8MTc1ODU4ODM4OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "university campus"
     },
     {
       "id": "quiz-cta",
       "description": "A vibrant illustration of students participating in a quiz.",
-      "imageUrl": "https://picsum.photos/seed/quiz-illustration/800/600",
+      "imageUrl": "https://images.unsplash.com/photo-1751713971874-6c384101a5ef?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxxdWl6JTIwaWxsdXN0cmF0aW9ufGVufDB8fHx8MTc1ODYwMjUzMHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "quiz illustration"
     }
   ]
