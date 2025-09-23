@@ -1,3 +1,6 @@
+
+'use client';
+
 import AiAssistant from '@/components/sections/AiAssistant';
 import Benefits from '@/components/sections/Benefits';
 import Faq from '@/components/sections/Faq';

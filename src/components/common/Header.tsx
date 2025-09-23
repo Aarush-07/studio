@@ -1,25 +1,57 @@
 import Link from 'next/link';
 import AppIcon from '@/app/icon';
 import { Button } from '@/components/ui/button';
-import { Menu } from 'lucide-react';
+import { Menu, Globe } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { useLanguage } from '@/hooks/use-language';
+import { content } from '@/lib/language-content';
 
-const NavLinks = ({ className }: { className?: string }) => (
-  <nav className={className}>
-    <Link href="/" className="text-sm font-medium hover:underline underline-offset-4">
-      Home
-    </Link>
-    <Link href="/quiz" className="text-sm font-medium hover:underline underline-offset-4">
-      Quiz
-    </Link>
-    <Link href="#resources" className="text-sm font-medium hover:underline underline-offset-4">
-      Resources
-    </Link>
-    <Link href="#faq" className="text-sm font-medium hover:underline underline-offset-4">
-      FAQ
-    </Link>
-  </nav>
-);
+const NavLinks = ({ className }: { className?: string }) => {
+  const { language } = useLanguage();
+  return (
+    <nav className={className}>
+      <Link href="/" className="text-sm font-medium hover:underline underline-offset-4">
+        {content[language].home}
+      </Link>
+      <Link href="/quiz" className="text-sm font-medium hover:underline underline-offset-4">
+        {content[language].quiz}
+      </Link>
+      <Link href="/#resources" className="text-sm font-medium hover:underline underline-offset-4">
+        {content[language].resources}
+      </Link>
+      <Link href="/#faq" className="text-sm font-medium hover:underline underline-offset-4">
+        {content[language].faq}
+      </Link>
+    </nav>
+  );
+};
+
+const LanguageSwitcher = () => {
+  const { setLanguage } = useLanguage();
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" size="icon">
+          <Globe className="h-5 w-5" />
+          <span className="sr-only">Change language</span>
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem onClick={() => setLanguage('en')}>English</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setLanguage('hi')}>हिन्दी (Hindi)</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setLanguage('ta')}>தமிழ் (Tamil)</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setLanguage('ml')}>മലയാളം (Malayalam)</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+};
 
 export default function Header() {
   return (
@@ -31,9 +63,10 @@ export default function Header() {
             AadhaarAware
           </span>
         </Link>
-        <div className="flex flex-1 items-center justify-end">
-           <NavLinks className="hidden md:flex items-center space-x-6" />
-           <Sheet>
+        <div className="flex flex-1 items-center justify-end space-x-2">
+          <NavLinks className="hidden md:flex items-center space-x-6" />
+          <LanguageSwitcher />
+          <Sheet>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="md:hidden">
                 <Menu />
