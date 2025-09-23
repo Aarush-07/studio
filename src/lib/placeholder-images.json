@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "hero-background",
-      "description": "An official government building in India, representing government scholarships.",
-      "imageUrl": "https://images.unsplash.com/photo-1628870882449-51989b4703a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBnb3Zlcm5tZW50JTIwYnVpbGRpbmd8ZW58MHx8fHwxNzU4NjE4NDU1fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "government building"
+      "description": "A professional and formal abstract gradient background.",
+      "imageUrl": "https://images.unsplash.com/photo-1557682250-33bd709cbe85?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxhYnN0cmFjdCUyMGJsdWUlMjBncmFkaWVudHxlbnwwfHx8fDE3NTg5NzM5ODZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract gradient"
     },
     {
       "id": "quiz-cta",
