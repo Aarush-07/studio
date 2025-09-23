@@ -1,5 +1,10 @@
+
+'use client';
+
 import { Card } from "@/components/ui/card";
 import { Building, FileText, PartyPopper, Send } from "lucide-react";
+import { useLanguage } from '@/hooks/use-language';
+import { content } from '@/lib/language-content';
 
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
   <h2 className="font-headline text-3xl font-bold text-center md:text-4xl">{children}</h2>
@@ -9,35 +14,38 @@ const SectionDescription = ({ children }: { children: React.ReactNode }) => (
   <p className="mt-4 max-w-2xl mx-auto text-center text-lg text-muted-foreground">{children}</p>
 );
 
-const steps = [
-  {
-    icon: Building,
-    title: "Visit Your Bank Branch",
-    description: "Go to the bank branch where you have your account. You cannot do this online.",
-  },
-  {
-    icon: FileText,
-    title: "Fill the Seeding Form",
-    description: "Ask for the 'Aadhaar Seeding and DBT Consent Form'. Fill it out carefully.",
-  },
-  {
-    icon: Send,
-    title: "Submit with Aadhaar Copy",
-    description: "Attach a self-attested copy of your Aadhaar card and submit it to the bank official.",
-  },
-  {
-    icon: PartyPopper,
-    title: "Confirmation",
-    description: "Your bank will process the request in a few days. You can check the status on the UIDAI website.",
-  },
-];
-
 export default function StepByStepGuide() {
+  const { language } = useLanguage();
+  const langContent = content[language];
+
+  const steps = [
+    {
+      icon: Building,
+      title: langContent.step1Title,
+      description: langContent.step1Description,
+    },
+    {
+      icon: FileText,
+      title: langContent.step2Title,
+      description: langContent.step2Description,
+    },
+    {
+      icon: Send,
+      title: langContent.step3Title,
+      description: langContent.step3Description,
+    },
+    {
+      icon: PartyPopper,
+      title: langContent.step4Title,
+      description: langContent.step4Description,
+    },
+  ];
+
   return (
     <section id="guide" className="w-full">
-      <SectionTitle>How to Get It Done</SectionTitle>
+      <SectionTitle>{langContent.guideTitle}</SectionTitle>
       <SectionDescription>
-        Follow these four simple steps to make your bank account ready for scholarships. It's a one-time process with long-term benefits.
+        {langContent.guideDescription}
       </SectionDescription>
       <div className="relative mt-12">
         <div

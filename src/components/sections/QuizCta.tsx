@@ -1,7 +1,12 @@
+
+'use client';
+
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { useLanguage } from '@/hooks/use-language';
+import { content } from '@/lib/language-content';
 
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
   <h2 className="font-headline text-3xl font-bold text-center md:text-4xl">{children}</h2>
@@ -12,22 +17,25 @@ const SectionDescription = ({ children }: { children: React.ReactNode }) => (
 );
 
 export default function QuizCta() {
+  const { language } = useLanguage();
+  const langContent = content[language];
+
   return (
     <section id="quiz-cta" className="w-full">
-        <SectionTitle>Test Your Knowledge</SectionTitle>
+        <SectionTitle>{langContent.quizCtaTitle}</SectionTitle>
         <SectionDescription>
-            Think you know all about Aadhaar seeding and DBT? Take our quick, gamified quiz to find out and solidify your understanding.
+            {langContent.quizCtaDescription}
         </SectionDescription>
         <div className="mt-12 max-w-4xl mx-auto">
             <Card className="overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
                 <div className="p-8 text-center">
-                    <h3 className="font-headline text-2xl font-bold">Are You AadhaarAware?</h3>
+                    <h3 className="font-headline text-2xl font-bold">{langContent.quizCtaCardTitle}</h3>
                     <p className="mt-2 text-muted-foreground">
-                        Take our fun 5-question quiz to check how well you understand the process. It's a great way to learn!
+                        {langContent.quizCtaCardDescription}
                     </p>
                     <Button asChild className="mt-6">
                         <Link href="/quiz">
-                            Start Quiz
+                            {langContent.quizCtaButton}
                             <ArrowRight className="ml-2 h-4 w-4" />
                         </Link>
                     </Button>

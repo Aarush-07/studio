@@ -1,14 +1,20 @@
+
+'use client';
+
 import Link from 'next/link';
 import { ExternalLink } from 'lucide-react';
+import { useLanguage } from '@/hooks/use-language';
+import { content } from '@/lib/language-content';
 
 export default function Footer() {
+  const { language } = useLanguage();
+  const langContent = content[language];
+
   return (
     <footer className="border-t">
       <div className="container py-8 text-center text-sm text-muted-foreground">
         <p className="max-w-3xl mx-auto">
-          This is an informational tool created to raise awareness. For official
-          procedures and information, please consult your bank, educational
-          institution, and official government websites.
+          {langContent.footerDisclaimer}
         </p>
         <Link
           href="https://dbtbharat.gov.in/"
@@ -16,11 +22,11 @@ export default function Footer() {
           rel="noopener noreferrer"
           className="mt-4 inline-flex items-center font-semibold text-primary hover:underline"
         >
-          Visit Official DBT Bharat Portal
+          {langContent.footerDbtLink}
           <ExternalLink className="ml-2 h-4 w-4" />
         </Link>
         <p className="mt-4">
-          © {new Date().getFullYear()} AadhaarAware. All rights reserved.
+          {langContent.footerCopyright}
         </p>
       </div>
     </footer>

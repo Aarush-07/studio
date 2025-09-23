@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useRef, useEffect } from "react";
@@ -5,6 +6,8 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { askAssistant } from "@/app/actions";
+import { useLanguage } from '@/hooks/use-language';
+import { content } from '@/lib/language-content';
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem } from "@/components/ui/form";
@@ -26,15 +29,21 @@ type Message = {
 };
 
 export default function AiAssistant() {
+  const { language } = useLanguage();
+  const langContent = content[language];
+  
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
-      content:
-        "Hello! I'm an AI assistant. Ask me anything about Aadhaar linking, DBT, and scholarships.",
+      content: langContent.aiAssistantWelcome,
     },
   ]);
   const { toast } = useToast();
   const scrollAreaRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setMessages([{ role: "assistant", content: langContent.aiAssistantWelcome }]);
+  }, [language, langContent.aiAssistantWelcome]);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -94,15 +103,15 @@ export default function AiAssistant() {
 
   return (
     <section id="ai-assistant" className="w-full">
-        <h2 className="font-headline text-3xl font-bold text-center md:text-4xl">Still Have Questions?</h2>
+        <h2 className="font-headline text-3xl font-bold text-center md:text-4xl">{langContent.aiAssistantTitle}</h2>
         <p className="mt-4 max-w-2xl mx-auto text-center text-lg text-muted-foreground">
-        Use our AI-powered assistant to get instant answers to your specific queries.
-      </p>
+          {langContent.aiAssistantDescription}
+        </p>
       <div className="mt-12 max-w-3xl mx-auto">
         <Card className="shadow-lg">
           <CardHeader>
             <CardTitle className="font-headline text-2xl">
-              AadhaarAware Assistant
+              {langContent.aiAssistantCardTitle}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -166,7 +175,7 @@ export default function AiAssistant() {
                         <FormItem className="flex-1">
                           <FormControl>
                             <Input
-                              placeholder="e.g., How to check my seeding status?"
+                              placeholder={langContent.aiAssistantPlaceholder}
                               {...field}
                               disabled={isLoading}
                               autoComplete="off"

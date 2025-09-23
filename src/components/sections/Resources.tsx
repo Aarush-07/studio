@@ -1,12 +1,14 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Download, QrCode } from 'lucide-react';
 import Link from 'next/link';
+import { useLanguage } from '@/hooks/use-language';
+import { content } from '@/lib/language-content';
 
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
   <h2 className="font-headline text-3xl font-bold text-center md:text-4xl">{children}</h2>
@@ -19,6 +21,8 @@ const SectionDescription = ({ children }: { children: React.ReactNode }) => (
 export default function Resources() {
   const [link, setLink] = useState('https://uidai.gov.in/en/my-aadhaar/check-aadhaar-bank-linking-status.html');
   const [qrCodeUrl, setQrCodeUrl] = useState('');
+  const { language } = useLanguage();
+  const langContent = content[language];
   
   const generateQrCode = () => {
     if (link) {
@@ -26,29 +30,28 @@ export default function Resources() {
     }
   };
   
-  // Generate QR for the default link on initial render
-  useState(() => {
+  useEffect(() => {
      generateQrCode();
-  });
+  }, [link]);
 
 
   return (
     <section id="resources" className="w-full">
-      <SectionTitle>Resources & Tools</SectionTitle>
+      <SectionTitle>{langContent.resourcesTitle}</SectionTitle>
       <SectionDescription>
-        Generate QR codes for important links or download informational materials to share.
+        {langContent.resourcesDescription}
       </SectionDescription>
       <div className="mt-12 grid gap-8 md:grid-cols-2">
         <Card className="shadow-md">
             <CardHeader>
                 <CardTitle className="font-headline flex items-center gap-3">
                     <QrCode className="h-6 w-6" />
-                    QR Code Generator
+                    {langContent.qrGeneratorTitle}
                 </CardTitle>
             </CardHeader>
             <CardContent>
                 <p className="text-muted-foreground mb-4">
-                    Create a QR code for any link to easily share digital resources. Default link checks Aadhaar-bank seeding status.
+                    {langContent.qrGeneratorDescription}
                 </p>
                 <div className="flex gap-2">
                     <Input 
@@ -56,7 +59,7 @@ export default function Resources() {
                         onChange={(e) => setLink(e.target.value)}
                         placeholder="Enter URL"
                     />
-                    <Button onClick={generateQrCode}>Generate</Button>
+                    <Button onClick={generateQrCode}>{langContent.qrGeneratorButton}</Button>
                 </div>
                 {qrCodeUrl && (
                     <div className="mt-6 flex flex-col items-center">
@@ -64,7 +67,7 @@ export default function Resources() {
                          <Button variant="outline" size="sm" asChild className="mt-4">
                            <a href={qrCodeUrl} download="aadhaar-resource-qr.png">
                                <Download className="mr-2 h-4 w-4" />
-                               Download QR
+                               {langContent.qrDownloadButton}
                            </a>
                          </Button>
                     </div>
@@ -75,24 +78,24 @@ export default function Resources() {
             <CardHeader>
                 <CardTitle className="font-headline flex items-center gap-3">
                     <Download className="h-6 w-6" />
-                    Awareness Materials
+                    {langContent.awarenessMaterialsTitle}
                 </CardTitle>
             </CardHeader>
             <CardContent>
                 <p className="text-muted-foreground mb-4">
-                    Download printable posters and pamphlets to spread awareness in your community or institution.
+                    {langContent.awarenessMaterialsDescription}
                 </p>
                 <div className="space-y-4">
                     <Button className="w-full" asChild>
                       <Link href="/poster" target="_blank">
                         <Download className="mr-2 h-4 w-4" />
-                        Download Poster
+                        {langContent.downloadPosterButton}
                       </Link>
                     </Button>
                      <Button className="w-full" asChild>
                         <Link href="/pamphlet" target="_blank">
                           <Download className="mr-2 h-4 w-4" />
-                          Download Pamphlet
+                          {langContent.downloadPamphletButton}
                         </Link>
                     </Button>
                 </div>

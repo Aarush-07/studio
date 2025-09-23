@@ -1,5 +1,10 @@
+
+'use client';
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CheckCircle, XCircle } from "lucide-react";
+import { useLanguage } from '@/hooks/use-language';
+import { content } from '@/lib/language-content';
 
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
   <h2 className="font-headline text-3xl font-bold text-center md:text-4xl">{children}</h2>
@@ -20,30 +25,32 @@ const Feature = ({ icon, text, isSupported }: { icon: React.ElementType, text: s
   </li>
 );
 
-
 export default function InformationHub() {
+  const { language } = useLanguage();
+  const langContent = content[language];
+
   return (
     <section id="info-hub" className="w-full">
-      <SectionTitle>Aadhaar Linked vs. Aadhaar Seeded (DBT-Enabled)</SectionTitle>
+      <SectionTitle>{langContent.infoHubTitle}</SectionTitle>
       <SectionDescription>
-        It's crucial to understand the difference. While both are important, only one ensures you receive scholarship funds directly and on time.
+        {langContent.infoHubDescription}
       </SectionDescription>
       <div className="mt-12 grid gap-8 md:grid-cols-2">
         <Card className="shadow-lg">
           <CardHeader>
             <CardTitle className="font-headline flex items-center gap-3 text-2xl">
               <XCircle className="h-8 w-8 text-red-500" />
-              Aadhaar-Linked Account
+              {langContent.linkedAccountTitle}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <p className="text-muted-foreground">
-              Your Aadhaar number is linked for identity verification (e-KYC) purposes only. It doesn't mean your account can receive government benefits.
+              {langContent.linkedAccountDescription}
             </p>
             <ul className="space-y-3">
-              <Feature icon={CheckCircle} text="Used for E-KYC and identity proof." isSupported={true} />
-              <Feature icon={XCircle} text="Cannot receive Direct Benefit Transfer (DBT) payments." isSupported={false} />
-              <Feature icon={XCircle} text="Scholarship funds will be blocked or fail." isSupported={false} />
+              <Feature icon={CheckCircle} text={langContent.linkedFeature1} isSupported={true} />
+              <Feature icon={XCircle} text={langContent.linkedFeature2} isSupported={false} />
+              <Feature icon={XCircle} text={langContent.linkedFeature3} isSupported={false} />
             </ul>
           </CardContent>
         </Card>
@@ -51,17 +58,17 @@ export default function InformationHub() {
           <CardHeader>
             <CardTitle className="font-headline flex items-center gap-3 text-2xl text-primary">
               <CheckCircle className="h-8 w-8" />
-              DBT-Enabled Aadhaar-Seeded Account
+              {langContent.seededAccountTitle}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <p className="text-muted-foreground">
-              Your Aadhaar is mapped to this specific bank account through NPCI, making it the destination for all government subsidies and benefits.
+              {langContent.seededAccountDescription}
             </p>
             <ul className="space-y-3">
-              <Feature icon={CheckCircle} text="The designated account for all DBT payments." isSupported={true} />
-              <Feature icon={CheckCircle} text="Ensures timely receipt of scholarship funds." isSupported={true} />
-              <Feature icon={CheckCircle} text="This is MANDATORY for all scholarship schemes." isSupported={true} />
+              <Feature icon={CheckCircle} text={langContent.seededFeature1} isSupported={true} />
+              <Feature icon={CheckCircle} text={langContent.seededFeature2} isSupported={true} />
+              <Feature icon={CheckCircle} text={langContent.seededFeature3} isSupported={true} />
             </ul>
           </CardContent>
         </Card>
