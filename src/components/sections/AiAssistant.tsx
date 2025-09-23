@@ -75,7 +75,7 @@ export default function AiAssistant() {
     ]);
     form.reset();
 
-    const result = await askAssistant(userInput);
+    const result = await askAssistant(userInput, language);
 
     if (result.success && result.answer) {
       setMessages((prev) => {

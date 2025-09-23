@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -13,6 +14,7 @@ import {z} from 'genkit';
 
 const AadhaarDBTAssistantInputSchema = z.object({
   query: z.string().describe('The user query about Aadhaar linking or DBT.'),
+  language: z.string().describe('The language to respond in (e.g., "English", "Hindi", "Tamil", "Malayalam").'),
 });
 export type AadhaarDBTAssistantInput = z.infer<typeof AadhaarDBTAssistantInputSchema>;
 
@@ -30,6 +32,8 @@ const prompt = ai.definePrompt({
   input: {schema: AadhaarDBTAssistantInputSchema},
   output: {schema: AadhaarDBTAssistantOutputSchema},
   prompt: `You are an AI assistant that answers questions about Aadhaar linking and Direct Benefit Transfer (DBT).
+
+  You MUST respond in the following language: {{language}}.
 
   Use chain of thought reasoning to break down complex questions into simpler steps.
 
