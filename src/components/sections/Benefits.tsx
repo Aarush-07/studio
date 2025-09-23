@@ -39,6 +39,19 @@ export default function Benefits() {
       <SectionDescription>
         Having a DBT-enabled Aadhaar-seeded bank account is more than a requirement; it's your gateway to hassle-free financial support.
       </SectionDescription>
+      <div className="mt-12 max-w-3xl mx-auto">
+        <div className="aspect-w-16 aspect-h-9 overflow-hidden rounded-lg shadow-xl">
+          <iframe 
+            className="w-full h-full"
+            src="https://www.youtube.com/embed/FcIAI3clCTs" 
+            title="YouTube video player" 
+            frameBorder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+            referrerPolicy="strict-origin-when-cross-origin" 
+            allowFullScreen>
+          </iframe>
+        </div>
+      </div>
       <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         {benefits.map((benefit, index) => (
           <Card key={index} className="text-center shadow-md hover:shadow-xl transition-shadow duration-300">
