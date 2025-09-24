@@ -11,7 +11,7 @@ export const content: Record<Language, any> = {
     heroTitle: 'Secure Your Scholarship',
     heroSubtitle: 'Understand the key to timely financial aid: a DBT-enabled, Aadhaar-seeded bank account.',
     learnButton: 'Learn the Difference',
-    checkEligibilityButton: 'Check Eligibility',
+    checkEligibilityButton: 'Explore AI Tools',
     // Information Hub
     infoHubTitle: 'Aadhaar Linked vs. Aadhaar Seeded (DBT-Enabled)',
     infoHubDescription: "It's crucial to understand the difference. While both are important, only one ensures you receive scholarship funds directly and on time.",
@@ -160,7 +160,7 @@ export const content: Record<Language, any> = {
     heroTitle: 'अपनी छात्रवृत्ति सुरक्षित करें',
     heroSubtitle: 'समय पर वित्तीय सहायता की कुंजी को समझें: एक डीबीटी-सक्षम, आधार-वरीयता प्राप्त बैंक खाता।',
     learnButton: 'अंतर जानें',
-    checkEligibilityButton: 'पात्रता जांचें',
+    checkEligibilityButton: 'एआई उपकरण एक्सप्लोर करें',
     // Information Hub
     infoHubTitle: 'आधार लिंक्ड बनाम आधार सीडेड (डीबीटी-सक्षम)',
     infoHubDescription: "अंतर को समझना महत्वपूर्ण है। जबकि दोनों महत्वपूर्ण हैं, केवल एक यह सुनिश्चित करता है कि आपको छात्रवृत्ति निधि सीधे और समय पर प्राप्त हो।",
@@ -221,7 +221,7 @@ export const content: Record<Language, any> = {
     qrGeneratorButton: 'उत्पन्न करें',
     qrDownloadButton: 'क्यूआर डाउनलोड करें',
     awarenessMaterialsTitle: 'जागरूकता सामग्री',
-    awarenessMaterialsDescription: 'अपने समुदाय या संस्थान में जागरूकता फैलाने के लिए प्रिंट करने योग्य पोस्टर और पैम्फलेट डाउनलोड करें।',
+    awarenessMaterialsDescription: 'अपने समुदाय या संस्थान में जागरूकता फैलाने के لیے प्रिंट करने योग्य पोस्टर और पैम्फलेट डाउनलोड करें।',
     downloadPosterButton: 'पोस्टर देखें',
     downloadPamphletButton: 'पैम्फलेट देखें',
     officialLinksTitle: 'आधिकारिक लिंक',
@@ -309,7 +309,7 @@ export const content: Record<Language, any> = {
     heroTitle: 'உங்கள் உதவித்தொகையைப் பாதுகாக்கவும்',
     heroSubtitle: 'சரியான நேரத்தில் நிதி உதவி பெறுவதற்கான திறவுகோலைப் புரிந்து கொள்ளுங்கள்: ஒரு டிபிடி-இயக்கப்பட்ட, ஆதார்-விதைக்கப்பட்ட வங்கி கணக்கு.',
     learnButton: 'வித்தியாசத்தை அறியுங்கள்',
-    checkEligibilityButton: 'தகுதியைச் சரிபார்க்கவும்',
+    checkEligibilityButton: 'AI கருவிகளை ஆராயுங்கள்',
     // Information Hub
     infoHubTitle: 'ஆதார் இணைக்கப்பட்டது மற்றும் ஆதார் விதைக்கப்பட்டது (டிபிடி-இயக்கப்பட்டது)',
     infoHubDescription: "வித்தியாசத்தைப் புரிந்துகொள்வது முக்கியம். இரண்டும் முக்கியமானவை என்றாலும், ஒன்று மட்டுமே உங்கள் கல்வி உதவித்தொகையை நேரடியாகவும் சரியான நேரத்திலும் பெறுவதை உறுதி செய்கிறது.",
@@ -458,7 +458,7 @@ export const content: Record<Language, any> = {
     heroTitle: 'നിങ്ങളുടെ സ്കോളർഷിപ്പ് സുരക്ഷിതമാക്കുക',
     heroSubtitle: 'സമയബന്ധിതമായ സാമ്പത്തിക സഹായത്തിനുള്ള താക്കോൽ മനസ്സിലാക്കുക: ഒരു ഡിബിടി-പ്രാപ്‌തമാക്കിയ, ആധാർ-വിത്ത് ചെയ്ത ബാങ്ക് അക്കൗണ്ട്.',
     learnButton: 'വ്യത്യാസം പഠിക്കുക',
-    checkEligibilityButton: 'യോഗ്യത പരിശോധിക്കുക',
+    checkEligibilityButton: 'AI ടൂളുകൾ പര്യവേക്ഷണം ചെയ്യുക',
     // Information Hub
     infoHubTitle: 'ആധാർ ലിങ്ക് ചെയ്തതും ആധാർ സീഡ് ചെയ്തതും (ഡിബിടി-പ്രാപ്തമാക്കിയത്)',
     infoHubDescription: "വ്യത്യാസം മനസ്സിലാക്കേണ്ടത് പ്രധാനമാണ്. രണ്ടും പ്രധാനമാണെങ്കിലും, ഒന്ന് മാത്രം നിങ്ങളുടെ സ്കോളർഷിപ്പ് ഫണ്ടുകൾ നേരിട്ടും സമയബന്ധിതമായും ലഭിക്കുന്നുവെന്ന് ഉറപ്പാക്കുന്നു.",

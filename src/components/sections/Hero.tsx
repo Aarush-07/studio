@@ -7,7 +7,6 @@ import { useLanguage } from '@/hooks/use-language';
 import { content } from '@/lib/language-content';
 import { Sparkles } from 'lucide-react';
 import { handleScrollTo } from '@/components/common/Header';
-import Link from 'next/link';
 
 export default function Hero() {
   const heroImage = PlaceHolderImages.find(p => p.id === 'hero-background');
