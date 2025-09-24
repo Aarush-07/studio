@@ -36,9 +36,6 @@ const NavLinks = ({ className, onLinkClick }: { className?: string; onLinkClick?
       <Link href="/" onClick={(e) => handleLinkClick(e, '/')} className="text-sm font-medium hover:underline underline-offset-4">
         {content[language].home}
       </Link>
-      <Link href="/quiz" onClick={(e) => handleLinkClick(e, '/quiz')} className="text-sm font-medium hover:underline underline-offset-4">
-        {content[language].quiz}
-      </Link>
       <Link href="/#resources" onClick={(e) => handleLinkClick(e, '/#resources')} className="text-sm font-medium hover:underline underline-offset-4">
         {content[language].resources}
       </Link>

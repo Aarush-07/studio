@@ -10,7 +10,6 @@ import StepByStepGuide from '@/components/sections/StepByStepGuide';
 import Header from '@/components/common/Header';
 import Footer from '@/components/common/Footer';
 import Resources from '@/components/sections/Resources';
-import QuizCta from '@/components/sections/QuizCta';
 
 export default function Home() {
   return (
@@ -22,7 +21,6 @@ export default function Home() {
           <InformationHub />
           <Benefits />
           <StepByStepGuide />
-          <QuizCta />
           <Faq />
           <Resources />
           <AiAssistant />

@@ -1,3 +1,5 @@
+
+'use client';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -31,9 +33,6 @@ export default function Hero() {
         <div className="mt-8 flex flex-wrap justify-center gap-4">
           <Button size="lg" asChild>
             <a href="#info-hub">{content[language].learnButton}</a>
-          </Button>
-          <Button size="lg" variant="secondary" asChild>
-            <a href="/quiz">{content[language].quizButton}</a>
           </Button>
         </div>
       </div>
