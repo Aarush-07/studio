@@ -6,6 +6,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useLanguage } from '@/hooks/use-language';
 import { content } from '@/lib/language-content';
 import { Sparkles } from 'lucide-react';
+import Link from 'next/link';
 
 export default function Hero() {
   const heroImage = PlaceHolderImages.find(p => p.id === 'hero-background');
@@ -36,10 +37,10 @@ export default function Hero() {
             <a href="#info-hub">{content[language].learnButton}</a>
           </Button>
            <Button size="lg" variant="secondary" asChild>
-            <a href="#scholarship-checker">
+            <Link href="/scholarship-checker">
                 <Sparkles className="mr-2 h-4 w-4" />
                 Check Eligibility
-            </a>
+            </Link>
           </Button>
         </div>
       </div>
