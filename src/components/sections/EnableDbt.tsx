@@ -3,7 +3,7 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { ArrowRight } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { useLanguage } from '@/hooks/use-language';
 import { content } from '@/lib/language-content';
 
@@ -20,9 +20,9 @@ export default function EnableDbt() {
                     <p className="mt-2 text-lg text-primary-foreground/80 max-w-2xl">{langContent.enableDbtDescription}</p>
                 </div>
                 <Button size="lg" variant="secondary" asChild className="flex-shrink-0">
-                    <a href="#guide">
-                        {langContent.enableDbtButton}
-                        <ArrowRight className="ml-2 h-5 w-5" />
+                    <a href="https://dbtbharat.gov.in/" target="_blank" rel="noopener noreferrer">
+                        {langContent.footerDbtLink}
+                        <ExternalLink className="ml-2 h-5 w-5" />
                     </a>
                 </Button>
             </CardContent>
