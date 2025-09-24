@@ -16,6 +16,9 @@ import { Switch } from '@/components/ui/switch';
 import { Loader2, Sparkles } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Separator } from '../ui/separator';
+import { useLanguage } from '@/hooks/use-language';
+import { content } from '@/lib/language-content';
+
 
 const formSchema = z.object({
   state: z.string().min(1, { message: 'State is required.' }),
@@ -37,6 +40,8 @@ export default function ScholarshipChecker() {
   const [isLoading, setIsLoading] = useState(false);
   const [scholarships, setScholarships] = useState<Scholarship[]>([]);
   const { toast } = useToast();
+  const { language } = useLanguage();
+  const langContent = content[language];
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -80,9 +85,9 @@ export default function ScholarshipChecker() {
     <section id="scholarship-checker" className="w-full">
       <Card className="shadow-lg border-primary/20 border-2">
         <CardHeader>
-          <CardTitle className="font-headline text-3xl font-bold text-center md:text-4xl">Scholarship Eligibility Checker</CardTitle>
+          <CardTitle className="font-headline text-3xl font-bold text-center md:text-4xl">{langContent.scholarshipCheckerTitle}</CardTitle>
           <CardDescription className="max-w-2xl mx-auto text-center text-lg">
-            Fill in your details to find government scholarships you may be eligible for.
+            {langContent.scholarshipCheckerDescription}
           </CardDescription>
         </CardHeader>
         <CardContent>

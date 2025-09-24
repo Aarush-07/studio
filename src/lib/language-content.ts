@@ -76,6 +76,9 @@ export const content: Record<Language, any> = {
     aiAssistantCardTitle: 'AadhaarAware Assistant',
     aiAssistantWelcome: "Hello! I'm an AI assistant. Ask me anything about Aadhaar linking, DBT, and scholarships.",
     aiAssistantPlaceholder: 'Ask a question or hold the mic to speak',
+    // Scholarship Checker
+    scholarshipCheckerTitle: "Scholarship Eligibility Checker",
+    scholarshipCheckerDescription: "Fill in your details to find government scholarships you may be eligible for.",
     // Footer
     footerDisclaimer: 'This is an informational tool created to raise awareness. For official procedures and information, please consult your bank, educational institution, and official government websites.',
     footerDbtLink: 'Visit Official DBT Bharat Portal',
@@ -186,6 +189,9 @@ export const content: Record<Language, any> = {
     aiAssistantCardTitle: 'आधारअवेयर सहायक',
     aiAssistantWelcome: "नमस्ते! मैं एक एआई सहायक हूँ। मुझसे आधार लिंकिंग, डीबीटी और छात्रवृत्ति के बारे में कुछ भी पूछें।",
     aiAssistantPlaceholder: 'कोई प्रश्न पूछें या बोलने के लिए माइक पकड़ें',
+    // Scholarship Checker
+    scholarshipCheckerTitle: "छात्रवृत्ति पात्रता परीक्षक",
+    scholarshipCheckerDescription: "आप पात्र हो सकने वाली सरकारी छात्रवृत्तियों को खोजने के लिए अपना विवरण भरें।",
     // Footer
     footerDisclaimer: 'यह जागरूकता बढ़ाने के लिए बनाया गया एक सूचनात्मक उपकरण है। आधिकारिक प्रक्रियाओं और जानकारी के लिए, कृपया अपने बैंक, शैक्षणिक संस्थान और आधिकारिक सरकारी वेबसाइटों से परामर्श करें।',
     footerDbtLink: 'आधिकारिक डीबीटी भारत पोर्टल पर जाएं',
@@ -296,6 +302,9 @@ export const content: Record<Language, any> = {
     aiAssistantCardTitle: 'ஆதார்அவேர் உதவியாளர்',
     aiAssistantWelcome: "வணக்கம்! நான் ஒரு AI உதவியாளர். ஆதார் இணைப்பு, டிபிடி மற்றும் கல்வி உதவித்தொகை பற்றி என்னிடம் எதுவும் கேளுங்கள்.",
     aiAssistantPlaceholder: 'ஒரு கேள்வியைக் கேட்கவும் அல்லது பேச மைக்கைப் பிடிக்கவும்',
+    // Scholarship Checker
+    scholarshipCheckerTitle: "கல்வி உதவித்தொகை தகுதி சரிபார்ப்பாளர்",
+    scholarshipCheckerDescription: "நீங்கள் தகுதிபெறக்கூடிய அரசாங்க கல்வி உதவித்தொகைகளைக் கண்டறிய உங்கள் விவரங்களை நிரப்பவும்.",
     // Footer
     footerDisclaimer: 'இது விழிப்புணர்வை ஏற்படுத்துவதற்காக உருவாக்கப்பட்ட ஒரு தகவல் கருவி. அதிகாரப்பூர்வ நடைமுறைகள் மற்றும் தகவல்களுக்கு, உங்கள் வங்கி, கல்வி நிறுவனம் மற்றும் அதிகாரப்பூர்வ அரசாங்க வலைத்தளங்களைப் பார்க்கவும்.',
     footerDbtLink: 'அதிகாரப்பூர்வ டிபிடி பாரத் போர்ட்டலைப் பார்வையிடவும்',
@@ -406,6 +415,9 @@ export const content: Record<Language, any> = {
     aiAssistantCardTitle: 'ആധാർഅവെയർ അസിസ്റ്റന്റ്',
     aiAssistantWelcome: "ഹലോ! ഞാനൊരു എഐ അസിസ്റ്റന്റാണ്. ആധാർ ലിങ്കിംഗ്, ഡിബിടി, സ്കോളർഷിപ്പുകൾ എന്നിവയെക്കുറിച്ച് എന്നോട് എന്തും ചോദിക്കൂ.",
     aiAssistantPlaceholder: 'ഒരു ചോദ്യം ചോദിക്കുക അല്ലെങ്കിൽ സംസാരിക്കാൻ മൈക്ക് പിടിക്കുക',
+    // Scholarship Checker
+    scholarshipCheckerTitle: "സ്കോളർഷിപ്പ് യോഗ്യതാ പരിശോധകൻ",
+    scholarshipCheckerDescription: "നിങ്ങൾക്ക് യോഗ്യതയുള്ള സർക്കാർ സ്കോളർഷിപ്പുകൾ കണ്ടെത്താൻ നിങ്ങളുടെ വിശദാംശങ്ങൾ പൂരിപ്പിക്കുക.",
     // Footer
     footerDisclaimer: 'അവബോധം വളർത്തുന്നതിനായി സൃഷിച്ച ഒരു വിവര ഉപകരണമാണിത്. ഔദ്യോഗിക നടപടിക്രമങ്ങൾക്കും വിവരങ്ങൾക്കുമായി, ദയവായി നിങ്ങളുടെ ബാങ്ക്, വിദ്യാഭ്യാസ സ്ഥാപനം, ഔദ്യോഗിക സർക്കാർ വെബ്സൈറ്റുകൾ എന്നിവ പരിശോധിക്കുക.',
     footerDbtLink: 'ഔദ്യോഗിക ഡിബിടി ഭാരത് പോർട്ടൽ സന്ദർശിക്കുക',
