@@ -27,6 +27,7 @@ const ScholarshipEligibilityOutputSchema = z.object({
   scholarships: z.array(z.object({
     name: z.string().describe('The name of the scholarship scheme.'),
     description: z.string().describe('A brief description of the scholarship and its key benefits.'),
+    url: z.string().url().describe('The official government URL for the scholarship application or information page. This should ideally be a .gov.in or .nic.in domain.'),
   })).describe('A list of eligible scholarship schemes.'),
 });
 export type ScholarshipEligibilityOutput = z.infer<typeof ScholarshipEligibilityOutputSchema>;
@@ -51,7 +52,7 @@ const prompt = ai.definePrompt({
   - Gender: {{gender}}
   - Course: {{course}}
 
-  For each eligible scholarship, provide its official name and a brief, one-sentence description. Do not invent scholarships. Only list scholarships for which the user is likely to be eligible based on the provided criteria. If no scholarships match, return an empty array.
+  For each eligible scholarship, provide its official name, a brief one-sentence description, and the official government URL for more details. The URL must be a valid, official government link (e.g., from scholarships.gov.in, UGC, or state portals). Do not invent scholarships or URLs. If no scholarships match, return an empty array.
   `,
 });
 

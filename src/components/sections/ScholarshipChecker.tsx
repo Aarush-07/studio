@@ -13,7 +13,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
-import { Loader2, Sparkles } from 'lucide-react';
+import { ExternalLink, Loader2, Sparkles } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Separator } from '../ui/separator';
 import { useLanguage } from '@/hooks/use-language';
@@ -34,6 +34,7 @@ const formSchema = z.object({
 type Scholarship = {
   name: string;
   description: string;
+  url: string;
 };
 
 export default function ScholarshipChecker() {
@@ -257,10 +258,19 @@ export default function ScholarshipChecker() {
                 ) : (
                     <div className="space-y-4">
                         {scholarships.map((scholarship, index) => (
-                            <div key={index} className="p-4 border rounded-lg shadow-sm bg-muted/20">
-                                <h4 className="font-bold text-primary">{scholarship.name}</h4>
+                            <a 
+                                key={index} 
+                                href={scholarship.url} 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                className="block p-4 border rounded-lg shadow-sm bg-muted/20 hover:bg-accent hover:border-primary transition-all group"
+                            >
+                                <h4 className="font-bold text-primary flex items-center">
+                                    {scholarship.name}
+                                    <ExternalLink className="ml-2 h-4 w-4 opacity-0 group-hover:opacity-100 transition-opacity" />
+                                </h4>
                                 <p className="text-muted-foreground text-sm">{scholarship.description}</p>
-                            </div>
+                            </a>
                         ))}
                     </div>
                 )}

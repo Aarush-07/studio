@@ -71,7 +71,7 @@ export async function checkScholarshipEligibility(
   input: ScholarshipEligibilityInput
 ): Promise<{
   success: boolean;
-  scholarships?: { name: string; description: string }[];
+  scholarships?: { name: string; description: string; url: string }[];
   error?: string;
 }> {
   try {
