@@ -17,6 +17,8 @@ import { useToast } from '@/hooks/use-toast';
 import { Separator } from '@/components/ui/separator';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { useLanguage } from '@/hooks/use-language';
+import { content } from '@/lib/language-content';
 
 const formSchema = z.object({
   scholarshipName: z.string().min(3, { message: 'Scholarship name is required.' }),
@@ -35,6 +37,8 @@ export default function DocumentAssistant() {
   const [hasSearched, setHasSearched] = useState(false);
   const [documents, setDocuments] = useState<Document[]>([]);
   const { toast } = useToast();
+  const { language } = useLanguage();
+  const langContent = content[language];
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -57,15 +61,15 @@ export default function DocumentAssistant() {
         if (result.documents.length === 0) {
             toast({
                 variant: 'default',
-                title: 'No Specific Documents Found',
-                description: "The AI couldn't determine specific documents. Here is a general list.",
+                title: langContent.docAssistantNoSpecificDocsTitle,
+                description: langContent.docAssistantNoSpecificDocsDesc,
               });
              // Provide a general list as a fallback
             setDocuments([
-                { name: 'Aadhaar Card', description: 'Primary identity proof.', issuingAuthority: 'UIDAI' },
-                { name: 'Domicile Certificate', description: 'Proof of residence in the state.', issuingAuthority: 'Tahsildar Office' },
-                { name: 'Previous Year Mark Sheets', description: 'Academic performance records.', issuingAuthority: 'School/College' },
-                { name: 'Bank Passbook', description: 'Front page showing account details.', issuingAuthority: 'Bank' },
+                { name: langContent.docAssistantFallback1Name, description: langContent.docAssistantFallback1Desc, issuingAuthority: 'UIDAI' },
+                { name: langContent.docAssistantFallback2Name, description: langContent.docAssistantFallback2Desc, issuingAuthority: 'Tahsildar Office' },
+                { name: langContent.docAssistantFallback3Name, description: langContent.docAssistantFallback3Desc, issuingAuthority: 'School/College' },
+                { name: langContent.docAssistantFallback4Name, description: langContent.docAssistantFallback4Desc, issuingAuthority: 'Bank' },
             ]);
         }
     } else {
@@ -83,10 +87,10 @@ export default function DocumentAssistant() {
             <CardHeader className="items-center text-center">
                 <CardTitle className="font-headline text-3xl font-bold md:text-4xl flex items-center gap-3">
                     <FileCheck className="h-8 w-8 text-primary" />
-                    AI Document Assistant
+                    {langContent.docAssistantTitle}
                 </CardTitle>
                 <CardDescription className="max-w-2xl mx-auto text-lg">
-                    Enter scholarship details to get a personalized checklist of required documents.
+                    {langContent.docAssistantDescription}
                 </CardDescription>
             </CardHeader>
             <CardContent>
@@ -98,9 +102,9 @@ export default function DocumentAssistant() {
                                 name="scholarshipName"
                                 render={({ field }) => (
                                     <FormItem>
-                                    <FormLabel>Scholarship Name</FormLabel>
+                                    <FormLabel>{langContent.docAssistantFormScholarshipName}</FormLabel>
                                     <FormControl>
-                                        <Input placeholder="e.g., Post-Matric Scholarship" {...field} />
+                                        <Input placeholder={langContent.docAssistantFormScholarshipPlaceholder} {...field} />
                                     </FormControl>
                                     <FormMessage />
                                     </FormItem>
@@ -111,9 +115,9 @@ export default function DocumentAssistant() {
                                 name="state"
                                 render={({ field }) => (
                                     <FormItem>
-                                    <FormLabel>State/UT</FormLabel>
+                                    <FormLabel>{langContent.docAssistantFormStateName}</FormLabel>
                                     <FormControl>
-                                        <Input placeholder="e.g., Karnataka" {...field} />
+                                        <Input placeholder={langContent.docAssistantFormStatePlaceholder} {...field} />
                                     </FormControl>
                                     <FormMessage />
                                     </FormItem>
@@ -124,11 +128,11 @@ export default function DocumentAssistant() {
                                 name="category"
                                 render={({ field }) => (
                                     <FormItem>
-                                    <FormLabel>Category</FormLabel>
+                                    <FormLabel>{langContent.docAssistantFormCategoryName}</FormLabel>
                                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                                         <FormControl>
                                         <SelectTrigger>
-                                            <SelectValue placeholder="Select a category" />
+                                            <SelectValue placeholder={langContent.docAssistantFormCategoryPlaceholder} />
                                         </SelectTrigger>
                                         </FormControl>
                                         <SelectContent>
@@ -147,9 +151,9 @@ export default function DocumentAssistant() {
                         <div className="flex justify-center">
                             <Button type="submit" size="lg" disabled={isLoading}>
                                 {isLoading ? (
-                                    <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Generating Checklist...</>
+                                    <><Loader2 className="mr-2 h-4 w-4 animate-spin" />{langContent.docAssistantGeneratingButton}</>
                                 ) : (
-                                    <><Sparkles className="mr-2 h-4 w-4" />Get Document Checklist</>
+                                    <><Sparkles className="mr-2 h-4 w-4" />{langContent.docAssistantGenerateButton}</>
                                 )}
                             </Button>
                         </div>
@@ -161,7 +165,7 @@ export default function DocumentAssistant() {
                         <Separator className="my-6" />
                         {isLoading ? (
                             <>
-                                <h3 className="text-2xl font-bold text-center mb-6">Generating your checklist...</h3>
+                                <h3 className="text-2xl font-bold text-center mb-6">{langContent.docAssistantGeneratingTitle}</h3>
                                 <div className="space-y-4 max-w-2xl mx-auto">
                                     {[...Array(3)].map((_, i) => (
                                         <div key={i} className="p-4 border rounded-lg h-[98px] flex items-start gap-4">
@@ -177,7 +181,7 @@ export default function DocumentAssistant() {
                             </>
                         ) : documents.length > 0 ? (
                             <>
-                                <h3 className="text-2xl font-bold text-center mb-6">Your Document Checklist</h3>
+                                <h3 className="text-2xl font-bold text-center mb-6">{langContent.docAssistantChecklistTitle}</h3>
                                 <ul className="space-y-4 max-w-2xl mx-auto">
                                     {documents.map((doc, index) => (
                                         <li key={index} className="flex items-start gap-4 p-4 border rounded-lg bg-muted/20">
@@ -188,7 +192,7 @@ export default function DocumentAssistant() {
                                                 <h4 className="font-bold text-primary">{doc.name}</h4>
                                                 <p className="text-sm text-muted-foreground">{doc.description}</p>
                                                 <p className="text-xs mt-1">
-                                                    <span className="font-semibold">Issuing Authority:</span> {doc.issuingAuthority}
+                                                    <span className="font-semibold">{langContent.docAssistantIssuingAuthority}:</span> {doc.issuingAuthority}
                                                 </p>
                                             </div>
                                         </li>
@@ -198,9 +202,9 @@ export default function DocumentAssistant() {
                         ) : (
                             <Alert variant="destructive" className="max-w-md mx-auto">
                                 <AlertCircle className="h-4 w-4" />
-                                <AlertTitle>Checklist Generation Failed</AlertTitle>
+                                <AlertTitle>{langContent.docAssistantFailureTitle}</AlertTitle>
                                 <AlertDescription>
-                                    We couldn't generate a document checklist at this time. Please try again or check the official scholarship portal.
+                                    {langContent.docAssistantFailureDesc}
                                 </AlertDescription>
                             </Alert>
                         )}
