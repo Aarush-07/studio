@@ -17,29 +17,39 @@ import { useLanguage } from '@/hooks/use-language';
 import { content } from '@/lib/language-content';
 import AccessibilityControls from './AccessibilityControls';
 
+export const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, onLinkClick?: () => void) => {
+  const href = e.currentTarget.getAttribute('href');
+  if (href && href.startsWith('/#')) {
+    e.preventDefault();
+    const targetId = href.substring(2);
+    const targetElement = document.getElementById(targetId);
+    if (targetElement) {
+      const headerOffset = 80; // height of sticky header + a little margin
+      const elementPosition = targetElement.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+    }
+  }
+  onLinkClick?.();
+};
+
+
 const NavLinks = ({ className, onLinkClick }: { className?: string; onLinkClick?: () => void }) => {
   const { language } = useLanguage();
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    if (href.startsWith('/#')) {
-      const targetId = href.substring(2);
-      const targetElement = document.getElementById(targetId);
-      if (targetElement) {
-        e.preventDefault();
-        targetElement.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-    onLinkClick?.();
-  };
 
   return (
     <nav className={className}>
-      <Link href="/" onClick={(e) => handleLinkClick(e, '/')} className="text-sm font-medium hover:underline underline-offset-4">
+      <Link href="/" onClick={(e) => handleScrollTo(e, onLinkClick)} className="text-sm font-medium hover:underline underline-offset-4">
         {content[language].home}
       </Link>
-      <Link href="/#resources" onClick={(e) => handleLinkClick(e, '/#resources')} className="text-sm font-medium hover:underline underline-offset-4">
+      <Link href="/#resources" onClick={(e) => handleScrollTo(e, onLinkClick)} className="text-sm font-medium hover:underline underline-offset-4">
         {content[language].resources}
       </Link>
-      <Link href="/#faq" onClick={(e) => handleLinkClick(e, '/#faq')} className="text-sm font-medium hover:underline underline-offset-4">
+      <Link href="/#faq" onClick={(e) => handleScrollTo(e, onLinkClick)} className="text-sm font-medium hover:underline underline-offset-4">
         {content[language].faq}
       </Link>
     </nav>

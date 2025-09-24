@@ -6,20 +6,12 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useLanguage } from '@/hooks/use-language';
 import { content } from '@/lib/language-content';
 import { Sparkles } from 'lucide-react';
+import { handleScrollTo } from '@/components/common/Header';
 
 export default function Hero() {
   const heroImage = PlaceHolderImages.find(p => p.id === 'hero-background');
   const { language } = useLanguage();
   const langContent = content[language];
-
-  const handleScroll = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    const targetId = e.currentTarget.href.split('#')[1];
-    const targetElement = document.getElementById(targetId);
-    if (targetElement) {
-      targetElement.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <section className="relative h-[60vh] min-h-[400px] w-full text-white">
@@ -43,10 +35,10 @@ export default function Hero() {
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
           <Button size="lg" asChild>
-            <a href="#info-hub" onClick={handleScroll}>{langContent.learnButton}</a>
+            <a href="/#info-hub" onClick={handleScrollTo}>{langContent.learnButton}</a>
           </Button>
            <Button size="lg" variant="secondary" asChild>
-            <a href="/#scholarship-checker" onClick={handleScroll}>
+            <a href="/#scholarship-checker" onClick={handleScrollTo}>
                 <Sparkles className="mr-2 h-4 w-4" />
                 {langContent.checkEligibilityButton}
             </a>
