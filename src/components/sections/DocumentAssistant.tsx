@@ -24,7 +24,7 @@ export default function DocumentAssistant() {
 
   return (
     <section id="document-assistant" className="w-full">
-      <Card className="shadow-lg">
+      <Card className="shadow-lg bg-accent/20">
         <CardHeader className="items-center text-center">
             <CardTitle className="font-headline text-3xl font-bold md:text-4xl flex items-center gap-3">
                 <FileCheck className="h-8 w-8 text-primary" />

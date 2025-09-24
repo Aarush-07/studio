@@ -91,7 +91,7 @@ export default function DocumentAssistantPage() {
                 Back to Home
             </Link>
         </Button>
-        <Card className="shadow-lg">
+        <Card className="shadow-lg border-primary/20 border-2">
             <CardHeader className="items-center text-center">
                 <CardTitle className="font-headline text-3xl font-bold md:text-4xl flex items-center gap-3">
                     <FileCheck className="h-8 w-8 text-primary" />
