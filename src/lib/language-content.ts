@@ -73,8 +73,8 @@ export const content: Record<Language, any> = {
     qrDownloadButton: 'Download QR',
     awarenessMaterialsTitle: 'Awareness Materials',
     awarenessMaterialsDescription: 'Download printable posters and pamphlets to spread awareness in your community or institution.',
-    downloadPosterButton: 'Download Poster',
-    downloadPamphletButton: 'Download Pamphlet',
+    downloadPosterButton: 'View Poster',
+    downloadPamphletButton: 'View Pamphlet',
     officialLinksTitle: 'Official Links',
     officialLinksDescription: 'For accurate and official information, always refer to these government websites.',
     // AI Assistant
@@ -90,6 +90,9 @@ export const content: Record<Language, any> = {
     footerDisclaimer: 'This is an informational tool created to raise awareness. For official procedures and information, please consult your bank, educational institution, and official government websites.',
     footerDbtLink: 'Visit Official DBT Bharat Portal',
     footerCopyright: `© ${new Date().getFullYear()} AadhaarAware. All rights reserved.`,
+    // Poster & Pamphlet Pages
+    qrCodeTitle: 'Scan to Visit Website',
+    qrCodeDesc: 'Get more information and tools.',
     // Poster Page
     posterTitle: 'Secure Your Scholarship!',
     posterSubtitle: 'Is Your Bank Account DBT-Ready?',
@@ -193,8 +196,8 @@ export const content: Record<Language, any> = {
     qrDownloadButton: 'क्यूआर डाउनलोड करें',
     awarenessMaterialsTitle: 'जागरूकता सामग्री',
     awarenessMaterialsDescription: 'अपने समुदाय या संस्थान में जागरूकता फैलाने के लिए प्रिंट करने योग्य पोस्टर और पैम्फलेट डाउनलोड करें।',
-    downloadPosterButton: 'पोस्टर डाउनलोड करें',
-    downloadPamphletButton: 'पैम्फलेट डाउनलोड करें',
+    downloadPosterButton: 'पोस्टर देखें',
+    downloadPamphletButton: 'पैम्फलेट देखें',
     officialLinksTitle: 'आधिकारिक लिंक',
     officialLinksDescription: 'सटीक और आधिकारिक जानकारी के लिए, हमेशा इन सरकारी वेबसाइटों का संदर्भ लें।',
     // AI Assistant
@@ -210,6 +213,9 @@ export const content: Record<Language, any> = {
     footerDisclaimer: 'यह जागरूकता बढ़ाने के लिए बनाया गया एक सूचनात्मक उपकरण है। आधिकारिक प्रक्रियाओं और जानकारी के लिए, कृपया अपने बैंक, शैक्षणिक संस्थान और आधिकारिक सरकारी वेबसाइटों से परामर्श करें।',
     footerDbtLink: 'आधिकारिक डीबीटी भारत पोर्टल पर जाएं',
     footerCopyright: `© ${new Date().getFullYear()} आधारअवेयर। सर्वाधिकार सुरक्षित।`,
+    // Poster & Pamphlet Pages
+    qrCodeTitle: 'वेबसाइट पर जाने के लिए स्कैन करें',
+    qrCodeDesc: 'अधिक जानकारी और उपकरण प्राप्त करें।',
     // Poster Page
     posterTitle: 'अपनी छात्रवृत्ति सुरक्षित करें!',
     posterSubtitle: 'क्या आपका बैंक खाता डीबीटी के लिए तैयार है?',
@@ -313,8 +319,8 @@ export const content: Record<Language, any> = {
     qrDownloadButton: 'QR ஐ பதிவிறக்கு',
     awarenessMaterialsTitle: 'விழிப்புணர்வு பொருட்கள்',
     awarenessMaterialsDescription: 'உங்கள் சமூகத்திலோ அல்லது நிறுவனத்திலோ விழிப்புணர்வைப் பரப்ப அச்சிடக்கூடிய சுவரொட்டிகள் மற்றும் துண்டுப் பிரசுரங்களைப் பதிவிறக்கவும்.',
-    downloadPosterButton: 'சுவரொட்டியைப் பதிவிறக்கு',
-    downloadPamphletButton: 'துண்டுப் பிரசுரத்தைப் பதிவிறக்கு',
+    downloadPosterButton: 'சுவரொட்டியைப் பார்க்கவும்',
+    downloadPamphletButton: 'துண்டுப் பிரசுரத்தைப் பார்க்கவும்',
     officialLinksTitle: 'அதிகாரப்பூர்வ இணைப்புகள்',
     officialLinksDescription: 'சரியான மற்றும் அதிகாரப்பூர்வ தகவல்களுக்கு, எப்போதும் இந்த அரசாங்க வலைத்தளங்களைப் பார்க்கவும்.',
     // AI Assistant
@@ -330,6 +336,9 @@ export const content: Record<Language, any> = {
     footerDisclaimer: 'இது விழிப்புணர்வை ஏற்படுத்துவதற்காக உருவாக்கப்பட்ட ஒரு தகவல் கருவி. அதிகாரப்பூர்வ நடைமுறைகள் மற்றும் தகவல்களுக்கு, உங்கள் வங்கி, கல்வி நிறுவனம் மற்றும் அதிகாரப்பூர்வ அரசாங்க வலைத்தளங்களைப் பார்க்கவும்.',
     footerDbtLink: 'அதிகாரப்பூர்வ டிபிடி பாரத் போர்ட்டலைப் பார்வையிடவும்',
     footerCopyright: `© ${new Date().getFullYear()} ஆதார்அவேர். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.`,
+    // Poster & Pamphlet Pages
+    qrCodeTitle: 'வலைத்தளத்தைப் பார்வையிட ஸ்கேன் செய்யவும்',
+    qrCodeDesc: 'மேலும் தகவல்களையும் கருவிகளையும் பெறுங்கள்.',
     // Poster Page
     posterTitle: 'உங்கள் உதவித்தொகையைப் பாதுகாத்திடுங்கள்!',
     posterSubtitle: 'உங்கள் வங்கிக் கணக்கு டிபிடிக்கு సిద్ధంగా உள்ளதா?',
@@ -433,8 +442,8 @@ export const content: Record<Language, any> = {
     qrDownloadButton: 'QR ഡൗൺലോഡ് ചെയ്യുക',
     awarenessMaterialsTitle: 'ബോധവൽക്കരണ സാമഗ്രികൾ',
     awarenessMaterialsDescription: 'നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയിലോ സ്ഥാപനത്തിലോ അവബോധം പ്രചരിപ്പിക്കുന്നതിന് പ്രിന്റ് ചെയ്യാവുന്ന പോസ്റ്ററുകളും ലഘുലേഖകളും ഡൗൺലോഡ് ചെയ്യുക.',
-    downloadPosterButton: 'പോസ്റ്റർ ഡൗൺലോഡ് ചെയ്യുക',
-    downloadPamphletButton: 'ലഘുലേഖ ഡൗൺലോഡ് ചെയ്യുക',
+    downloadPosterButton: 'പോസ്റ്റർ കാണുക',
+    downloadPamphletButton: 'ലഘുലേഖ കാണുക',
     officialLinksTitle: 'ഔദ്യോഗിക ലിങ്കുകൾ',
     officialLinksDescription: 'കൃത്യവും ഔദ്യോഗികവുമായ വിവരങ്ങൾക്കായി, എല്ലായ്പ്പോഴും ഈ സർക്കാർ വെബ്സൈറ്റുകൾ പരിശോധിക്കുക.',
     // AI Assistant
@@ -450,6 +459,9 @@ export const content: Record<Language, any> = {
     footerDisclaimer: 'അവബോധം വളർത്തുന്നതിനായി സൃഷിച്ച ഒരു വിവര ഉപകരണമാണിത്. ഔദ്യോഗിക നടപടിക്രമങ്ങൾക്കും വിവരങ്ങൾക്കുമായി, ദയവായി നിങ്ങളുടെ ബാങ്ക്, വിദ്യാഭ്യാസ സ്ഥാപനം, ഔദ്യോഗിക സർക്കാർ വെബ്സൈറ്റുകൾ എന്നിവ പരിശോധിക്കുക.',
     footerDbtLink: 'ഔദ്യോഗിക ഡിബിടി ഭാരത് പോർട്ടൽ സന്ദർശിക്കുക',
     footerCopyright: `© ${new Date().getFullYear()} ആധാർഅവെയർ. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.`,
+    // Poster & Pamphlet Pages
+    qrCodeTitle: 'വെബ്സൈറ്റ് സന്ദർശിക്കാൻ സ്കാൻ ചെയ്യുക',
+    qrCodeDesc: 'കൂടുതൽ വിവരങ്ങളും ഉപകരണങ്ങളും നേടുക.',
     // Poster Page
     posterTitle: 'നിങ്ങളുടെ സ്കോളർഷിപ്പ് സുരക്ഷിതമാക്കൂ!',
     posterSubtitle: 'നിങ്ങളുടെ ബാങ്ക് അക്കൗണ്ട് ഡിബിടി-ക്ക് തയ്യാറാണോ?',

@@ -1,5 +1,5 @@
 
-import { CheckCircle, Info, ShieldCheck } from 'lucide-react';
+import { CheckCircle, Info, QrCode, ShieldCheck } from 'lucide-react';
 import { content } from '@/lib/language-content';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -10,6 +10,8 @@ export { content };
 export default async function PosterPage() {
   const langContent = content['en']; 
   const posterImage = PlaceHolderImages.find(p => p.id === 'poster-image');
+  const siteUrl = 'https://aadhaaraware.com'; // Replace with actual site URL in production
+  const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(siteUrl)}`;
 
   return (
     <div className="bg-background text-foreground p-8 font-sans">
@@ -47,7 +49,7 @@ export default async function PosterPage() {
             </div>
           </div>
           
-          <div className="w-full aspect-w-1 aspect-h-1 rounded-lg overflow-hidden shadow-xl">
+          <div className="w-full aspect-w-1 aspect-h-1 rounded-lg overflow-hidden shadow-xl flex items-center justify-center">
              {posterImage && (
                 <Image 
                     src={posterImage.imageUrl}
@@ -61,9 +63,17 @@ export default async function PosterPage() {
         </main>
 
         <footer className="text-center mt-10 border-t-2 border-primary pt-6">
-          <h3 className="font-headline text-2xl font-semibold">{langContent.posterFooterTitle}</h3>
-          <p className="text-muted-foreground mt-2">{langContent.posterFooterSlogan}</p>
-          <p className="text-sm mt-4 text-muted-foreground">{langContent.posterFooterInitiative}</p>
+          <div className="grid grid-cols-1 md:grid-cols-3 items-center gap-4">
+            <div className="md:col-span-2 text-center md:text-left">
+              <h3 className="font-headline text-2xl font-semibold">{langContent.posterFooterTitle}</h3>
+              <p className="text-muted-foreground mt-2">{langContent.posterFooterSlogan}</p>
+              <p className="text-sm mt-4 text-muted-foreground">{langContent.posterFooterInitiative}</p>
+            </div>
+            <div className="flex flex-col items-center">
+               <img src={qrCodeUrl} alt="QR Code to website" className="p-1 border rounded-md" />
+               <p className="text-xs text-muted-foreground mt-2">{langContent.qrCodeTitle}</p>
+            </div>
+          </div>
         </footer>
       </div>
     </div>

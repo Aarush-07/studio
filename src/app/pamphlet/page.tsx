@@ -1,5 +1,5 @@
 
-import { Check, HelpCircle, Landmark, Link as LinkIcon, X } from 'lucide-react';
+import { Check, HelpCircle, Landmark, Link as LinkIcon, QrCode, X } from 'lucide-react';
 import { content } from '@/lib/language-content';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -8,6 +8,8 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 export default async function PamphletPage() {
   const langContent = content['en'];
   const pamphletImage = PlaceHolderImages.find(p => p.id === 'pamphlet-image');
+  const siteUrl = 'https://aadhaaraware.com'; // Replace with actual site URL in production
+  const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${encodeURIComponent(siteUrl)}`;
 
   return (
     <div className="p-6 bg-background font-sans text-foreground">
@@ -45,7 +47,7 @@ export default async function PamphletPage() {
             </section>
         </div>
 
-        <div className="bg-card p-6 shadow-xl rounded-lg flex flex-col items-center justify-center">
+        <div className="bg-card p-6 shadow-xl rounded-lg flex flex-col items-center justify-between">
             {pamphletImage && (
                 <div className="w-full aspect-square relative">
                     <Image 
@@ -57,6 +59,13 @@ export default async function PamphletPage() {
                     />
                 </div>
             )}
+             <div className="text-center mt-6">
+                <h3 className="font-bold flex items-center gap-2 justify-center"><QrCode className="text-primary h-5 w-5"/>{langContent.qrCodeTitle}</h3>
+                <p className="text-xs text-muted-foreground mb-2">{langContent.qrCodeDesc}</p>
+                <div className="flex justify-center">
+                    <img src={qrCodeUrl} alt="QR Code to website" className="p-1 border rounded-md" />
+                </div>
+            </div>
              <footer className="text-center text-xs text-muted-foreground mt-6 pt-4 border-t w-full">
                 <p>{langContent.pamphletFooterSlogan}</p>
                 <p className="font-bold mt-2">AadhaarAware</p>
