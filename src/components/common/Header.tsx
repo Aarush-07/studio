@@ -1,3 +1,7 @@
+
+'use client';
+
+import * as React from 'react';
 import Link from 'next/link';
 import AppIcon from '@/app/icon';
 import { Button } from '@/components/ui/button';
@@ -11,21 +15,34 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { useLanguage } from '@/hooks/use-language';
 import { content } from '@/lib/language-content';
+import AccessibilityControls from './AccessibilityControls';
 
-const NavLinks = ({ className }: { className?: string }) => {
+const NavLinks = ({ className, onLinkClick }: { className?: string; onLinkClick?: () => void }) => {
   const { language } = useLanguage();
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href.startsWith('/#')) {
+      const targetId = href.substring(2);
+      const targetElement = document.getElementById(targetId);
+      if (targetElement) {
+        e.preventDefault();
+        targetElement.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+    onLinkClick?.();
+  };
+
   return (
     <nav className={className}>
-      <Link href="/" className="text-sm font-medium hover:underline underline-offset-4">
+      <Link href="/" onClick={(e) => handleLinkClick(e, '/')} className="text-sm font-medium hover:underline underline-offset-4">
         {content[language].home}
       </Link>
-      <Link href="/quiz" className="text-sm font-medium hover:underline underline-offset-4">
+      <Link href="/quiz" onClick={(e) => handleLinkClick(e, '/quiz')} className="text-sm font-medium hover:underline underline-offset-4">
         {content[language].quiz}
       </Link>
-      <Link href="/#resources" className="text-sm font-medium hover:underline underline-offset-4">
+      <Link href="/#resources" onClick={(e) => handleLinkClick(e, '/#resources')} className="text-sm font-medium hover:underline underline-offset-4">
         {content[language].resources}
       </Link>
-      <Link href="/#faq" className="text-sm font-medium hover:underline underline-offset-4">
+      <Link href="/#faq" onClick={(e) => handleLinkClick(e, '/#faq')} className="text-sm font-medium hover:underline underline-offset-4">
         {content[language].faq}
       </Link>
     </nav>
@@ -54,6 +71,8 @@ const LanguageSwitcher = () => {
 };
 
 export default function Header() {
+  const [isSheetOpen, setIsSheetOpen] = React.useState(false);
+
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-14 items-center">
@@ -65,8 +84,9 @@ export default function Header() {
         </Link>
         <div className="flex flex-1 items-center justify-end space-x-2">
           <NavLinks className="hidden md:flex items-center space-x-6" />
+          <AccessibilityControls />
           <LanguageSwitcher />
-          <Sheet>
+          <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="md:hidden">
                 <Menu />
@@ -81,7 +101,7 @@ export default function Header() {
                     AadhaarAware
                   </span>
                 </Link>
-                <NavLinks className="flex flex-col items-start space-y-4" />
+                <NavLinks className="flex flex-col items-start space-y-4" onLinkClick={() => setIsSheetOpen(false)} />
               </div>
             </SheetContent>
           </Sheet>

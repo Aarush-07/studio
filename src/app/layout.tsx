@@ -2,6 +2,7 @@ import type {Metadata} from 'next';
 import { Toaster } from "@/components/ui/toaster"
 import './globals.css';
 import { LanguageProvider } from '@/hooks/use-language';
+import { AccessibilityProvider } from '@/hooks/use-accessibility';
 
 export const metadata: Metadata = {
   title: 'AadhaarAware',
@@ -21,9 +22,11 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased">
-        <LanguageProvider>
-          {children}
-        </LanguageProvider>
+        <AccessibilityProvider>
+          <LanguageProvider>
+            {children}
+          </LanguageProvider>
+        </AccessibilityProvider>
         <Toaster />
       </body>
     </html>
