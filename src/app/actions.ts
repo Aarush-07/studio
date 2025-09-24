@@ -3,6 +3,7 @@
 
 import { aadhaarDBTAssistant } from "@/ai/flows/aadhaar-dbt-assistant";
 import { transcribeAudio } from "@/ai/flows/transcribe-audio";
+import { scholarshipEligibility, type ScholarshipEligibilityInput } from "@/ai/flows/scholarship-eligibility";
 
 export async function askAssistant(
   query: string,
@@ -62,6 +63,25 @@ export async function transcribeAndAsk(
     return {
       success: false,
       error: "Sorry, I encountered an error processing your audio. Please try again later.",
+    };
+  }
+}
+
+export async function checkScholarshipEligibility(
+  input: ScholarshipEligibilityInput
+): Promise<{
+  success: boolean;
+  scholarships?: { name: string; description: string }[];
+  error?: string;
+}> {
+  try {
+    const result = await scholarshipEligibility(input);
+    return { success: true, scholarships: result.scholarships };
+  } catch (error) {
+    console.error("Error in scholarship eligibility action:", error);
+    return {
+      success: false,
+      error: "Sorry, I encountered an error. Please try again later.",
     };
   }
 }

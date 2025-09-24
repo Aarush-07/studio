@@ -10,6 +10,7 @@ import StepByStepGuide from '@/components/sections/StepByStepGuide';
 import Header from '@/components/common/Header';
 import Footer from '@/components/common/Footer';
 import Resources from '@/components/sections/Resources';
+import ScholarshipChecker from '@/components/sections/ScholarshipChecker';
 
 export default function Home() {
   return (
@@ -21,6 +22,7 @@ export default function Home() {
           <InformationHub />
           <Benefits />
           <StepByStepGuide />
+          <ScholarshipChecker />
           <Faq />
           <Resources />
           <AiAssistant />

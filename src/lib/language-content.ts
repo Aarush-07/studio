@@ -5,14 +5,12 @@ export const content: Record<Language, any> = {
   en: {
     // Header
     home: 'Home',
-    quiz: 'Quiz',
     resources: 'Resources',
     faq: 'FAQ',
     // Hero
     heroTitle: 'Secure Your Scholarship',
     heroSubtitle: 'Understand the key to timely financial aid: a DBT-enabled, Aadhaar-seeded bank account.',
     learnButton: 'Learn the Difference',
-    quizButton: 'Take the Quiz',
     // Information Hub
     infoHubTitle: 'Aadhaar Linked vs. Aadhaar Seeded (DBT-Enabled)',
     infoHubDescription: "It's crucial to understand the difference. While both are important, only one ensures you receive scholarship funds directly and on time.",
@@ -48,12 +46,6 @@ export const content: Record<Language, any> = {
     step3Description: 'Attach a self-attested copy of your Aadhaar card and submit it to the bank official.',
     step4Title: 'Confirmation',
     step4Description: 'Your bank will process the request in a few days. You can check the status on the UIDAI website.',
-    // Quiz CTA
-    quizCtaTitle: 'Test Your Knowledge',
-    quizCtaDescription: 'Think you know all about Aadhaar seeding and DBT? Take our quick, gamified quiz to find out and solidify your understanding.',
-    quizCtaCardTitle: 'Are You AadhaarAware?',
-    quizCtaCardDescription: "Take our fun 5-question quiz to check how well you understand the process. It's a great way to learn!",
-    quizCtaButton: 'Start Quiz',
     // FAQ
     faqTitle: 'Frequently Asked Questions',
     faqDescription: "Have more questions? We've got answers to some of the most common queries from students.",
@@ -88,77 +80,6 @@ export const content: Record<Language, any> = {
     footerDisclaimer: 'This is an informational tool created to raise awareness. For official procedures and information, please consult your bank, educational institution, and official government websites.',
     footerDbtLink: 'Visit Official DBT Bharat Portal',
     footerCopyright: `© ${new Date().getFullYear()} AadhaarAware. All rights reserved.`,
-    // Quiz Page
-    quizTitle: 'Aadhaar & DBT Quiz',
-    quizCompletedTitle: 'Quiz Completed!',
-    quizScore: 'Your Score:',
-    quizResultPerfect: "🎉 Excellent! You're an AadhaarAware expert! 🎉",
-    quizResultGood: 'Good job! You have a solid understanding.',
-    quizResultReview: 'You might want to review the info sections to learn more.',
-    quizPlayAgainButton: 'Play Again',
-    quizCorrect: 'Correct!',
-    quizIncorrect: 'Incorrect',
-    quizNextButton: 'Next Question',
-    quizFinishButton: 'Finish',
-    quizSubmitButton: 'Submit',
-    quizQuestionProgress: 'Question',
-    quizQuestions: [
-      {
-        question: "What is the primary purpose of Aadhaar 'seeding' in a bank account?",
-        options: [
-          "For identity verification (e-KYC)",
-          "To receive Direct Benefit Transfer (DBT) payments",
-          "To link multiple bank accounts",
-          "To get a new debit card"
-        ],
-        correctAnswer: "To receive Direct Benefit Transfer (DBT) payments",
-        explanation: "Seeding specifically maps your Aadhaar to one bank account with NPCI to receive all government subsidies and benefits."
-      },
-      {
-        question: "How can you check if your bank account is Aadhaar-seeded for DBT?",
-        options: [
-          "By calling the bank's customer care",
-          "By visiting the bank branch",
-          "Through the UIDAI website's 'Check Aadhaar/Bank Linking Status' service",
-          "All of the above"
-        ],
-        correctAnswer: "Through the UIDAI website's 'Check Aadhaar/Bank Linking Status' service",
-        explanation: "The official UIDAI website provides the definitive status of which bank account is seeded for DBT."
-      },
-      {
-        question: "How many bank accounts can be seeded with your Aadhaar for receiving DBT at one time?",
-        options: [
-          "As many as you have",
-          "Only two",
-          "Only one",
-          "None"
-        ],
-        correctAnswer: "Only one",
-        explanation: "Only one account can be the designated DBT recipient at a time. Seeding a new account automatically de-seeds the previous one."
-      },
-      {
-        question: "Is there a fee for getting your bank account Aadhaar-seeded?",
-        options: [
-          "Yes, a nominal fee of Rs. 50",
-          "No, it is a free service",
-          "Yes, but only for private banks",
-          "It depends on the bank branch"
-        ],
-        correctAnswer: "No, it is a free service",
-        explanation: "Banks are mandated not to charge any fees for the Aadhaar seeding process."
-      },
-      {
-        question: "What does DBT stand for?",
-        options: [
-            "Direct Bank Transaction",
-            "Digital Banking Transfer",
-            "Direct Benefit Transfer",
-            "Dynamic Benefit Transaction"
-        ],
-        correctAnswer: "Direct Benefit Transfer",
-        explanation: "DBT is the government's program to transfer subsidies directly into beneficiaries' bank accounts."
-      }
-    ],
     // Poster Page
     posterTitle: 'Secure Your Scholarship!',
     posterSubtitle: 'Is Your Bank Account DBT-Ready?',
@@ -184,7 +105,7 @@ export const content: Record<Language, any> = {
     pamphletSeededDesc: 'Specially mapped to receive all government benefits. This is mandatory.',
     pamphletHowToSeedTitle: 'How to Seed Your Account',
     pamphletStep1: 'Go to your bank branch.',
-    pamphletStep2: 'Ask for the "Aadhaar Seeding Consent Form".',
+    pamphletStep2: '"Ask for the "Aadhaar Seeding Consent Form".',
     pamphletStep3: 'Fill and submit it with a copy of your Aadhaar card.',
     pamphletStep4: "It's a FREE service!",
     pamphletCheckStatusTitle: 'Check Your Status',
@@ -194,14 +115,12 @@ export const content: Record<Language, any> = {
   hi: {
     // Header
     home: 'होम',
-    quiz: 'प्रश्नोत्तरी',
     resources: 'संसाधन',
     faq: 'अक्सर पूछे जाने वाले प्रश्न',
     // Hero
     heroTitle: 'अपनी छात्रवृत्ति सुरक्षित करें',
     heroSubtitle: 'समय पर वित्तीय सहायता की कुंजी को समझें: एक डीबीटी-सक्षम, आधार-वरीयता प्राप्त बैंक खाता।',
     learnButton: 'अंतर जानें',
-    quizButton: 'प्रश्नोत्तरी लें',
     // Information Hub
     infoHubTitle: 'आधार लिंक्ड बनाम आधार सीडेड (डीबीटी-सक्षम)',
     infoHubDescription: "अंतर को समझना महत्वपूर्ण है। जबकि दोनों महत्वपूर्ण हैं, केवल एक यह सुनिश्चित करता है कि आपको छात्रवृत्ति निधि सीधे और समय पर प्राप्त हो।",
@@ -237,12 +156,6 @@ export const content: Record<Language, any> = {
     step3Description: 'अपने आधार कार्ड की एक स्व-सत्यापित प्रति संलग्न करें और इसे बैंक अधिकारी को जमा करें।',
     step4Title: 'पुष्टि',
     step4Description: 'आपका बैंक कुछ दिनों में अनुरोध को संसाधित करेगा। आप यूआईडीएआई वेबसाइट पर स्थिति की जांच कर सकते हैं।',
-    // Quiz CTA
-    quizCtaTitle: 'अपने ज्ञान का परीक्षण करें',
-    quizCtaDescription: 'क्या आपको लगता है कि आप आधार सीडिंग और डीबीटी के बारे में सब कुछ जानते हैं? यह जानने और अपनी समझ को मजबूत करने के लिए हमारी त्वरित, गेमीफाइड प्रश्नोत्तरी लें।',
-    quizCtaCardTitle: 'क्या आप आधारअवेयर हैं?',
-    quizCtaCardDescription: "यह जांचने के लिए हमारी मजेदार 5-प्रश्नों वाली प्रश्नोत्तरी लें कि आप प्रक्रिया को कितनी अच्छी तरह समझते हैं। यह सीखने का एक शानदार तरीका है!",
-    quizCtaButton: 'प्रश्नोत्तरी शुरू करें',
     // FAQ
     faqTitle: 'अक्सर पूछे जाने वाले प्रश्न',
     faqDescription: "और प्रश्न हैं? हमारे पास छात्रों के कुछ सबसे आम प्रश्नों के उत्तर हैं।",
@@ -277,77 +190,6 @@ export const content: Record<Language, any> = {
     footerDisclaimer: 'यह जागरूकता बढ़ाने के लिए बनाया गया एक सूचनात्मक उपकरण है। आधिकारिक प्रक्रियाओं और जानकारी के लिए, कृपया अपने बैंक, शैक्षणिक संस्थान और आधिकारिक सरकारी वेबसाइटों से परामर्श करें।',
     footerDbtLink: 'आधिकारिक डीबीटी भारत पोर्टल पर जाएं',
     footerCopyright: `© ${new Date().getFullYear()} आधारअवेयर। सर्वाधिकार सुरक्षित।`,
-    // Quiz Page
-    quizTitle: 'आधार और डीबीटी प्रश्नोत्तरी',
-    quizCompletedTitle: 'प्रश्नोत्तरी पूरी हुई!',
-    quizScore: 'आपका स्कोर:',
-    quizResultPerfect: "🎉 बहुत बढ़िया! आप एक आधारअवेयर विशेषज्ञ हैं! 🎉",
-    quizResultGood: 'अच्छा काम! आपको अच्छी समझ है।',
-    quizResultReview: 'अधिक जानने के लिए आपको जानकारी अनुभागों की समीक्षा करनी पड़ सकती है।',
-    quizPlayAgainButton: 'फिर से खेलें',
-    quizCorrect: 'सही!',
-    quizIncorrect: 'गलत',
-    quizNextButton: 'अगला प्रश्न',
-    quizFinishButton: 'समाप्त',
-    quizSubmitButton: 'प्रस्तुत',
-    quizQuestionProgress: 'प्रश्न',
-    quizQuestions: [
-      {
-        question: "बैंक खाते में आधार 'सीडिंग' का प्राथमिक उद्देश्य क्या है?",
-        options: [
-          "पहचान सत्यापन (ई-केवाईसी) के लिए",
-          "प्रत्यक्ष लाभ अंतरण (डीबीटी) भुगतान प्राप्त करने के लिए",
-          "कई बैंक खातों को जोड़ने के लिए",
-          "एक नया डेबिट कार्ड प्राप्त करने के लिए"
-        ],
-        correctAnswer: "प्रत्यक्ष लाभ अंतरण (डीबीटी) भुगतान प्राप्त करने के लिए",
-        explanation: "सीडिंग विशेष रूप से आपके आधार को एक बैंक खाते के साथ एनपीसीआई से मैप करता है ताकि सभी सरकारी सब्सिडी और लाभ प्राप्त हो सकें।"
-      },
-      {
-        question: "आपका बैंक खाता डीबीटी के लिए आधार-सीड किया गया है या नहीं, यह आप कैसे जांच सकते हैं?",
-        options: [
-          "बैंक के कस्टमर केयर को कॉल करके",
-          "बैंक शाखा में जाकर",
-          "यूआईडीएआई वेबसाइट की 'आधार/बैंक लिंकिंग स्थिति जांचें' सेवा के माध्यम से",
-          "ऊपर के सभी"
-        ],
-        correctAnswer: "यूआईडीएआई वेबसाइट की 'आधार/बैंक लिंकिंग स्थिति जांचें' सेवा के माध्यम से",
-        explanation: "आधिकारिक यूआईडीएआई वेबसाइट यह निश्चित स्थिति प्रदान करती है कि कौन सा बैंक खाता डीबीटी के लिए सीड किया गया है।"
-      },
-      {
-        question: "एक समय में डीबीटी प्राप्त करने के लिए आपके आधार के साथ कितने बैंक खाते सीड किए जा सकते हैं?",
-        options: [
-          "जितने आपके पास हैं",
-          "केवल दो",
-          "केवल एक",
-          "कोई नहीं"
-        ],
-        correctAnswer: "केवल एक",
-        explanation: "एक समय में केवल एक खाता ही नामित डीबीटी प्राप्तकर्ता हो सकता है। एक नया खाता सीड करने से पिछला खाता स्वतः डी-सीड हो जाता है।"
-      },
-      {
-        question: "आपके बैंक खाते को आधार-सीड कराने के लिए कोई शुल्क है?",
-        options: [
-          "हाँ, 50 रुपये का मामूली शुल्क",
-          "नहीं, यह एक निःशुल्क सेवा है",
-          "हाँ, लेकिन केवल निजी बैंकों के लिए",
-          "यह बैंक शाखा पर निर्भर करता है"
-        ],
-        correctAnswer: "नहीं, यह एक निःशुल्क सेवा है",
-        explanation: "बैंकों को आधार सीडिंग प्रक्रिया के लिए कोई शुल्क नहीं लेने का आदेश है।"
-      },
-      {
-        question: "डीबीटी का पूरा नाम क्या है?",
-        options: [
-            "डायरेक्ट बैंक ट्रांजैक्शन",
-            "डिजिटल बैंकिंग ट्रांसफर",
-            "डायरेक्ट बेनिफिट ट्रांसफर",
-            "डायनामिक बेनिफिट ट्रांजैक्शन"
-        ],
-        correctAnswer: "डायरेक्ट बेनिफिट ट्रांसफर",
-        explanation: "डीबीटी लाभार्थियों के बैंक खातों में सीधे सब्सिडी स्थानांतरित करने का सरकार का कार्यक्रम है।"
-      }
-    ],
     // Poster Page
     posterTitle: 'अपनी छात्रवृत्ति सुरक्षित करें!',
     posterSubtitle: 'क्या आपका बैंक खाता डीबीटी के लिए तैयार है?',
@@ -383,14 +225,12 @@ export const content: Record<Language, any> = {
   ta: {
     // Header
     home: 'முகப்பு',
-    quiz: 'வினாடி வினா',
     resources: 'ஆதாரங்கள்',
     faq: 'அடிக்கடி கேட்கப்படும் கேள்விகள்',
     // Hero
     heroTitle: 'உங்கள் உதவித்தொகையைப் பாதுகாக்கவும்',
     heroSubtitle: 'சரியான நேரத்தில் நிதி உதவி பெறுவதற்கான திறவுகோலைப் புரிந்து கொள்ளுங்கள்: ஒரு டிபிடி-இயக்கப்பட்ட, ஆதார்-விதைக்கப்பட்ட வங்கி கணக்கு.',
     learnButton: 'வித்தியாசத்தை அறியுங்கள்',
-    quizButton: 'வினாடி வினாவை எடுங்கள்',
     // Information Hub
     infoHubTitle: 'ஆதார் இணைக்கப்பட்டது மற்றும் ஆதார் விதைக்கப்பட்டது (டிபிடி-இயக்கப்பட்டது)',
     infoHubDescription: "வித்தியாசத்தைப் புரிந்துகொள்வது முக்கியம். இரண்டும் முக்கியமானவை என்றாலும், ஒன்று மட்டுமே உங்கள் கல்வி உதவித்தொகையை நேரடியாகவும் சரியான நேரத்திலும் பெறுவதை உறுதி செய்கிறது.",
@@ -426,12 +266,6 @@ export const content: Record<Language, any> = {
     step3Description: 'உங்கள் ஆதார் அட்டையின் சுய சான்றளிக்கப்பட்ட நகலை இணைத்து வங்கி அதிகாரியிடம் சமர்ப்பிக்கவும்.',
     step4Title: 'உறுதிப்படுத்தல்',
     step4Description: 'உங்கள் வங்கி சில நாட்களில் கோரிக்கையைச் செயல்படுத்தும். UIDAI இணையதளத்தில் நிலையை நீங்கள் சரிபார்க்கலாம்.',
-    // Quiz CTA
-    quizCtaTitle: 'உங்கள் அறிவை சோதிக்கவும்',
-    quizCtaDescription: 'ஆதார் விதைப்பு மற்றும் டிபிடி பற்றி எல்லாம் தெரியும் என்று நினைக்கிறீர்களா? கண்டுபிடிக்கவும் உங்கள் புரிதலை உறுதிப்படுத்தவும் எங்கள் விரைவான, விளையாட்டு வினாடி வினாவை எடுங்கள்.',
-    quizCtaCardTitle: 'நீங்கள் ஆதார்அவேர்?',
-    quizCtaCardDescription: "செயல்முறையை நீங்கள் எவ்வளவு நன்றாக புரிந்துகொள்கிறீர்கள் என்பதை சரிபார்க்க எங்கள் வேடிக்கையான 5-கேள்வி வினாடி வினாவை எடுங்கள். இது கற்றுக்கொள்ள ஒரு சிறந்த வழி!",
-    quizCtaButton: 'வினாடி வினாவைத் தொடங்குங்கள்',
     // FAQ
     faqTitle: 'அடிக்கடி கேட்கப்படும் கேள்விகள்',
     faqDescription: "மேலும் கேள்விகள் உள்ளதா? மாணவர்களிடமிருந்து மிகவும் பொதுவான சில கேள்விகளுக்கான பதில்கள் எங்களிடம் உள்ளன.",
@@ -466,77 +300,6 @@ export const content: Record<Language, any> = {
     footerDisclaimer: 'இது விழிப்புணர்வை ஏற்படுத்துவதற்காக உருவாக்கப்பட்ட ஒரு தகவல் கருவி. அதிகாரப்பூர்வ நடைமுறைகள் மற்றும் தகவல்களுக்கு, உங்கள் வங்கி, கல்வி நிறுவனம் மற்றும் அதிகாரப்பூர்வ அரசாங்க வலைத்தளங்களைப் பார்க்கவும்.',
     footerDbtLink: 'அதிகாரப்பூர்வ டிபிடி பாரத் போர்ட்டலைப் பார்வையிடவும்',
     footerCopyright: `© ${new Date().getFullYear()} ஆதார்அவேர். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.`,
-    // Quiz Page
-    quizTitle: 'ஆதார் & டிபிடி வினாடி வினா',
-    quizCompletedTitle: 'வினாடி வினா முடிந்தது!',
-    quizScore: 'உங்கள் மதிப்பெண்:',
-    quizResultPerfect: "🎉 tuyệt vời! நீங்கள் ஒரு ஆதார்அவேர் நிபுணர்! 🎉",
-    quizResultGood: 'நல்ல வேலை! உங்களுக்கு நல்ல புரிதல் உள்ளது.',
-    quizResultReview: 'மேலும் அறிய தகவல் பிரிவுகளை நீங்கள் மதிப்பாய்வு செய்ய விரும்பலாம்.',
-    quizPlayAgainButton: 'மீண்டும் விளையாடு',
-    quizCorrect: 'சரி!',
-    quizIncorrect: 'தவறு',
-    quizNextButton: 'அடுத்த கேள்வி',
-    quizFinishButton: 'முடி',
-    quizSubmitButton: 'சமர்ப்பிக்கவும்',
-    quizQuestionProgress: 'கேள்வி',
-    quizQuestions: [
-      {
-        question: "வங்கிக் கணக்கில் ஆதார் 'விதைப்பின்' முக்கிய நோக்கம் என்ன?",
-        options: [
-          "அடையாள சரிபார்ப்புக்காக (e-KYC)",
-          "நேரடி பலன் பரிமாற்றம் (DBT) கொடுப்பனவுகளைப் பெற",
-          "பல வங்கிக் கணக்குகளை இணைக்க",
-          "புதிய டெபிட் கார்டு பெற"
-        ],
-        correctAnswer: "நேரடி பலன் பரிமாற்றம் (DBT) கொடுப்பனவுகளைப் பெற",
-        explanation: "விதைப்பு உங்கள் ஆதாரை ஒரு வங்கிக் கணக்குடன் NPCI உடன் இணைத்து அனைத்து அரசாங்க மானியங்களையும் பலன்களையும் பெறுகிறது."
-      },
-      {
-        question: "உங்கள் வங்கிக் கணக்கு டிபிடிக்கு ஆதார்-விதைக்கப்பட்டுள்ளதா என்பதை எப்படி சரிபார்க்கலாம்?",
-        options: [
-          "வங்கியின் வாடிக்கையாளர் சேவையை அழைப்பதன் மூலம்",
-          "வங்கி கிளைக்குச் செல்வதன் மூலம்",
-          "UIDAI இணையதளத்தின் 'ஆதார்/வங்கி இணைப்பு நிலையை சரிபார்க்கவும்' சேவையின் மூலம்",
-          "மேற்கூறிய அனைத்தும்"
-        ],
-        correctAnswer: "UIDAI இணையதளத்தின் 'ஆதார்/வங்கி இணைப்பு நிலையை சரிபார்க்கவும்' சேவையின் மூலம்",
-        explanation: "அதிகாரப்பூர்வ UIDAI இணையதளம் எந்த வங்கிக் கணக்கு டிபிடிக்கு விதைக்கப்பட்டுள்ளது என்பதற்கான உறுதியான நிலையை வழங்குகிறது."
-      },
-      {
-        question: "ஒரு நேரத்தில் டிபிடி பெற உங்கள் ஆதாருடன் எத்தனை வங்கிக் கணக்குகளை விதைக்க முடியும்?",
-        options: [
-          "உங்களிடம் உள்ளത്രയും",
-          "இரண்டு மட்டும்",
-          "ஒன்று மட்டும்",
-          "ഒന്നുമില്ല"
-        ],
-        correctAnswer: "ஒன்று மட்டும்",
-        explanation: "ஒரு நேரத்தில் ஒரு கணக்கு மட்டுமே நியமிக்கப்பட்ட டிபிடி பெறுநராக இருக்க முடியும். ஒரு புதிய கணக்கை விதைப்பது முந்தையதை தானாகவே நீக்கிவிடும்."
-      },
-      {
-        question: "உங்கள் வங்கிக் கணக்கை ஆதார்-விதைக்க கட்டணம் உள்ளதா?",
-        options: [
-          "ஆம், ரூ. 50 નજીવી கட்டணம்",
-          "இல்லை, இது ஒரு இலவச சேவை",
-          "ஆம், ஆனால் தனியார் வங்கிகளுக்கு மட்டும்",
-          "இது வங்கி கிளையைப் பொறுத்தது"
-        ],
-        correctAnswer: "இல்லை, இது ஒரு இலவச சேவை",
-        explanation: "ஆதார் விதைப்பு செயல்முறைக்கு எந்த கட்டணமும் வசூலிக்க வேண்டாம் என்று வங்கிகளுக்கு கட்டளையிடப்பட்டுள்ளது."
-      },
-      {
-        question: "டிபிடி என்பதன் விரிவாக்கம் என்ன?",
-        options: [
-            "நேரடி வங்கி பரிவர்த்தனை",
-            "டிஜிட்டல் வங்கி பரிமாற்றம்",
-            "நேரடி பலன் பரிமாற்றம்",
-            "டைனமிக் பலன் பரிவர்த்தனை"
-        ],
-        correctAnswer: "நேரடி பலன் பரிமாற்றம்",
-        explanation: "டிபிடி என்பது பயனாளிகளின் வங்கிக் கணக்குகளில் நேரடியாக மானியங்களை மாற்றுவதற்கான அரசாங்கத்தின் திட்டமாகும்."
-      }
-    ],
     // Poster Page
     posterTitle: 'உங்கள் உதவித்தொகையைப் பாதுகாத்திடுங்கள்!',
     posterSubtitle: 'உங்கள் வங்கிக் கணக்கு டிபிடிக்கு సిద్ధంగా உள்ளதா?',
@@ -572,14 +335,12 @@ export const content: Record<Language, any> = {
   ml: {
     // Header
     home: 'ഹോം',
-    quiz: 'ക്വിസ്',
     resources: 'വിഭവങ്ങൾ',
     faq: 'പതിവുചോദ്യങ്ങൾ',
     // Hero
     heroTitle: 'നിങ്ങളുടെ സ്കോളർഷിപ്പ് സുരക്ഷിതമാക്കുക',
     heroSubtitle: 'സമയബന്ധിതമായ സാമ്പത്തിക സഹായത്തിനുള്ള താക്കോൽ മനസ്സിലാക്കുക: ഒരു ഡിബിടി-പ്രാപ്‌തമാക്കിയ, ആധാർ-വിത്ത് ചെയ്ത ബാങ്ക് അക്കൗണ്ട്.',
     learnButton: 'വ്യത്യാസം പഠിക്കുക',
-    quizButton: 'ക്വിസ് എടുക്കുക',
     // Information Hub
     infoHubTitle: 'ആധാർ ലിങ്ക് ചെയ്തതും ആധാർ സീഡ് ചെയ്തതും (ഡിബിടി-പ്രാപ്തമാക്കിയത്)',
     infoHubDescription: "വ്യത്യാസം മനസ്സിലാക്കേണ്ടത് പ്രധാനമാണ്. രണ്ടും പ്രധാനമാണെങ്കിലും, ഒന്ന് മാത്രം നിങ്ങളുടെ സ്കോളർഷിപ്പ് ഫണ്ടുകൾ നേരിട്ടും സമയബന്ധിതമായും ലഭിക്കുന്നുവെന്ന് ഉറപ്പാക്കുന്നു.",
@@ -615,12 +376,6 @@ export const content: Record<Language, any> = {
     step3Description: 'നിങ്ങളുടെ ആധാർ കാർഡിന്റെ സ്വയം സാക്ഷ്യപ്പെടുത്തിയ പകർപ്പ് അറ്റാച്ചുചെയ്ത് ബാങ്ക് ഉദ്യോഗസ്ഥന് സമർപ്പിക്കുക.',
     step4Title: 'സ്ഥിരീകരണം',
     step4Description: 'നിങ്ങളുടെ ബാങ്ക് ഏതാനും ദിവസങ്ങൾക്കുള്ളിൽ അഭ്യർത്ഥന പ്രോസസ്സ് ചെയ്യും. നിങ്ങൾക്ക് യുഐഡിഎഐ വെബ്സൈറ്റിൽ സ്റ്റാറ്റസ് പരിശോധിക്കാം.',
-    // Quiz CTA
-    quizCtaTitle: 'നിങ്ങളുടെ അറിവ് പരിശോധിക്കുക',
-    quizCtaDescription: 'ആധാർ സീഡിംഗിനെയും ഡിബിടിയെയും കുറിച്ച് എല്ലാം അറിയാമെന്ന് കരുതുന്നുണ്ടോ? കണ്ടെത്താനും നിങ്ങളുടെ ധാരണ ഉറപ്പിക്കാനും ഞങ്ങളുടെ ദ്രുതവും ഗെയിമിഫൈഡ് ക്വിസ് എടുക്കുക.',
-    quizCtaCardTitle: 'നിങ്ങൾ ആധാർഅവെയർ ആണോ?',
-    quizCtaCardDescription: "പ്രക്രിയ നിങ്ങൾ എത്രത്തോളം നന്നായി മനസ്സിലാക്കുന്നുവെന്ന് പരിശോധിക്കാൻ ഞങ്ങളുടെ രസകരമായ 5-ചോദ്യ ക്വിസ് എടുക്കുക. ഇത് പഠിക്കാനുള്ള മികച്ച മാർഗമാണ്!",
-    quizCtaButton: 'ക്വിസ് ആരംഭിക്കുക',
     // FAQ
     faqTitle: 'പതിവുചോദ്യങ്ങൾ',
     faqDescription: "കൂടുതൽ ചോദ്യങ്ങളുണ്ടോ? വിദ്യാർത്ഥികളിൽ നിന്നുള്ള ഏറ്റവും സാധാരണമായ ചില ചോദ്യങ്ങൾക്ക് ഞങ്ങൾക്ക് ഉത്തരങ്ങളുണ്ട്.",
@@ -655,77 +410,6 @@ export const content: Record<Language, any> = {
     footerDisclaimer: 'അവബോധം വളർത്തുന്നതിനായി സൃഷിച്ച ഒരു വിവര ഉപകരണമാണിത്. ഔദ്യോഗിക നടപടിക്രമങ്ങൾക്കും വിവരങ്ങൾക്കുമായി, ദയവായി നിങ്ങളുടെ ബാങ്ക്, വിദ്യാഭ്യാസ സ്ഥാപനം, ഔദ്യോഗിക സർക്കാർ വെബ്സൈറ്റുകൾ എന്നിവ പരിശോധിക്കുക.',
     footerDbtLink: 'ഔദ്യോഗിക ഡിബിടി ഭാരത് പോർട്ടൽ സന്ദർശിക്കുക',
     footerCopyright: `© ${new Date().getFullYear()} ആധാർഅവെയർ. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.`,
-     // Quiz Page
-    quizTitle: 'ആധാർ & ഡിബിടി ക്വിസ്',
-    quizCompletedTitle: 'ക്വിസ് പൂർത്തിയായി!',
-    quizScore: 'നിങ്ങളുടെ സ്കോർ:',
-    quizResultPerfect: "🎉 കൊള്ളാം! നിങ്ങൾ ഒരു ആധാർഅവെയർ വിദഗ്ദ്ധനാണ്! 🎉",
-    quizResultGood: 'നല്ല ശ്രമം! നിങ്ങൾക്ക് നല്ല ധാരണയുണ്ട്.',
-    quizResultReview: 'കൂടുതൽ പഠിക്കാൻ നിങ്ങൾക്ക് വിവര വിഭാഗങ്ങൾ അവലോകനം ചെയ്യേണ്ടി വന്നേക്കാം.',
-    quizPlayAgainButton: 'വീണ്ടും കളിക്കുക',
-    quizCorrect: 'ശരിയാണ്!',
-    quizIncorrect: 'തെറ്റാണ്',
-    quizNextButton: 'അടുത്ത ചോദ്യം',
-    quizFinishButton: 'പൂർത്തിയാക്കുക',
-    quizSubmitButton: 'സമർപ്പിക്കുക',
-    quizQuestionProgress: 'ചോദ്യം',
-    quizQuestions: [
-      {
-        question: "ബാങ്ക് അക്കൗണ്ടിൽ ആധാർ 'സീഡിംഗിന്റെ' പ്രാഥമിക ലക്ഷ്യം എന്താണ്?",
-        options: [
-          "തിരിച്ചറിയൽ പരിശോധനയ്ക്ക് (ഇ-കെവൈസി)",
-          "നേരിട്ടുള്ള ആനുകൂല്യ കൈമാറ്റം (ഡിബിടി) പേയ്‌മെന്റുകൾ ലഭിക്കുന്നതിന്",
-          "ഒന്നിലധികം ബാങ്ക് അക്കൗണ്ടുകൾ ലിങ്ക് ചെയ്യുന്നതിന്",
-          "ഒരു പുതിയ ഡെബിറ്റ് കാർഡ് ലഭിക്കുന്നതിന്"
-        ],
-        correctAnswer: "നേരിട്ടുള്ള ആനുകൂല്യ കൈമാറ്റം (ഡിബിടി) പേയ്‌മെന്റുകൾ ലഭിക്കുന്നതിന്",
-        explanation: "എല്ലാ സർക്കാർ സബ്സിഡികളും ആനുകൂല്യങ്ങളും ലഭിക്കുന്നതിന് എൻപിസിഐയുമായി നിങ്ങളുടെ ആധാർ ഒരു ബാങ്ക് അക്കൗണ്ടിലേക്ക് സീഡിംഗ് പ്രത്യേകമായി മാപ്പ് ചെയ്യുന്നു."
-      },
-      {
-        question: "നിങ്ങളുടെ ബാങ്ക് അക്കൗണ്ട് ഡിബിടിക്കായി ആധാർ-സീഡ് ചെയ്തിട്ടുണ്ടോ എന്ന് എങ്ങനെ പരിശോധിക്കാം?",
-        options: [
-          "ബാങ്കിന്റെ കസ്റ്റമർ കെയറിൽ വിളിച്ച്",
-          "ബാങ്ക് ശാഖ സന്ദർശിച്ച്",
-          "യുഐഡിഎഐ വെബ്സൈറ്റിലെ 'ആധാർ/ബാങ്ക് ലിങ്കിംഗ് നില പരിശോധിക്കുക' സേവനത്തിലൂടെ",
-          "മുകളിൽ പറഞ്ഞവയെല്ലാം"
-        ],
-        correctAnswer: "യുഐഡിഎഐ വെബ്സൈറ്റിലെ 'ആധാർ/ബാങ്ക് ലിങ്കിംഗ് നില പരിശോധിക്കുക' സേവനത്തിലൂടെ",
-        explanation: "ഏത് ബാങ്ക് അക്കൗണ്ടാണ് ഡിബിടിക്കായി സീഡ് ചെയ്തിരിക്കുന്നത് എന്നതിൻ്റെ കൃത്യമായ സ്റ്റാറ്റസ് ഔദ്യോഗിക യുഐഡിഎഐ വെബ്സൈറ്റ് നൽകുന്നു."
-      },
-      {
-        question: "ഒരു സമയം ഡിബിടി ലഭിക്കുന്നതിന് നിങ്ങളുടെ ആധാറുമായി എത്ര ബാങ്ക് അക്കൗണ്ടുകൾ സീഡ് ചെയ്യാം?",
-        options: [
-          "നിങ്ങൾക്ക് ഉള്ളത്രയും",
-          "രണ്ടെണ്ണം മാത്രം",
-          "ഒന്നു മാത്രം",
-          "ഒന്നുമില്ല"
-        ],
-        correctAnswer: "ഒന്നു മാത്രം",
-        explanation: "ഒരു സമയം ഒരു അക്കൗണ്ടിന് മാത്രമേ നിയുക്ത ഡിബിടി സ്വീകർത്താവാകാൻ കഴിയൂ. ഒരു പുതിയ അക്കൗണ്ട് സീഡ് ചെയ്യുന്നത് പഴയതിനെ യാന്ത്രികമായി ഡീ-സീഡ് ചെയ്യും."
-      },
-      {
-        question: "നിങ്ങളുടെ ബാങ്ക് അക്കൗണ്ട് ആധാർ-സീഡ് ചെയ്യുന്നതിന് ഫീസ് ഉണ്ടോ?",
-        options: [
-          "അതെ, 50 രൂപ നാമമാത്രമായ ഫീസ്",
-          "ഇല്ല, ഇതൊരു സൗജന്യ സേവനമാണ്",
-          "അതെ, എന്നാൽ സ്വകാര്യ ബാങ്കുകൾക്ക് മാത്രം",
-          "അത് ബാങ്ക് ശാഖയെ ആശ്രയിച്ചിരിക്കുന്നു"
-        ],
-        correctAnswer: "ഇല്ല, ഇതൊരു സൗജന്യ സേവനമാണ്",
-        explanation: "ആധാർ സീഡിംഗ് പ്രക്രിയക്ക് യാതൊരു ഫീസും ഈടാക്കരുതെന്ന് ബാങ്കുകൾക്ക് നിർദ്ദേശമുണ്ട്."
-      },
-      {
-        question: "ഡിബിടി എന്നതിൻ്റെ പൂർണ്ണരൂപം എന്താണ്?",
-        options: [
-            "ഡയറക്ട് ബാങ്ക് ട്രാൻസാക്ഷൻ",
-            "ഡിജിറ്റൽ ബാങ്കിംഗ് ട്രാൻസ്ഫർ",
-            "ഡയറക്ട് ബെനഫിറ്റ് ട്രാൻസ്ഫർ",
-            "ഡൈനാമിക് ബെനഫിറ്റ് ട്രാൻസാക്ഷൻ"
-        ],
-        correctAnswer: "ഡയറക്ട് ബെനഫിറ്റ് ട്രാൻസ്ഫർ",
-        explanation: "ഗുണഭോക്താക്കളുടെ ബാങ്ക് അക്കൗണ്ടുകളിലേക്ക് നേരിട്ട് സബ്സിഡികൾ കൈമാറുന്നതിനുള്ള സർക്കാരിന്റെ പരിപാടിയാണ് ഡിബിടി."
-      }
-    ],
     // Poster Page
     posterTitle: 'നിങ്ങളുടെ സ്കോളർഷിപ്പ് സുരക്ഷിതമാക്കൂ!',
     posterSubtitle: 'നിങ്ങളുടെ ബാങ്ക് അക്കൗണ്ട് ഡിബിടി-ക്ക് തയ്യാറാണോ?',
