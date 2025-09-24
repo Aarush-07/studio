@@ -11,6 +11,7 @@ export const content: Record<Language, any> = {
     heroTitle: 'Secure Your Scholarship',
     heroSubtitle: 'Understand the key to timely financial aid: a DBT-enabled, Aadhaar-seeded bank account.',
     learnButton: 'Learn the Difference',
+    checkEligibilityButton: 'Check Eligibility',
     // Information Hub
     infoHubTitle: 'Aadhaar Linked vs. Aadhaar Seeded (DBT-Enabled)',
     infoHubDescription: "It's crucial to understand the difference. While both are important, only one ensures you receive scholarship funds directly and on time.",
@@ -128,6 +129,7 @@ export const content: Record<Language, any> = {
     heroTitle: 'अपनी छात्रवृत्ति सुरक्षित करें',
     heroSubtitle: 'समय पर वित्तीय सहायता की कुंजी को समझें: एक डीबीटी-सक्षम, आधार-वरीयता प्राप्त बैंक खाता।',
     learnButton: 'अंतर जानें',
+    checkEligibilityButton: 'पात्रता जांचें',
     // Information Hub
     infoHubTitle: 'आधार लिंक्ड बनाम आधार सीडेड (डीबीटी-सक्षम)',
     infoHubDescription: "अंतर को समझना महत्वपूर्ण है। जबकि दोनों महत्वपूर्ण हैं, केवल एक यह सुनिश्चित करता है कि आपको छात्रवृत्ति निधि सीधे और समय पर प्राप्त हो।",
@@ -245,6 +247,7 @@ export const content: Record<Language, any> = {
     heroTitle: 'உங்கள் உதவித்தொகையைப் பாதுகாக்கவும்',
     heroSubtitle: 'சரியான நேரத்தில் நிதி உதவி பெறுவதற்கான திறவுகோலைப் புரிந்து கொள்ளுங்கள்: ஒரு டிபிடி-இயக்கப்பட்ட, ஆதார்-விதைக்கப்பட்ட வங்கி கணக்கு.',
     learnButton: 'வித்தியாசத்தை அறியுங்கள்',
+    checkEligibilityButton: 'தகுதியைச் சரிபார்க்கவும்',
     // Information Hub
     infoHubTitle: 'ஆதார் இணைக்கப்பட்டது மற்றும் ஆதார் விதைக்கப்பட்டது (டிபிடி-இயக்கப்பட்டது)',
     infoHubDescription: "வித்தியாசத்தைப் புரிந்துகொள்வது முக்கியம். இரண்டும் முக்கியமானவை என்றாலும், ஒன்று மட்டுமே உங்கள் கல்வி உதவித்தொகையை நேரடியாகவும் சரியான நேரத்திலும் பெறுவதை உறுதி செய்கிறது.",
@@ -266,7 +269,7 @@ export const content: Record<Language, any> = {
     benefit2Title: 'பாதுப்பானது மற்றும் வெளிப்படையானது',
     benefit2Description: 'ஆதார் அடிப்படையிலான இடமாற்றங்கள் மிகவும் பாதுகாப்பானவை, மோசடி அபாயத்தைக் குறைக்கின்றன. ஒவ்வொரு பரிவர்த்தனைக்கும் நீங்கள் ஒரு எஸ்எம்எஸ் அறிவிப்பைப் பெறுவீர்கள், முழு வெளிப்படைத்தன்மையை உறுதிசெய்கிறது.',
     benefit3Title: 'அனைத்து திட்டங்களுக்கும் அணுகல்',
-    benefit3Description: 'ஒரே ஒரு டிபிடி-இயக்கப்பட்ட கணக்கு உங்களை 300 க்கും மேற்பட்ட அரசாங்க திட்டங்களின் நலன்களுக்கு தகுதியுடையவராக்குகிறது, தனித்தனி விண்ணப்பங்கள் அல்லது கணக்குகள் தேவையில்லை.',
+    benefit3Description: 'ஒரே ஒரு டிபிடி-இயக்கப்பட்ட கணக்கு உங்களை 300 க்கும் மேற்பட்ட அரசாங்க திட்டங்களின் நலன்களுக்கு தகுதியுடையவராக்குகிறது, தனித்தனி விண்ணப்பங்கள் அல்லது கணக்குகள் தேவையில்லை.',
     benefit4Title: 'எளிமைப்படுத்தப்பட்ட செயல்முறை',
     benefit4Description: "விதைக்கப்பட்டவுடன், நீங்கள் மீண்டும் மீண்டும் வங்கி விவரங்களை வழங்கத் தேவையில்லை. இது எதிர்கால விண்ணப்பங்களை எளிதாக்குகிறது மற்றும் காகிதப்பணியைக் குறைக்கிறது.",
     // Step by Step Guide
@@ -362,6 +365,7 @@ export const content: Record<Language, any> = {
     heroTitle: 'നിങ്ങളുടെ സ്കോളർഷിപ്പ് സുരക്ഷിതമാക്കുക',
     heroSubtitle: 'സമയബന്ധിതമായ സാമ്പത്തിക സഹായത്തിനുള്ള താക്കോൽ മനസ്സിലാക്കുക: ഒരു ഡിബിടി-പ്രാപ്‌തമാക്കിയ, ആധാർ-വിത്ത് ചെയ്ത ബാങ്ക് അക്കൗണ്ട്.',
     learnButton: 'വ്യത്യാസം പഠിക്കുക',
+    checkEligibilityButton: 'യോഗ്യത പരിശോധിക്കുക',
     // Information Hub
     infoHubTitle: 'ആധാർ ലിങ്ക് ചെയ്തതും ആധാർ സീഡ് ചെയ്തതും (ഡിബിടി-പ്രാപ്തമാക്കിയത്)',
     infoHubDescription: "വ്യത്യാസം മനസ്സിലാക്കേണ്ടത് പ്രധാനമാണ്. രണ്ടും പ്രധാനമാണെങ്കിലും, ഒന്ന് മാത്രം നിങ്ങളുടെ സ്കോളർഷിപ്പ് ഫണ്ടുകൾ നേരിട്ടും സമയബന്ധിതമായും ലഭിക്കുന്നുവെന്ന് ഉറപ്പാക്കുന്നു.",

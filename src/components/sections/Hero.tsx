@@ -11,6 +11,7 @@ import Link from 'next/link';
 export default function Hero() {
   const heroImage = PlaceHolderImages.find(p => p.id === 'hero-background');
   const { language } = useLanguage();
+  const langContent = content[language];
 
   return (
     <section className="relative h-[60vh] min-h-[400px] w-full text-white">
@@ -27,19 +28,19 @@ export default function Hero() {
       <div className="absolute inset-0 bg-black/60" />
       <div className="relative z-10 flex h-full flex-col items-center justify-center text-center p-4">
         <h1 className="font-headline text-4xl font-bold md:text-6xl">
-          {content[language].heroTitle}
+          {langContent.heroTitle}
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-slate-200 md:text-xl">
-          {content[language].heroSubtitle}
+          {langContent.heroSubtitle}
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
           <Button size="lg" asChild>
-            <a href="#info-hub">{content[language].learnButton}</a>
+            <a href="#info-hub">{langContent.learnButton}</a>
           </Button>
            <Button size="lg" variant="secondary" asChild>
             <Link href="/scholarship-checker">
                 <Sparkles className="mr-2 h-4 w-4" />
-                Check Eligibility
+                {langContent.checkEligibilityButton}
             </Link>
           </Button>
         </div>
