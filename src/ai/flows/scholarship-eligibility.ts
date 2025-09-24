@@ -40,7 +40,12 @@ const prompt = ai.definePrompt({
   name: 'scholarshipEligibilityPrompt',
   input: {schema: ScholarshipEligibilityInputSchema},
   output: {schema: ScholarshipEligibilityOutputSchema},
-  prompt: `You are an expert on Indian scholarship schemes. Based on the following student details, identify up to 5 relevant government scholarships they might be eligible for. Focus on central government and state-specific schemes.
+  prompt: `You are an expert on Indian scholarship schemes. Your task is to identify relevant government scholarships based on student details.
+
+  Follow these steps using chain of thought reasoning:
+  1.  **Validate Input:** First, carefully examine the student's details. Check if the 'state', 'religion', and 'course' are logical and valid for India. For example, "asdfg" is not a valid state. If any of these fields contain nonsensical or clearly invalid information, you MUST stop and return an empty array for the scholarships. Do not proceed to the next step.
+
+  2.  **Find Scholarships:** If the inputs are valid, identify up to 5 relevant government scholarships (central and state-specific) the student might be eligible for.
 
   Student Details:
   - State: {{state}}
@@ -52,7 +57,7 @@ const prompt = ai.definePrompt({
   - Gender: {{gender}}
   - Course: {{course}}
 
-  For each eligible scholarship, provide its official name, a brief one-sentence description, and the official government URL for more details. The URL must be a valid, official government link (e.g., from scholarships.gov.in, UGC, or state portals). Do not invent scholarships or URLs. If no scholarships match, return an empty array.
+  For each eligible scholarship, provide its official name, a brief one-sentence description, and the official government URL. The URL must be a valid, official government link (e.g., from scholarships.gov.in, UGC, or state portals). Do not invent scholarships or URLs. If no scholarships match after a valid search, return an empty array.
   `,
 });
 
