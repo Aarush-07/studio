@@ -1,13 +1,13 @@
 
-import { Check, HelpCircle, Landmark, Link as LinkIcon, X, AlertTriangle } from 'lucide-react';
+import { Check, HelpCircle, Landmark, Link as LinkIcon, X } from 'lucide-react';
 import { content } from '@/lib/language-content';
-import { getPamphletImage } from '@/app/actions';
 import Image from 'next/image';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+
 
 export default async function PamphletPage() {
   const langContent = content['en'];
-  const imageResult = await getPamphletImage();
+  const pamphletImage = PlaceHolderImages.find(p => p.id === 'pamphlet-image');
 
   return (
     <div className="p-6 bg-background font-sans text-foreground">
@@ -46,24 +46,15 @@ export default async function PamphletPage() {
         </div>
 
         <div className="bg-card p-6 shadow-xl rounded-lg flex flex-col items-center justify-center">
-            {imageResult.success && imageResult.imageUrl ? (
+            {pamphletImage && (
                 <div className="w-full aspect-square relative">
                     <Image 
-                        src={imageResult.imageUrl}
-                        alt="AI-generated pamphlet illustration"
+                        src={pamphletImage.imageUrl}
+                        alt={pamphletImage.description}
+                        data-ai-hint={pamphletImage.imageHint}
                         fill
                         className="object-contain"
                     />
-                </div>
-            ) : (
-                <div className="w-full h-full flex items-center justify-center bg-muted rounded-lg">
-                    <Alert variant="destructive" className="max-w-sm">
-                      <AlertTriangle className="h-4 w-4" />
-                      <AlertTitle>Image Generation Failed</AlertTitle>
-                      <AlertDescription>
-                        {imageResult.error || "Sorry, we couldn't generate an image at this time. Please try again later."}
-                      </AlertDescription>
-                    </Alert>
                 </div>
             )}
              <footer className="text-center text-xs text-muted-foreground mt-6 pt-4 border-t w-full">

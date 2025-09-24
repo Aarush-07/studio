@@ -1,17 +1,15 @@
 
-import { CheckCircle, Info, ShieldCheck, AlertTriangle } from 'lucide-react';
+import { CheckCircle, Info, ShieldCheck } from 'lucide-react';
 import { content } from '@/lib/language-content';
-import { getPosterImage } from '@/app/actions';
 import Image from 'next/image';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 // Re-exporting content for client components on this page if any
 export { content };
 
 export default async function PosterPage() {
-  // Always 'en' on the server for consistency in generation
   const langContent = content['en']; 
-  const imageResult = await getPosterImage();
+  const posterImage = PlaceHolderImages.find(p => p.id === 'poster-image');
 
   return (
     <div className="bg-background text-foreground p-8 font-sans">
@@ -50,23 +48,14 @@ export default async function PosterPage() {
           </div>
           
           <div className="w-full aspect-w-1 aspect-h-1 rounded-lg overflow-hidden shadow-xl">
-             {imageResult.success && imageResult.imageUrl ? (
+             {posterImage && (
                 <Image 
-                    src={imageResult.imageUrl}
-                    alt="AI-generated poster illustration"
+                    src={posterImage.imageUrl}
+                    alt={posterImage.description}
+                    data-ai-hint={posterImage.imageHint}
                     fill
                     className="object-cover"
                 />
-             ) : (
-                <div className="w-full h-full flex items-center justify-center bg-muted">
-                    <Alert variant="destructive" className="max-w-sm">
-                      <AlertTriangle className="h-4 w-4" />
-                      <AlertTitle>Image Generation Failed</AlertTitle>
-                      <AlertDescription>
-                        {imageResult.error || "Sorry, we couldn't generate an image at this time. Please try again later."}
-                      </AlertDescription>
-                    </Alert>
-                </div>
              )}
           </div>
         </main>

@@ -11,6 +11,18 @@
       "description": "A vibrant illustration of students participating in a quiz.",
       "imageUrl": "https://images.unsplash.com/photo-1751713971874-6c384101a5ef?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxxdWl6JTIwaWxsdXN0cmF0aW9ufGVufDB8fHx8MTc1ODYwMjUzMHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "quiz illustration"
+    },
+    {
+      "id": "poster-image",
+      "description": "An image for a student scholarship campaign poster.",
+      "imageUrl": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdHVkZW50JTIwc2Nob2xhcnNoaXB8ZW58MHx8fHwxNzU4OTgxMTAxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "student scholarship"
+    },
+    {
+      "id": "pamphlet-image",
+      "description": "An infographic illustration for an Indian scholarship program pamphlet.",
+      "imageUrl": "https://images.unsplash.com/photo-1543286386-713bdd548da4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxpbmZvZ3JhcGhpY3xlbnwwfHx8fDE3NTg5ODE0MDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "infographic government"
     }
   ]
 }
