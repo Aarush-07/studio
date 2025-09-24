@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Download, QrCode } from 'lucide-react';
+import { Download, QrCode, ExternalLink, Link as LinkIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useLanguage } from '@/hooks/use-language';
 import { content } from '@/lib/language-content';
@@ -17,6 +17,13 @@ const SectionTitle = ({ children }: { children: React.ReactNode }) => (
 const SectionDescription = ({ children }: { children: React.ReactNode }) => (
   <p className="mt-4 max-w-2xl mx-auto text-center text-lg text-muted-foreground">{children}</p>
 );
+
+const officialLinks = [
+    { name: 'National Scholarship Portal', url: 'https://scholarships.gov.in/' },
+    { name: 'UIDAI (Aadhaar)', url: 'https://uidai.gov.in/' },
+    { name: 'DBT Bharat Mission', url: 'https://dbtbharat.gov.in/' },
+    { name: 'NPCI (for Seeding Info)', url: 'https://www.npci.org.in/what-we-do/aadhaar-payments-bridge/product-overview' },
+];
 
 export default function Resources() {
   const [link, setLink] = useState('https://uidai.gov.in/en/my-aadhaar/check-aadhaar-bank-linking-status.html');
@@ -41,7 +48,7 @@ export default function Resources() {
       <SectionDescription>
         {langContent.resourcesDescription}
       </SectionDescription>
-      <div className="mt-12 grid gap-8 md:grid-cols-2">
+      <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
         <Card className="shadow-md">
             <CardHeader>
                 <CardTitle className="font-headline flex items-center gap-3">
@@ -98,6 +105,29 @@ export default function Resources() {
                           {langContent.downloadPamphletButton}
                         </Link>
                     </Button>
+                </div>
+            </CardContent>
+        </Card>
+        <Card className="shadow-md">
+            <CardHeader>
+                <CardTitle className="font-headline flex items-center gap-3">
+                    <LinkIcon className="h-6 w-6" />
+                    {langContent.officialLinksTitle}
+                </CardTitle>
+            </CardHeader>
+            <CardContent>
+                <p className="text-muted-foreground mb-4">
+                    {langContent.officialLinksDescription}
+                </p>
+                <div className="space-y-3">
+                    {officialLinks.map(item => (
+                        <Button key={item.name} variant="outline" className="w-full justify-start" asChild>
+                           <a href={item.url} target="_blank" rel="noopener noreferrer">
+                                <ExternalLink className="mr-2 h-4 w-4" />
+                                {item.name}
+                           </a>
+                        </Button>
+                    ))}
                 </div>
             </CardContent>
         </Card>

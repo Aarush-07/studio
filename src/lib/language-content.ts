@@ -75,6 +75,8 @@ export const content: Record<Language, any> = {
     awarenessMaterialsDescription: 'Download printable posters and pamphlets to spread awareness in your community or institution.',
     downloadPosterButton: 'Download Poster',
     downloadPamphletButton: 'Download Pamphlet',
+    officialLinksTitle: 'Official Links',
+    officialLinksDescription: 'For accurate and official information, always refer to these government websites.',
     // AI Assistant
     aiAssistantTitle: 'Still Have Questions?',
     aiAssistantDescription: 'Use our AI-powered assistant to get instant answers to your specific queries.',
@@ -193,6 +195,8 @@ export const content: Record<Language, any> = {
     awarenessMaterialsDescription: 'अपने समुदाय या संस्थान में जागरूकता फैलाने के लिए प्रिंट करने योग्य पोस्टर और पैम्फलेट डाउनलोड करें।',
     downloadPosterButton: 'पोस्टर डाउनलोड करें',
     downloadPamphletButton: 'पैम्फलेट डाउनलोड करें',
+    officialLinksTitle: 'आधिकारिक लिंक',
+    officialLinksDescription: 'सटीक और आधिकारिक जानकारी के लिए, हमेशा इन सरकारी वेबसाइटों का संदर्भ लें।',
     // AI Assistant
     aiAssistantTitle: 'अभी भी प्रश्न हैं?',
     aiAssistantDescription: 'अपने विशिष्ट प्रश्नों के त्वरित उत्तर प्राप्त करने के लिए हमारे एआई-संचालित सहायक का उपयोग करें।',
@@ -311,6 +315,8 @@ export const content: Record<Language, any> = {
     awarenessMaterialsDescription: 'உங்கள் சமூகத்திலோ அல்லது நிறுவனத்திலோ விழிப்புணர்வைப் பரப்ப அச்சிடக்கூடிய சுவரொட்டிகள் மற்றும் துண்டுப் பிரசுரங்களைப் பதிவிறக்கவும்.',
     downloadPosterButton: 'சுவரொட்டியைப் பதிவிறக்கு',
     downloadPamphletButton: 'துண்டுப் பிரசுரத்தைப் பதிவிறக்கு',
+    officialLinksTitle: 'அதிகாரப்பூர்வ இணைப்புகள்',
+    officialLinksDescription: 'சரியான மற்றும் அதிகாரப்பூர்வ தகவல்களுக்கு, எப்போதும் இந்த அரசாங்க வலைத்தளங்களைப் பார்க்கவும்.',
     // AI Assistant
     aiAssistantTitle: 'இன்னும் கேள்விகள் உள்ளதா?',
     aiAssistantDescription: 'உங்கள் குறிப்பிட்ட கேள்விகளுக்கு உடனடி பதில்களைப் பெற எங்கள் AI-இயங்கும் உதவியாளரைப் பயன்படுத்தவும்.',
@@ -424,11 +430,13 @@ export const content: Record<Language, any> = {
     qrGeneratorTitle: 'QR കോഡ് ജനറേറ്റർ',
     qrGeneratorDescription: 'ഡിജിറ്റൽ ഉറവിടങ്ങൾ എളുപ്പത്തിൽ പങ്കിടുന്നതിന് ഏത് ലിങ്കിനും ഒരു QR കോഡ് സൃഷിക്കുക. സ്ഥിരസ്ഥിതി ലിങ്ക് ആധാർ-ബാങ്ക് സീഡിംഗ് നില പരിശോധിക്കുന്നു.',
     qrGeneratorButton: 'സൃഷ്ടിക്കുക',
-qrDownloadButton: 'QR ഡൗൺലോഡ് ചെയ്യുക',
+    qrDownloadButton: 'QR ഡൗൺലോഡ് ചെയ്യുക',
     awarenessMaterialsTitle: 'ബോധവൽക്കരണ സാമഗ്രികൾ',
     awarenessMaterialsDescription: 'നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയിലോ സ്ഥാപനത്തിലോ അവബോധം പ്രചരിപ്പിക്കുന്നതിന് പ്രിന്റ് ചെയ്യാവുന്ന പോസ്റ്ററുകളും ലഘുലേഖകളും ഡൗൺലോഡ് ചെയ്യുക.',
     downloadPosterButton: 'പോസ്റ്റർ ഡൗൺലോഡ് ചെയ്യുക',
     downloadPamphletButton: 'ലഘുലേഖ ഡൗൺലോഡ് ചെയ്യുക',
+    officialLinksTitle: 'ഔദ്യോഗിക ലിങ്കുകൾ',
+    officialLinksDescription: 'കൃത്യവും ഔദ്യോഗികവുമായ വിവരങ്ങൾക്കായി, എല്ലായ്പ്പോഴും ഈ സർക്കാർ വെബ്സൈറ്റുകൾ പരിശോധിക്കുക.',
     // AI Assistant
     aiAssistantTitle: 'ഇപ്പോഴും ചോദ്യങ്ങളുണ്ടോ?',
     aiAssistantDescription: 'നിങ്ങളുടെ നിർദ്ദിഷ്ട ചോദ്യങ്ങൾക്ക് തൽക്ഷണ ഉത്തരങ്ങൾ ലഭിക്കുന്നതിന് ഞങ്ങളുടെ AI- പവർഡ് അസിസ്റ്റന്റ് ഉപയോഗിക്കുക.',
