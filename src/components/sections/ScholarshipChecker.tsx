@@ -18,6 +18,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Separator } from '../ui/separator';
 import { useLanguage } from '@/hooks/use-language';
 import { content } from '@/lib/language-content';
+import { Skeleton } from '../ui/skeleton';
 
 
 const formSchema = z.object({
@@ -252,8 +253,8 @@ export default function ScholarshipChecker() {
                 <h3 className="text-2xl font-bold text-center mb-6">Eligible Scholarships</h3>
                 {isLoading ? (
                     <div className="space-y-4">
-                        <div className="p-4 border rounded-lg animate-pulse bg-muted/50 h-20" />
-                        <div className="p-4 border rounded-lg animate-pulse bg-muted/50 h-20" />
+                        <div className="p-4 border rounded-lg h-[76px]"><Skeleton className="h-5 w-3/4" /><Skeleton className="h-4 w-full mt-2" /></div>
+                        <div className="p-4 border rounded-lg h-[76px]"><Skeleton className="h-5 w-2/3" /><Skeleton className="h-4 w-full mt-2" /></div>
                     </div>
                 ) : (
                     <div className="space-y-4">
