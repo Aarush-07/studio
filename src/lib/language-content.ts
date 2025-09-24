@@ -46,6 +46,10 @@ export const content: Record<Language, any> = {
     step3Description: 'Attach a self-attested copy of your Aadhaar card and submit it to the bank official.',
     step4Title: 'Confirmation',
     step4Description: 'Your bank will process the request in a few days. You can check the status on the UIDAI website.',
+    // Enable DBT Section
+    enableDbtTitle: "Don't Miss Out on Your Scholarship!",
+    enableDbtDescription: "An unseeded account is the #1 reason for scholarship payment failures. Secure your financial aid by enabling DBT on your bank account today.",
+    enableDbtButton: "Enable DBT Now",
     // FAQ
     faqTitle: 'Frequently Asked Questions',
     faqDescription: "Have more questions? We've got answers to some of the most common queries from students.",
@@ -159,6 +163,10 @@ export const content: Record<Language, any> = {
     step3Description: 'अपने आधार कार्ड की एक स्व-सत्यापित प्रति संलग्न करें और इसे बैंक अधिकारी को जमा करें।',
     step4Title: 'पुष्टि',
     step4Description: 'आपका बैंक कुछ दिनों में अनुरोध को संसाधित करेगा। आप यूआईडीएआई वेबसाइट पर स्थिति की जांच कर सकते हैं।',
+    // Enable DBT Section
+    enableDbtTitle: "अपनी छात्रवृत्ति से न चूकें!",
+    enableDbtDescription: "एक अनसीडेड खाता छात्रवृत्ति भुगतान विफलताओं का #1 कारण है। आज ही अपने बैंक खाते पर डीबीटी सक्षम करके अपनी वित्तीय सहायता सुरक्षित करें।",
+    enableDbtButton: "अभी डीबीटी सक्षम करें",
     // FAQ
     faqTitle: 'अक्सर पूछे जाने वाले प्रश्न',
     faqDescription: "और प्रश्न हैं? हमारे पास छात्रों के कुछ सबसे आम प्रश्नों के उत्तर हैं।",
@@ -258,7 +266,7 @@ export const content: Record<Language, any> = {
     benefit2Title: 'பாதுப்பானது மற்றும் வெளிப்படையானது',
     benefit2Description: 'ஆதார் அடிப்படையிலான இடமாற்றங்கள் மிகவும் பாதுகாப்பானவை, மோசடி அபாயத்தைக் குறைக்கின்றன. ஒவ்வொரு பரிவர்த்தனைக்கும் நீங்கள் ஒரு எஸ்எம்எஸ் அறிவிப்பைப் பெறுவீர்கள், முழு வெளிப்படைத்தன்மையை உறுதிசெய்கிறது.',
     benefit3Title: 'அனைத்து திட்டங்களுக்கும் அணுகல்',
-    benefit3Description: 'ஒரே ஒரு டிபிடி-இயக்கப்பட்ட கணக்கு உங்களை 300 க்கும் மேற்பட்ட அரசாங்க திட்டங்களின் நலன்களுக்கு தகுதியுடையவராக்குகிறது, தனித்தனி விண்ணப்பங்கள் அல்லது கணக்குகள் தேவையில்லை.',
+    benefit3Description: 'ஒரே ஒரு டிபிடி-இயக்கப்பட்ட கணக்கு உங்களை 300 க்கും மேற்பட்ட அரசாங்க திட்டங்களின் நலன்களுக்கு தகுதியுடையவராக்குகிறது, தனித்தனி விண்ணப்பங்கள் அல்லது கணக்குகள் தேவையில்லை.',
     benefit4Title: 'எளிமைப்படுத்தப்பட்ட செயல்முறை',
     benefit4Description: "விதைக்கப்பட்டவுடன், நீங்கள் மீண்டும் மீண்டும் வங்கி விவரங்களை வழங்கத் தேவையில்லை. இது எதிர்கால விண்ணப்பங்களை எளிதாக்குகிறது மற்றும் காகிதப்பணியைக் குறைக்கிறது.",
     // Step by Step Guide
@@ -272,6 +280,10 @@ export const content: Record<Language, any> = {
     step3Description: 'உங்கள் ஆதார் அட்டையின் சுய சான்றளிக்கப்பட்ட நகலை இணைத்து வங்கி அதிகாரியிடம் சமர்ப்பிக்கவும்.',
     step4Title: 'உறுதிப்படுத்தல்',
     step4Description: 'உங்கள் வங்கி சில நாட்களில் கோரிக்கையைச் செயல்படுத்தும். UIDAI இணையதளத்தில் நிலையை நீங்கள் சரிபார்க்கலாம்.',
+    // Enable DBT Section
+    enableDbtTitle: "உங்கள் உதவித்தொகையைத் தவறவிடாதீர்கள்!",
+    enableDbtDescription: "விதைக்கப்படாத கணக்கு உதவித்தொகை செலுத்துதலில் தோல்விகளுக்கு #1 காரணமாகும். இன்றே உங்கள் வங்கிக் கணக்கில் டிபிடியை இயக்கி உங்கள் நிதி உதவியைப் பாதுகாக்கவும்.",
+    enableDbtButton: "இப்போதே டிபிடியை இயக்கு",
     // FAQ
     faqTitle: 'அடிக்கடி கேட்கப்படும் கேள்விகள்',
     faqDescription: "மேலும் கேள்விகள் உள்ளதா? மாணவர்களிடமிருந்து மிகவும் பொதுவான சில கேள்விகளுக்கான பதில்கள் எங்களிடம் உள்ளன.",
@@ -315,7 +327,7 @@ export const content: Record<Language, any> = {
     posterWhyMattersTitle: 'இது ஏன் முக்கியம்',
     posterBenefit1Title: 'சரியான நேரத்தில் நிதி உதவி',
     posterBenefit1Desc: 'ஆதார்-விதைக்கப்பட்ட, டிபிடி-இயக்கப்பட்ட கணக்கு உங்கள் உதவித்தொகைப் பணம் தாமதமின்றி நேரடியாக உங்களைச் சென்றடைவதை உறுதி செய்கிறது.',
-    posterBenefit2Title: 'இணைக்கப்பட்டതും விதைக்கப்பட்டതും',
+    posterBenefit2Title: 'இணைக்கப்பட்டதும் விதைக்கப்பட்டதும்',
     posterBenefit2Desc: "ஆதாரை இணைத்தால் மட்டும் போதாது! 'விதைத்தல்' தான் நேரடி பலன் பரிமாற்றத்தை (டிபிடி) செயல்படுத்துகிறது.",
     posterStepsTitle: '4 எளிய படிகள்',
     posterStep1: 'உங்கள் வங்கி கிளைக்குச் செல்லவும்.',
@@ -385,6 +397,10 @@ export const content: Record<Language, any> = {
     step3Description: 'നിങ്ങളുടെ ആധാർ കാർഡിന്റെ സ്വയം സാക്ഷ്യപ്പെടുത്തിയ പകർപ്പ് അറ്റാച്ചുചെയ്ത് ബാങ്ക് ഉദ്യോഗസ്ഥന് സമർപ്പിക്കുക.',
     step4Title: 'സ്ഥിരീകരണം',
     step4Description: 'നിങ്ങളുടെ ബാങ്ക് ഏതാനും ദിവസങ്ങൾക്കുള്ളിൽ അഭ്യർത്ഥന പ്രോസസ്സ് ചെയ്യും. നിങ്ങൾക്ക് യുഐഡിഎഐ വെബ്സൈറ്റിൽ സ്റ്റാറ്റസ് പരിശോധിക്കാം.',
+    // Enable DBT Section
+    enableDbtTitle: "നിങ്ങളുടെ സ്കോളർഷിപ്പ് നഷ്ടപ്പെടുത്തരുത്!",
+    enableDbtDescription: "സീഡ് ചെയ്യാത്ത അക്കൗണ്ടാണ് സ്കോളർഷിപ്പ് പേയ്‌മെന്റ് പരാജയങ്ങളുടെ #1 കാരണം. ഇന്ന് നിങ്ങളുടെ ബാങ്ക് അക്കൗണ്ടിൽ ഡിബിടി പ്രവർത്തനക്ഷമമാക്കി നിങ്ങളുടെ സാമ്പത്തിക സഹായം സുരക്ഷിതമാക്കുക.",
+    enableDbtButton: "ഇപ്പോൾ ഡിബിടി പ്രവർത്തനക്ഷമമാക്കുക",
     // FAQ
     faqTitle: 'പതിവുചോദ്യങ്ങൾ',
     faqDescription: "കൂടുതൽ ചോദ്യങ്ങളുണ്ടോ? വിദ്യാർത്ഥികളിൽ നിന്നുള്ള ഏറ്റവും സാധാരണമായ ചില ചോദ്യങ്ങൾക്ക് ഞങ്ങൾക്ക് ഉത്തരങ്ങളുണ്ട്.",
@@ -404,7 +420,7 @@ export const content: Record<Language, any> = {
     qrGeneratorTitle: 'QR കോഡ് ജനറേറ്റർ',
     qrGeneratorDescription: 'ഡിജിറ്റൽ ഉറവിടങ്ങൾ എളുപ്പത്തിൽ പങ്കിടുന്നതിന് ഏത് ലിങ്കിനും ഒരു QR കോഡ് സൃഷിക്കുക. സ്ഥിരസ്ഥിതി ലിങ്ക് ആധാർ-ബാങ്ക് സീഡിംഗ് നില പരിശോധിക്കുന്നു.',
     qrGeneratorButton: 'സൃഷ്ടിക്കുക',
-    qrDownloadButton: 'QR ഡൗൺലോഡ് ചെയ്യുക',
+qrDownloadButton: 'QR ഡൗൺലോഡ് ചെയ്യുക',
     awarenessMaterialsTitle: 'ബോധവൽക്കരണ സാമഗ്രികൾ',
     awarenessMaterialsDescription: 'നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയിലോ സ്ഥാപനത്തിലോ അവബോധം പ്രചരിപ്പിക്കുന്നതിന് പ്രിന്റ് ചെയ്യാവുന്ന പോസ്റ്ററുകളും ലഘുലേഖകളും ഡൗൺലോഡ് ചെയ്യുക.',
     downloadPosterButton: 'പോസ്റ്റർ ഡൗൺലോഡ് ചെയ്യുക',
