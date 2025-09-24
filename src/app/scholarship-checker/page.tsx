@@ -13,13 +13,14 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
-import { ExternalLink, Loader2, Sparkles, ArrowLeft } from 'lucide-react';
+import { ExternalLink, Loader2, Sparkles, ArrowLeft, SearchX } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Separator } from '@/components/ui/separator';
 import { useLanguage } from '@/hooks/use-language';
 import { content } from '@/lib/language-content';
 import { Skeleton } from '@/components/ui/skeleton';
 import Link from 'next/link';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 const formSchema = z.object({
   state: z.string().min(1, { message: 'State is required.' }),
@@ -40,6 +41,7 @@ type Scholarship = {
 
 export default function ScholarshipCheckerPage() {
   const [isLoading, setIsLoading] = useState(false);
+  const [hasSearched, setHasSearched] = useState(false);
   const [scholarships, setScholarships] = useState<Scholarship[]>([]);
   const { toast } = useToast();
   const { language } = useLanguage();
@@ -61,19 +63,13 @@ export default function ScholarshipCheckerPage() {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
+    setHasSearched(true);
     setScholarships([]);
     const result = await checkScholarshipEligibility(values);
     setIsLoading(false);
 
     if (result.success && result.scholarships) {
-      if(result.scholarships.length > 0) {
         setScholarships(result.scholarships);
-      } else {
-        toast({
-            title: "No Scholarships Found",
-            description: "Based on the provided details, we couldn't find any matching scholarships at the moment.",
-        });
-      }
     } else {
       toast({
         variant: 'destructive',
@@ -254,33 +250,46 @@ export default function ScholarshipCheckerPage() {
                 </form>
             </Form>
 
-            {(isLoading || scholarships.length > 0) && (
+            {hasSearched && (
                 <div className="mt-8">
                     <Separator className="my-6" />
-                    <h3 className="text-2xl font-bold text-center mb-6">Eligible Scholarships</h3>
                     {isLoading ? (
-                        <div className="space-y-4">
-                            <div className="p-4 border rounded-lg h-[76px]"><Skeleton className="h-5 w-3/4" /><Skeleton className="h-4 w-full mt-2" /></div>
-                            <div className="p-4 border rounded-lg h-[76px]"><Skeleton className="h-5 w-2/3" /><Skeleton className="h-4 w-full mt-2" /></div>
-                        </div>
+                        <>
+                            <h3 className="text-2xl font-bold text-center mb-6">Finding Scholarships...</h3>
+                            <div className="space-y-4">
+                                <div className="p-4 border rounded-lg h-[76px]"><Skeleton className="h-5 w-3/4" /><Skeleton className="h-4 w-full mt-2" /></div>
+                                <div className="p-4 border rounded-lg h-[76px]"><Skeleton className="h-5 w-2/3" /><Skeleton className="h-4 w-full mt-2" /></div>
+                            </div>
+                        </>
+                    ) : scholarships.length > 0 ? (
+                        <>
+                            <h3 className="text-2xl font-bold text-center mb-6">Eligible Scholarships</h3>
+                            <div className="space-y-4">
+                                {scholarships.map((scholarship, index) => (
+                                    <a 
+                                        key={index} 
+                                        href={scholarship.url} 
+                                        target="_blank" 
+                                        rel="noopener noreferrer"
+                                        className="block p-4 border rounded-lg shadow-sm bg-muted/20 hover:bg-accent hover:border-primary transition-all group"
+                                    >
+                                        <h4 className="font-bold text-primary flex items-center">
+                                            {scholarship.name}
+                                            <ExternalLink className="ml-2 h-4 w-4 opacity-0 group-hover:opacity-100 transition-opacity" />
+                                        </h4>
+                                        <p className="text-muted-foreground text-sm">{scholarship.description}</p>
+                                    </a>
+                                ))}
+                            </div>
+                        </>
                     ) : (
-                        <div className="space-y-4">
-                            {scholarships.map((scholarship, index) => (
-                                <a 
-                                    key={index} 
-                                    href={scholarship.url} 
-                                    target="_blank" 
-                                    rel="noopener noreferrer"
-                                    className="block p-4 border rounded-lg shadow-sm bg-muted/20 hover:bg-accent hover:border-primary transition-all group"
-                                >
-                                    <h4 className="font-bold text-primary flex items-center">
-                                        {scholarship.name}
-                                        <ExternalLink className="ml-2 h-4 w-4 opacity-0 group-hover:opacity-100 transition-opacity" />
-                                    </h4>
-                                    <p className="text-muted-foreground text-sm">{scholarship.description}</p>
-                                </a>
-                            ))}
-                        </div>
+                        <Alert className="max-w-md mx-auto">
+                            <SearchX className="h-4 w-4" />
+                            <AlertTitle>No Scholarships Found</AlertTitle>
+                            <AlertDescription>
+                                Based on the details provided, we couldn't find any matching scholarships at the moment. You can try adjusting your criteria or check official portals directly.
+                            </AlertDescription>
+                        </Alert>
                     )}
                 </div>
             )}
@@ -290,3 +299,5 @@ export default function ScholarshipCheckerPage() {
     </div>
   );
 }
+
+    
