@@ -7,6 +7,7 @@ import { useLanguage } from '@/hooks/use-language';
 import { content } from '@/lib/language-content';
 import { Sparkles } from 'lucide-react';
 import { handleScrollTo } from '@/components/common/Header';
+import Link from 'next/link';
 
 export default function Hero() {
   const heroImage = PlaceHolderImages.find(p => p.id === 'hero-background');
@@ -38,10 +39,10 @@ export default function Hero() {
             <a href="/#info-hub" onClick={handleScrollTo}>{langContent.learnButton}</a>
           </Button>
            <Button size="lg" variant="secondary" asChild>
-            <a href="/#scholarship-checker" onClick={handleScrollTo}>
+            <Link href="/scholarship-checker">
                 <Sparkles className="mr-2 h-4 w-4" />
                 {langContent.checkEligibilityButton}
-            </a>
+            </Link>
           </Button>
         </div>
       </div>
