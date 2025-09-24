@@ -2,6 +2,7 @@
 "use server";
 
 import { aadhaarDBTAssistant } from "@/ai/flows/aadhaar-dbt-assistant";
+import { transcribeAudio } from "@/ai/flows/transcribe-audio";
 
 export async function askAssistant(
   query: string,
@@ -22,6 +23,45 @@ export async function askAssistant(
     return {
       success: false,
       error: "Sorry, I encountered an error. Please try again later.",
+    };
+  }
+}
+
+export async function transcribeAndAsk(
+  audioDataUri: string,
+  language: string
+): Promise<{
+  success: boolean;
+  answer?: string;
+  transcription?: string;
+  error?: string;
+}> {
+  if (!audioDataUri) {
+    return { success: false, error: "Audio data cannot be empty." };
+  }
+  try {
+    const transcriptionResult = await transcribeAudio({ audioDataUri });
+    const query = transcriptionResult.transcription;
+
+    if (!query) {
+      return {
+        success: false,
+        error: "Sorry, I couldn't understand the audio. Please try speaking clearly.",
+        transcription: "",
+      };
+    }
+
+    const assistantResult = await aadhaarDBTAssistant({ query, language });
+    return {
+      success: true,
+      answer: assistantResult.answer,
+      transcription: query,
+    };
+  } catch (error) {
+    console.error("Error in audio assistant action:", error);
+    return {
+      success: false,
+      error: "Sorry, I encountered an error processing your audio. Please try again later.",
     };
   }
 }

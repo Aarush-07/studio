@@ -83,7 +83,7 @@ export const content: Record<Language, any> = {
     aiAssistantDescription: 'Use our AI-powered assistant to get instant answers to your specific queries.',
     aiAssistantCardTitle: 'AadhaarAware Assistant',
     aiAssistantWelcome: "Hello! I'm an AI assistant. Ask me anything about Aadhaar linking, DBT, and scholarships.",
-    aiAssistantPlaceholder: 'e.g., How to check my seeding status?',
+    aiAssistantPlaceholder: 'Ask a question or hold the mic to speak',
     // Footer
     footerDisclaimer: 'This is an informational tool created to raise awareness. For official procedures and information, please consult your bank, educational institution, and official government websites.',
     footerDbtLink: 'Visit Official DBT Bharat Portal',
@@ -272,7 +272,7 @@ export const content: Record<Language, any> = {
     aiAssistantDescription: 'अपने विशिष्ट प्रश्नों के त्वरित उत्तर प्राप्त करने के लिए हमारे एआई-संचालित सहायक का उपयोग करें।',
     aiAssistantCardTitle: 'आधारअवेयर सहायक',
     aiAssistantWelcome: "नमस्ते! मैं एक एआई सहायक हूँ। मुझसे आधार लिंकिंग, डीबीटी और छात्रवृत्ति के बारे में कुछ भी पूछें।",
-    aiAssistantPlaceholder: 'जैसे, मेरी सीडिंग स्थिति कैसे जांचें?',
+    aiAssistantPlaceholder: 'कोई प्रश्न पूछें या बोलने के लिए माइक पकड़ें',
     // Footer
     footerDisclaimer: 'यह जागरूकता बढ़ाने के लिए बनाया गया एक सूचनात्मक उपकरण है। आधिकारिक प्रक्रियाओं और जानकारी के लिए, कृपया अपने बैंक, शैक्षणिक संस्थान और आधिकारिक सरकारी वेबसाइटों से परामर्श करें।',
     footerDbtLink: 'आधिकारिक डीबीटी भारत पोर्टल पर जाएं',
@@ -461,7 +461,7 @@ export const content: Record<Language, any> = {
     aiAssistantDescription: 'உங்கள் குறிப்பிட்ட கேள்விகளுக்கு உடனடி பதில்களைப் பெற எங்கள் AI-இயங்கும் உதவியாளரைப் பயன்படுத்தவும்.',
     aiAssistantCardTitle: 'ஆதார்அவேர் உதவியாளர்',
     aiAssistantWelcome: "வணக்கம்! நான் ஒரு AI உதவியாளர். ஆதார் இணைப்பு, டிபிடி மற்றும் கல்வி உதவித்தொகை பற்றி என்னிடம் எதுவும் கேளுங்கள்.",
-    aiAssistantPlaceholder: 'எ.கா., எனது விதைப்பு நிலையை எப்படி சரிபார்ப்பது?',
+    aiAssistantPlaceholder: 'ஒரு கேள்வியைக் கேட்கவும் அல்லது பேச மைக்கைப் பிடிக்கவும்',
     // Footer
     footerDisclaimer: 'இது விழிப்புணர்வை ஏற்படுத்துவதற்காக உருவாக்கப்பட்ட ஒரு தகவல் கருவி. அதிகாரப்பூர்வ நடைமுறைகள் மற்றும் தகவல்களுக்கு, உங்கள் வங்கி, கல்வி நிறுவனம் மற்றும் அதிகாரப்பூர்வ அரசாங்க வலைத்தளங்களைப் பார்க்கவும்.',
     footerDbtLink: 'அதிகாரப்பூர்வ டிபிடி பாரத் போர்ட்டலைப் பார்வையிடவும்',
@@ -650,7 +650,7 @@ export const content: Record<Language, any> = {
     aiAssistantDescription: 'നിങ്ങളുടെ നിർദ്ദിഷ്ട ചോദ്യങ്ങൾക്ക് തൽക്ഷണ ഉത്തരങ്ങൾ ലഭിക്കുന്നതിന് ഞങ്ങളുടെ AI- പവർഡ് അസിസ്റ്റന്റ് ഉപയോഗിക്കുക.',
     aiAssistantCardTitle: 'ആധാർഅവെയർ അസിസ്റ്റന്റ്',
     aiAssistantWelcome: "ഹലോ! ഞാനൊരു എഐ അസിസ്റ്റന്റാണ്. ആധാർ ലിങ്കിംഗ്, ഡിബിടി, സ്കോളർഷിപ്പുകൾ എന്നിവയെക്കുറിച്ച് എന്നോട് എന്തും ചോദിക്കൂ.",
-    aiAssistantPlaceholder: 'ഉദാ., എന്റെ സീഡിംഗ് നില എങ്ങനെ പരിശോധിക്കാം?',
+    aiAssistantPlaceholder: 'ഒരു ചോദ്യം ചോദിക്കുക അല്ലെങ്കിൽ സംസാരിക്കാൻ മൈക്ക് പിടിക്കുക',
     // Footer
     footerDisclaimer: 'അവബോധം വളർത്തുന്നതിനായി സൃഷിച്ച ഒരു വിവര ഉപകരണമാണിത്. ഔദ്യോഗിക നടപടിക്രമങ്ങൾക്കും വിവരങ്ങൾക്കുമായി, ദയവായി നിങ്ങളുടെ ബാങ്ക്, വിദ്യാഭ്യാസ സ്ഥാപനം, ഔദ്യോഗിക സർക്കാർ വെബ്സൈറ്റുകൾ എന്നിവ പരിശോധിക്കുക.',
     footerDbtLink: 'ഔദ്യോഗിക ഡിബിടി ഭാരത് പോർട്ടൽ സന്ദർശിക്കുക',

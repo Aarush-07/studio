@@ -5,7 +5,7 @@ import { useState, useRef, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { askAssistant } from "@/app/actions";
+import { askAssistant, transcribeAndAsk } from "@/app/actions";
 import { useLanguage } from '@/hooks/use-language';
 import { content } from '@/lib/language-content';
 
@@ -14,19 +14,21 @@ import { Form, FormControl, FormField, FormItem } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Bot, User, SendHorizonal, Loader2 } from "lucide-react";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Bot, User, SendHorizonal, Loader2, Mic, MicOff } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 
 const formSchema = z.object({
-  prompt: z.string().min(1, "Please enter a question."),
+  prompt: z.string(),
 });
 
 type Message = {
   role: "user" | "assistant" | "loading";
   content: string;
 };
+
+type RecordingStatus = "idle" | "recording" | "processing";
 
 export default function AiAssistant() {
   const { language } = useLanguage();
@@ -38,6 +40,10 @@ export default function AiAssistant() {
       content: langContent.aiAssistantWelcome,
     },
   ]);
+  const [recordingStatus, setRecordingStatus] = useState<RecordingStatus>("idle");
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const audioChunksRef = useRef<Blob[]>([]);
+
   const { toast } = useToast();
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
@@ -51,7 +57,7 @@ export default function AiAssistant() {
       prompt: "",
     },
   });
-  const isLoading = form.formState.isSubmitting;
+  const isLoading = form.formState.isSubmitting || recordingStatus === 'processing';
 
   const scrollToBottom = () => {
     if (scrollAreaRef.current) {
@@ -66,14 +72,94 @@ export default function AiAssistant() {
     scrollToBottom();
   }, [messages]);
 
-  async function onSubmit(values: z.infer<typeof formSchema>) {
+  const handleStartRecording = async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      mediaRecorderRef.current = new MediaRecorder(stream);
+      audioChunksRef.current = [];
+
+      mediaRecorderRef.current.ondataavailable = (event) => {
+        audioChunksRef.current.push(event.data);
+      };
+
+      mediaRecorderRef.current.onstop = async () => {
+        const audioBlob = new Blob(audioChunksRef.current, { type: 'audio/webm' });
+        const reader = new FileReader();
+        reader.readAsDataURL(audioBlob);
+        reader.onloadend = async () => {
+          const base64Audio = reader.result as string;
+          await handleAudioSubmit(base64Audio);
+        };
+        stream.getTracks().forEach(track => track.stop());
+      };
+
+      mediaRecorderRef.current.start();
+      setRecordingStatus("recording");
+    } catch (error) {
+      console.error("Error accessing microphone:", error);
+      toast({
+        variant: "destructive",
+        title: "Microphone Error",
+        description: "Could not access microphone. Please check your browser permissions.",
+      });
+    }
+  };
+
+  const handleStopRecording = () => {
+    if (mediaRecorderRef.current && recordingStatus === "recording") {
+      mediaRecorderRef.current.stop();
+      setRecordingStatus("processing");
+    }
+  };
+  
+  const handleAudioSubmit = async (audioDataUri: string) => {
+    setMessages((prev) => [
+      ...prev,
+      { role: "user", content: "🎤 Audio sent. Processing..." },
+      { role: "loading", content: "" },
+    ]);
+    
+    const result = await transcribeAndAsk(audioDataUri, language);
+
+    if (result.success && result.answer) {
+      setMessages((prev) => {
+        const newMessages = [...prev];
+        newMessages[newMessages.length - 2] = {
+          role: "user",
+          content: result.transcription || "Could not transcribe audio.",
+        };
+        newMessages[newMessages.length - 1] = {
+          role: "assistant",
+          content: result.answer,
+        };
+        return newMessages;
+      });
+    } else {
+      setMessages((prev) => {
+        const newMessages = [...prev];
+        newMessages.splice(-2); // remove user placeholder and loading indicator
+        return newMessages;
+      });
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description:
+          result.error || "An unknown error occurred. Please try again.",
+      });
+    }
+    setRecordingStatus("idle");
+  }
+
+  async function onTextSubmit(values: z.infer<typeof formSchema>) {
     const userInput = values.prompt;
+    if (!userInput) return;
+
     setMessages((prev) => [
       ...prev,
       { role: "user", content: userInput },
       { role: "loading", content: "" },
     ]);
-    form.reset();
+    form.reset({ prompt: '' });
 
     const result = await askAssistant(userInput, language);
 
@@ -100,6 +186,32 @@ export default function AiAssistant() {
       });
     }
   }
+
+  const MicButton = () => {
+    if (recordingStatus === "recording") {
+      return (
+        <Button size="icon" onMouseUp={handleStopRecording} onTouchEnd={handleStopRecording} className="bg-red-500 hover:bg-red-600">
+          <MicOff className="h-4 w-4" />
+          <span className="sr-only">Stop Recording</span>
+        </Button>
+      );
+    }
+    if (recordingStatus === "processing") {
+      return (
+        <Button size="icon" disabled>
+          <Loader2 className="h-4 w-4 animate-spin" />
+          <span className="sr-only">Processing Audio</span>
+        </Button>
+      );
+    }
+    return (
+      <Button size="icon" onMouseDown={handleStartRecording} onTouchStart={handleStartRecording}>
+        <Mic className="h-4 w-4" />
+        <span className="sr-only">Record Audio</span>
+      </Button>
+    );
+  };
+
 
   return (
     <section id="ai-assistant" className="w-full">
@@ -165,7 +277,7 @@ export default function AiAssistant() {
               <div className="mt-4">
                 <Form {...form}>
                   <form
-                    onSubmit={form.handleSubmit(onSubmit)}
+                    onSubmit={form.handleSubmit(onTextSubmit)}
                     className="flex items-center gap-2"
                   >
                     <FormField
@@ -175,7 +287,7 @@ export default function AiAssistant() {
                         <FormItem className="flex-1">
                           <FormControl>
                             <Input
-                              placeholder={langContent.aiAssistantPlaceholder}
+                              placeholder={recordingStatus === 'recording' ? 'Recording... Release to send.' : langContent.aiAssistantPlaceholder}
                               {...field}
                               disabled={isLoading}
                               autoComplete="off"
@@ -184,14 +296,11 @@ export default function AiAssistant() {
                         </FormItem>
                       )}
                     />
-                    <Button type="submit" size="icon" disabled={isLoading}>
-                      {isLoading ? (
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                      ) : (
+                    <Button type="submit" size="icon" disabled={isLoading || !!form.watch('prompt') === false}>
                         <SendHorizonal className="h-4 w-4" />
-                      )}
                       <span className="sr-only">Send</span>
                     </Button>
+                    <MicButton />
                   </form>
                 </Form>
               </div>
