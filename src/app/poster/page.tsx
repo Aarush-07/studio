@@ -63,7 +63,7 @@ export default async function PosterPage() {
                       <AlertTriangle className="h-4 w-4" />
                       <AlertTitle>Image Generation Failed</AlertTitle>
                       <AlertDescription>
-                        Sorry, we couldn't generate an image at this time. Please try again later.
+                        {imageResult.error || "Sorry, we couldn't generate an image at this time. Please try again later."}
                       </AlertDescription>
                     </Alert>
                 </div>

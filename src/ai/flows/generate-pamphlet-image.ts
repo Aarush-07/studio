@@ -27,11 +27,11 @@ const generatePamphletImageFlow = ai.defineFlow(
   async () => {
     const { media } = await ai.generate({
       model: 'googleai/imagen-4.0-fast-generate-001',
-      prompt: 'Generate an infographic-style illustration for a pamphlet about Aadhaar and DBT for scholarships in India. The image should be simple, clear, and use icons to represent concepts like "bank", "student", "government benefit", and "identity verification". Use a color scheme of sky blue, teal, and light gray. Do not include any text in the image.',
+      prompt: 'An infographic illustration for an Indian scholarship program pamphlet. The image should be simple and clear, using icons for "bank," "student," "government," and "identity verification." It must not contain any text. Use a color scheme of sky blue, teal, and light gray.',
     });
     
     if (!media.url) {
-        throw new Error('Image generation failed.');
+        throw new Error('Image generation failed. The model did not return a URL.');
     }
 
     return { imageUrl: media.url };

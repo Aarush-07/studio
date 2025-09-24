@@ -27,11 +27,11 @@ const generatePosterImageFlow = ai.defineFlow(
   async () => {
     const { media } = await ai.generate({
       model: 'googleai/imagen-4.0-fast-generate-001',
-      prompt: 'Generate a visually appealing and informative poster image for a campaign about the importance of Aadhaar and scholarship for Indian students. The style should be modern, clean, and use a color palette of sky blue, teal, and light gray. It should feature abstract representations of students, identity, and financial growth. Do not include any text in the image.',
+      prompt: 'A poster for an Indian student scholarship campaign. The image should be modern and clean, with abstract designs representing students, identity, and financial growth. It must not contain any text. Use a color palette of sky blue, teal, and light gray.',
     });
     
     if (!media.url) {
-        throw new Error('Image generation failed.');
+        throw new Error('Image generation failed. The model did not return a URL.');
     }
 
     return { imageUrl: media.url };
