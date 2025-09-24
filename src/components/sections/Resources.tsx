@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Download, QrCode, ExternalLink, Link as LinkIcon } from 'lucide-react';
+import { Download, QrCode, ExternalLink, Link as LinkIcon, WandSparkles } from 'lucide-react';
 import Link from 'next/link';
 import { useLanguage } from '@/hooks/use-language';
 import { content } from '@/lib/language-content';
@@ -84,7 +84,7 @@ export default function Resources() {
         <Card className="shadow-md">
             <CardHeader>
                 <CardTitle className="font-headline flex items-center gap-3">
-                    <Download className="h-6 w-6" />
+                    <WandSparkles className="h-6 w-6" />
                     {langContent.awarenessMaterialsTitle}
                 </CardTitle>
             </CardHeader>
@@ -95,14 +95,14 @@ export default function Resources() {
                 <div className="space-y-4">
                     <Button className="w-full" asChild>
                       <Link href="/poster" target="_blank">
-                        <Download className="mr-2 h-4 w-4" />
-                        {langContent.downloadPosterButton}
+                        <WandSparkles className="mr-2 h-4 w-4" />
+                        Generate Poster
                       </Link>
                     </Button>
                      <Button className="w-full" asChild>
                         <Link href="/pamphlet" target="_blank">
-                          <Download className="mr-2 h-4 w-4" />
-                          {langContent.downloadPamphletButton}
+                          <WandSparkles className="mr-2 h-4 w-4" />
+                          Generate Pamphlet
                         </Link>
                     </Button>
                 </div>
