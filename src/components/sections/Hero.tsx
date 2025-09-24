@@ -35,7 +35,7 @@ export default function Hero() {
           <Button size="lg" asChild>
             <a href="#info-hub">{content[language].learnButton}</a>
           </Button>
-           <Button size="lg" variant="outline" asChild>
+           <Button size="lg" variant="secondary" asChild>
             <a href="#scholarship-checker">
                 <Sparkles className="mr-2 h-4 w-4" />
                 Check Eligibility
