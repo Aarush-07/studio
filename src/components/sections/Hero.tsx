@@ -5,22 +5,20 @@ import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useLanguage } from '@/hooks/use-language';
 import { content } from '@/lib/language-content';
-import { Sparkles, Loader2 } from 'lucide-react';
-import Link from 'next/link';
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { Sparkles } from 'lucide-react';
 
 export default function Hero() {
   const heroImage = PlaceHolderImages.find(p => p.id === 'hero-background');
   const { language } = useLanguage();
   const langContent = content[language];
-  const [isNavigating, setIsNavigating] = useState(false);
-  const router = useRouter();
 
-  const handleNavigate = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const handleScroll = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-    setIsNavigating(true);
-    router.push('/scholarship-checker');
+    const targetId = e.currentTarget.href.split('#')[1];
+    const targetElement = document.getElementById(targetId);
+    if (targetElement) {
+      targetElement.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   return (
@@ -45,17 +43,13 @@ export default function Hero() {
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
           <Button size="lg" asChild>
-            <a href="#info-hub">{langContent.learnButton}</a>
+            <a href="#info-hub" onClick={handleScroll}>{langContent.learnButton}</a>
           </Button>
-           <Button size="lg" variant="secondary" asChild disabled={isNavigating}>
-            <Link href="/scholarship-checker" onClick={handleNavigate}>
-                {isNavigating ? (
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                ) : (
-                  <Sparkles className="mr-2 h-4 w-4" />
-                )}
-                {isNavigating ? 'Loading...' : langContent.checkEligibilityButton}
-            </Link>
+           <Button size="lg" variant="secondary" asChild>
+            <a href="/#scholarship-checker" onClick={handleScroll}>
+                <Sparkles className="mr-2 h-4 w-4" />
+                {langContent.checkEligibilityButton}
+            </a>
           </Button>
         </div>
       </div>
