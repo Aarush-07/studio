@@ -4,6 +4,7 @@
 import { aadhaarDBTAssistant } from "@/ai/flows/aadhaar-dbt-assistant";
 import { transcribeAudio } from "@/ai/flows/transcribe-audio";
 import { scholarshipEligibility, type ScholarshipEligibilityInput } from "@/ai/flows/scholarship-eligibility";
+import { documentAssistant, type DocumentAssistantInput } from "@/ai/flows/document-assistant";
 
 export async function askAssistant(
   query: string,
@@ -82,6 +83,25 @@ export async function checkScholarshipEligibility(
     return {
       success: false,
       error: "Sorry, I encountered an error. Please try again later.",
+    };
+  }
+}
+
+export async function getDocumentChecklist(
+  input: DocumentAssistantInput
+): Promise<{
+  success: boolean;
+  documents?: { name: string; description: string; issuingAuthority: string }[];
+  error?: string;
+}> {
+  try {
+    const result = await documentAssistant(input);
+    return { success: true, documents: result.documents };
+  } catch (error) {
+    console.error("Error in document assistant action:", error);
+    return {
+      success: false,
+      error: "Sorry, I encountered an error generating the document list. Please try again later.",
     };
   }
 }

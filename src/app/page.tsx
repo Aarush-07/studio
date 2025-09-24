@@ -12,6 +12,7 @@ import Footer from '@/components/common/Footer';
 import Resources from '@/components/sections/Resources';
 import ScholarshipChecker from '@/components/sections/ScholarshipChecker';
 import EnableDbt from '@/components/sections/EnableDbt';
+import DocumentAssistant from '@/components/sections/DocumentAssistant';
 
 export default function Home() {
   return (
@@ -19,12 +20,13 @@ export default function Home() {
       <Header />
       <main className="flex-1">
         <Hero />
-        <div className="container mx-auto space-y-20 px-4 py-16 md:space-y-28 md:py-24">
+        <div className="container mx-auto space-y-28 py-24 md:space-y-36">
           <InformationHub />
           <Benefits />
           <StepByStepGuide />
           <EnableDbt />
           <ScholarshipChecker />
+          <DocumentAssistant />
           <Faq />
           <Resources />
           <AiAssistant />
