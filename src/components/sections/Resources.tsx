@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Download, QrCode, ExternalLink, Link as LinkIcon, FileText, Image as ImageIcon, Loader2, AlertCircle, Wand2 } from 'lucide-react';
+import { Download, QrCode, ExternalLink, Link as LinkIcon, Image as ImageIcon, Loader2, AlertCircle, Wand2 } from 'lucide-react';
 import { useLanguage } from '@/hooks/use-language';
 import { content } from '@/lib/language-content';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger, DialogFooter, DialogClose } from '@/components/ui/dialog';
@@ -55,8 +55,6 @@ const ImageGeneratorDialog = ({
   const [isLoading, setIsLoading] = useState(false);
   const [generatedImage, setGeneratedImage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const { language } = useLanguage();
-  const langContent = content[language];
 
   const form = useForm<z.infer<typeof imageGenFormSchema>>({
     resolver: zodResolver(imageGenFormSchema),
@@ -103,7 +101,10 @@ const ImageGeneratorDialog = ({
   return (
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
-        <Button className="w-full">{triggerButtonText}</Button>
+        <Button className="w-full">
+            <Wand2 className="mr-2 h-4 w-4" />
+            {triggerButtonText}
+        </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
@@ -242,7 +243,7 @@ export default function Resources() {
                 </p>
                 <div className="space-y-4">
                       <ImageGeneratorDialog
-                        triggerButtonText={langContent.downloadPosterButton}
+                        triggerButtonText="Generate AI Poster"
                         dialogTitle="AI Poster Generator"
                         dialogDescription="Describe the theme or message for your poster, and our AI will create it for you."
                         formLabel="Poster Theme"
@@ -250,7 +251,7 @@ export default function Resources() {
                         generatorFunction={generatePosterImage}
                       />
                       <ImageGeneratorDialog
-                        triggerButtonText={langContent.downloadPamphletButton}
+                        triggerButtonText="Generate AI Pamphlet Graphic"
                         dialogTitle="AI Pamphlet Infographic Generator"
                         dialogDescription="Describe the topic for your infographic. The AI will generate a visual-only infographic."
                         formLabel="Infographic Topic"
@@ -287,4 +288,6 @@ export default function Resources() {
     </section>
   );
 }
+    
+
     
