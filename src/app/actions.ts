@@ -5,8 +5,6 @@ import { aadhaarDBTAssistant } from "@/ai/flows/aadhaar-dbt-assistant";
 import { transcribeAudio } from "@/ai/flows/transcribe-audio";
 import { scholarshipEligibility, type ScholarshipEligibilityInput } from "@/ai/flows/scholarship-eligibility";
 import { documentAssistant, type DocumentAssistantInput } from "@/ai/flows/document-assistant";
-import { generatePosterImage as genPoster } from "@/ai/flows/generate-poster-image";
-import { generatePamphletImage as genPamphlet } from "@/ai/flows/generate-pamphlet-image";
 
 
 export async function askAssistant(
@@ -105,56 +103,6 @@ export async function getDocumentChecklist(
     return {
       success: false,
       error: "Sorry, I encountered an error generating the document list. Please try again later.",
-    };
-  }
-}
-
-function handleImageGenerationError(error: any): string {
-    console.error("Error in image generation action:", error);
-    if (typeof error.message === 'string' && error.message.includes('billed users')) {
-        return "This feature requires a billing-enabled Google Cloud project. Please enable billing and try again.";
-    }
-    return error.message || "Sorry, I encountered an error generating the image. Please try again later.";
-}
-
-export async function generatePosterImage(
-  prompt: string
-): Promise<{
-  success: boolean;
-  imageUrl?: string;
-  error?: string;
-}> {
-  if (!prompt) {
-    return { success: false, error: "Prompt cannot be empty." };
-  }
-  try {
-    const result = await genPoster({ prompt });
-    return { success: true, imageUrl: result.imageUrl };
-  } catch (error: any) {
-    return {
-      success: false,
-      error: handleImageGenerationError(error),
-    };
-  }
-}
-
-export async function generatePamphletImage(
-  prompt: string
-): Promise<{
-  success: boolean;
-  imageUrl?: string;
-  error?: string;
-}> {
-   if (!prompt) {
-    return { success: false, error: "Prompt cannot be empty." };
-  }
-  try {
-    const result = await genPamphlet({ prompt });
-    return { success: true, imageUrl: result.imageUrl };
-  } catch (error: any) {
-    return {
-      success: false,
-      error: handleImageGenerationError(error),
     };
   }
 }

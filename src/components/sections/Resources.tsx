@@ -5,15 +5,10 @@ import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Download, QrCode, ExternalLink, Link as LinkIcon, FileText, Sparkles, Loader2, Image as ImageIcon, AlertCircle } from 'lucide-react';
+import { Download, QrCode, ExternalLink, Link as LinkIcon, FileText } from 'lucide-react';
 import { useLanguage } from '@/hooks/use-language';
 import { content } from '@/lib/language-content';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger, DialogFooter, DialogClose } from '@/components/ui/dialog';
-import { Textarea } from '@/components/ui/textarea';
-import { generatePosterImage, generatePamphletImage } from '@/app/actions';
-import Image from 'next/image';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { useToast } from '@/hooks/use-toast';
+import Link from 'next/link';
 
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
   <h2 className="font-headline text-3xl font-bold text-center md:text-4xl">{children}</h2>
@@ -29,144 +24,6 @@ const officialLinks = [
     { name: 'DBT Bharat Mission', url: 'https://dbtbharat.gov.in/' },
     { name: 'NPCI (for Seeding Info)', url: 'https://www.npci.org.in/what-we-do/aadhaar-payments-bridge/product-overview' },
 ];
-
-function AiImageGeneratorDialog({ 
-    triggerButtonText, 
-    dialogTitle, 
-    dialogDescription,
-    promptPlaceholder,
-    generateAction,
-    fileName,
- }: { 
-    triggerButtonText: string;
-    dialogTitle: string;
-    dialogDescription: string;
-    promptPlaceholder: string;
-    generateAction: (prompt: string) => Promise<{ success: boolean; imageUrl?: string; error?: string; }>;
-    fileName: string;
-}) {
-    const [prompt, setPrompt] = useState('');
-    const [isLoading, setIsLoading] = useState(false);
-    const [generatedImage, setGeneratedImage] = useState<string | null>(null);
-    const [error, setError] = useState<string | null>(null);
-    const { toast } = useToast();
-
-    const handleGenerate = async () => {
-        if (!prompt) {
-            toast({
-                variant: 'destructive',
-                title: 'Prompt is empty',
-                description: 'Please enter a theme or topic.',
-            });
-            return;
-        }
-        setIsLoading(true);
-        setGeneratedImage(null);
-        setError(null);
-
-        const result = await generateAction(prompt);
-
-        if (result.success && result.imageUrl) {
-            setGeneratedImage(result.imageUrl);
-        } else {
-            setError(result.error || 'An unknown error occurred.');
-        }
-        setIsLoading(false);
-    };
-
-    const handleDownload = () => {
-        if (generatedImage) {
-            const link = document.createElement('a');
-            fetch(generatedImage)
-                .then(response => response.blob())
-                .then(blob => {
-                    const url = window.URL.createObjectURL(blob);
-                    link.href = url;
-                    link.download = `${fileName}.png`;
-                    document.body.appendChild(link);
-                    link.click();
-                    document.body.removeChild(link);
-                    window.URL.revokeObjectURL(url);
-                })
-                .catch(() => {
-                    link.href = generatedImage;
-                    link.target = '_blank';
-                    link.click();
-                });
-        }
-    };
-
-    return (
-        <Dialog onOpenChange={() => {
-            setPrompt('');
-            setGeneratedImage(null);
-            setError(null);
-            setIsLoading(false);
-        }}>
-            <DialogTrigger asChild>
-                <Button className="w-full">{triggerButtonText}</Button>
-            </DialogTrigger>
-            <DialogContent className="sm:max-w-2xl">
-                <DialogHeader>
-                    <DialogTitle className="flex items-center gap-2">
-                        <Sparkles className="h-5 w-5 text-primary" />
-                        {dialogTitle}
-                    </DialogTitle>
-                    <DialogDescription>{dialogDescription}</DialogDescription>
-                </DialogHeader>
-                <div className="space-y-4">
-                    <Textarea
-                        placeholder={promptPlaceholder}
-                        value={prompt}
-                        onChange={(e) => setPrompt(e.target.value)}
-                        rows={3}
-                        disabled={isLoading}
-                    />
-                    <Button onClick={handleGenerate} disabled={isLoading || !prompt} className="w-full">
-                        {isLoading ? (
-                            <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Generating...</>
-                        ) : (
-                           'Generate Image'
-                        )}
-                    </Button>
-                </div>
-
-                {isLoading && (
-                     <div className="mt-4 flex flex-col items-center justify-center h-64 w-full bg-muted rounded-lg">
-                        <Loader2 className="h-10 w-10 animate-spin text-primary" />
-                        <p className="mt-4 text-muted-foreground">Generating your image, please wait...</p>
-                    </div>
-                )}
-                
-                {error && (
-                    <Alert variant="destructive" className="mt-4">
-                        <AlertCircle className="h-4 w-4" />
-                        <AlertTitle>Image Generation Failed</AlertTitle>
-                        <AlertDescription>{error}</AlertDescription>
-                    </Alert>
-                )}
-
-
-                {generatedImage && (
-                    <div className="mt-4 space-y-4">
-                        <div className="relative aspect-square w-full max-w-md mx-auto rounded-lg overflow-hidden border">
-                            <Image src={generatedImage} alt="Generated Poster" fill className="object-contain" />
-                        </div>
-                        <Button onClick={handleDownload} className="w-full">
-                            <Download className="mr-2 h-4 w-4" />
-                            Download Image (PNG)
-                        </Button>
-                    </div>
-                )}
-                <DialogFooter>
-                    <DialogClose asChild>
-                        <Button variant="outline">Close</Button>
-                    </DialogClose>
-                </DialogFooter>
-            </DialogContent>
-        </Dialog>
-    );
-}
 
 export default function Resources() {
   const [link, setLink] = useState('https://uidai.gov.in/en/my-aadhaar/check-aadhaar-bank-linking-status.html');
@@ -236,22 +93,12 @@ export default function Resources() {
                     {langContent.awarenessMaterialsDescription}
                 </p>
                 <div className="space-y-4">
-                    <AiImageGeneratorDialog 
-                        triggerButtonText={content['en'].downloadPosterButton}
-                        dialogTitle="AI Poster Generator"
-                        dialogDescription="Describe the theme or message for your educational poster. The AI will generate a 1024x1024 image based on your input."
-                        promptPlaceholder="e.g., 'A student happily receiving scholarship money in their bank account through their phone.'"
-                        generateAction={generatePosterImage}
-                        fileName="aadhaaraware-poster"
-                    />
-                     <AiImageGeneratorDialog 
-                        triggerButtonText={content['en'].downloadPamphletButton}
-                        dialogTitle="AI Pamphlet Infographic Generator"
-                        dialogDescription="Describe the main topic for your pamphlet infographic. The AI will generate a visual, text-free image."
-                        promptPlaceholder="e.g., 'The difference between Aadhaar linking and seeding.'"
-                        generateAction={generatePamphletImage}
-                        fileName="aadhaaraware-pamphlet"
-                    />
+                     <Button className="w-full" asChild>
+                        <Link href="/poster" target="_blank">{langContent.downloadPosterButton}</Link>
+                    </Button>
+                     <Button className="w-full" asChild>
+                        <Link href="/pamphlet" target="_blank">{langContent.downloadPamphletButton}</Link>
+                    </Button>
                 </div>
             </CardContent>
         </Card>
