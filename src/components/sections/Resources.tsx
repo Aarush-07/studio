@@ -251,7 +251,7 @@ export default function Resources() {
                         generatorFunction={generatePosterImage}
                       />
                       <ImageGeneratorDialog
-                        triggerButtonText="Generate AI Pamphlet Graphic"
+                        triggerButtonText="Generate AI Pamphlet"
                         dialogTitle="AI Pamphlet Infographic Generator"
                         dialogDescription="Describe the topic for your infographic. The AI will generate a visual-only infographic."
                         formLabel="Infographic Topic"
