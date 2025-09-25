@@ -5,6 +5,8 @@ import { aadhaarDBTAssistant } from "@/ai/flows/aadhaar-dbt-assistant";
 import { transcribeAudio } from "@/ai/flows/transcribe-audio";
 import { scholarshipEligibility, type ScholarshipEligibilityInput } from "@/ai/flows/scholarship-eligibility";
 import { documentAssistant, type DocumentAssistantInput } from "@/ai/flows/document-assistant";
+import { generatePosterImage as generatePosterImageFlow } from "@/ai/flows/generate-poster-image";
+import { generatePamphletImage as generatePamphletImageFlow } from "@/ai/flows/generate-pamphlet-image";
 
 
 export async function askAssistant(
@@ -106,4 +108,49 @@ export async function getDocumentChecklist(
     };
   }
 }
-    
+
+const handleImageGenerationError = (error: any): { success: false; error: string } => {
+  console.error("Error in image generation action:", error);
+  const errorMessage = error.message || '';
+  if (errorMessage.includes("Imagen API is only accessible to billed users at this time")) {
+    return {
+      success: false,
+      error: "This feature requires a billing-enabled Google Cloud project. Please enable billing and try again.",
+    };
+  }
+  return {
+    success: false,
+    error: "Sorry, I encountered an error generating the image. Please try again later.",
+  };
+};
+
+
+export async function generatePosterImage(
+  prompt: string
+): Promise<{
+  success: boolean;
+  imageUrl?: string;
+  error?: string;
+}> {
+  try {
+    const result = await generatePosterImageFlow({ prompt });
+    return { success: true, imageUrl: result.imageUrl };
+  } catch (error) {
+    return handleImageGenerationError(error);
+  }
+}
+
+export async function generatePamphletImage(
+  prompt: string
+): Promise<{
+  success: boolean;
+  imageUrl?: string;
+  error?: string;
+}> {
+  try {
+    const result = await generatePamphletImageFlow({ prompt });
+    return { success: true, imageUrl: result.imageUrl };
+  } catch (error) {
+    return handleImageGenerationError(error);
+  }
+}
