@@ -6,12 +6,11 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Download, QrCode, ExternalLink, Link as LinkIcon, FileText, Sparkles, Loader2, Image as ImageIcon, AlertCircle } from 'lucide-react';
-import Link from 'next/link';
 import { useLanguage } from '@/hooks/use-language';
 import { content } from '@/lib/language-content';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger, DialogFooter, DialogClose } from '@/components/ui/dialog';
 import { Textarea } from '@/components/ui/textarea';
-import { generatePosterImage } from '@/app/actions';
+import { generatePosterImage, generatePamphletImage } from '@/app/actions';
 import Image from 'next/image';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { useToast } from '@/hooks/use-toast';
@@ -31,7 +30,21 @@ const officialLinks = [
     { name: 'NPCI (for Seeding Info)', url: 'https://www.npci.org.in/what-we-do/aadhaar-payments-bridge/product-overview' },
 ];
 
-function PosterGeneratorDialog() {
+function AiImageGeneratorDialog({ 
+    triggerButtonText, 
+    dialogTitle, 
+    dialogDescription,
+    promptPlaceholder,
+    generateAction,
+    fileName,
+ }: { 
+    triggerButtonText: string;
+    dialogTitle: string;
+    dialogDescription: string;
+    promptPlaceholder: string;
+    generateAction: (prompt: string) => Promise<{ success: boolean; imageUrl?: string; error?: string; }>;
+    fileName: string;
+}) {
     const [prompt, setPrompt] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const [generatedImage, setGeneratedImage] = useState<string | null>(null);
@@ -43,7 +56,7 @@ function PosterGeneratorDialog() {
             toast({
                 variant: 'destructive',
                 title: 'Prompt is empty',
-                description: 'Please enter a theme for the poster.',
+                description: 'Please enter a theme or topic.',
             });
             return;
         }
@@ -51,7 +64,7 @@ function PosterGeneratorDialog() {
         setGeneratedImage(null);
         setError(null);
 
-        const result = await generatePosterImage(prompt);
+        const result = await generateAction(prompt);
 
         if (result.success && result.imageUrl) {
             setGeneratedImage(result.imageUrl);
@@ -64,52 +77,46 @@ function PosterGeneratorDialog() {
     const handleDownload = () => {
         if (generatedImage) {
             const link = document.createElement('a');
-            link.href = generatedImage;
-            // To make it work for data URIs and cross-origin URLs, we fetch and create a blob
             fetch(generatedImage)
                 .then(response => response.blob())
                 .then(blob => {
                     const url = window.URL.createObjectURL(blob);
                     link.href = url;
-                    link.download = 'aadhaaraware-poster.png';
+                    link.download = `${fileName}.png`;
                     document.body.appendChild(link);
                     link.click();
                     document.body.removeChild(link);
                     window.URL.revokeObjectURL(url);
                 })
                 .catch(() => {
-                    // Fallback for direct download
+                    link.href = generatedImage;
                     link.target = '_blank';
                     link.click();
                 });
         }
     };
 
-
     return (
         <Dialog onOpenChange={() => {
-            // Reset state when dialog closes
             setPrompt('');
             setGeneratedImage(null);
             setError(null);
             setIsLoading(false);
         }}>
             <DialogTrigger asChild>
-                <Button className="w-full">{content['en'].downloadPosterButton}</Button>
+                <Button className="w-full">{triggerButtonText}</Button>
             </DialogTrigger>
             <DialogContent className="sm:max-w-2xl">
                 <DialogHeader>
                     <DialogTitle className="flex items-center gap-2">
                         <Sparkles className="h-5 w-5 text-primary" />
-                        AI Poster Generator
+                        {dialogTitle}
                     </DialogTitle>
-                    <DialogDescription>
-                        Describe the theme or message for your educational poster. The AI will generate an image based on your input.
-                    </DialogDescription>
+                    <DialogDescription>{dialogDescription}</DialogDescription>
                 </DialogHeader>
                 <div className="space-y-4">
                     <Textarea
-                        placeholder="e.g., 'A student happily receiving scholarship money in their bank account through their phone.'"
+                        placeholder={promptPlaceholder}
                         value={prompt}
                         onChange={(e) => setPrompt(e.target.value)}
                         rows={3}
@@ -117,12 +124,9 @@ function PosterGeneratorDialog() {
                     />
                     <Button onClick={handleGenerate} disabled={isLoading || !prompt} className="w-full">
                         {isLoading ? (
-                            <>
-                                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                Generating...
-                            </>
+                            <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Generating...</>
                         ) : (
-                           'Generate Poster'
+                           'Generate Image'
                         )}
                     </Button>
                 </div>
@@ -130,7 +134,7 @@ function PosterGeneratorDialog() {
                 {isLoading && (
                      <div className="mt-4 flex flex-col items-center justify-center h-64 w-full bg-muted rounded-lg">
                         <Loader2 className="h-10 w-10 animate-spin text-primary" />
-                        <p className="mt-4 text-muted-foreground">Generating your poster, please wait...</p>
+                        <p className="mt-4 text-muted-foreground">Generating your image, please wait...</p>
                     </div>
                 )}
                 
@@ -138,9 +142,7 @@ function PosterGeneratorDialog() {
                     <Alert variant="destructive" className="mt-4">
                         <AlertCircle className="h-4 w-4" />
                         <AlertTitle>Image Generation Failed</AlertTitle>
-                        <AlertDescription>
-                           {error}
-                        </AlertDescription>
+                        <AlertDescription>{error}</AlertDescription>
                     </Alert>
                 )}
 
@@ -152,7 +154,7 @@ function PosterGeneratorDialog() {
                         </div>
                         <Button onClick={handleDownload} className="w-full">
                             <Download className="mr-2 h-4 w-4" />
-                            Download Poster (PNG)
+                            Download Image (PNG)
                         </Button>
                     </div>
                 )}
@@ -234,12 +236,22 @@ export default function Resources() {
                     {langContent.awarenessMaterialsDescription}
                 </p>
                 <div className="space-y-4">
-                    <PosterGeneratorDialog />
-                     <Button className="w-full" asChild>
-                        <Link href="/pamphlet" target="_blank">
-                          {langContent.downloadPamphletButton}
-                        </Link>
-                    </Button>
+                    <AiImageGeneratorDialog 
+                        triggerButtonText={content['en'].downloadPosterButton}
+                        dialogTitle="AI Poster Generator"
+                        dialogDescription="Describe the theme or message for your educational poster. The AI will generate a 1024x1024 image based on your input."
+                        promptPlaceholder="e.g., 'A student happily receiving scholarship money in their bank account through their phone.'"
+                        generateAction={generatePosterImage}
+                        fileName="aadhaaraware-poster"
+                    />
+                     <AiImageGeneratorDialog 
+                        triggerButtonText={content['en'].downloadPamphletButton}
+                        dialogTitle="AI Pamphlet Infographic Generator"
+                        dialogDescription="Describe the main topic for your pamphlet infographic. The AI will generate a visual, text-free image."
+                        promptPlaceholder="e.g., 'The difference between Aadhaar linking and seeding.'"
+                        generateAction={generatePamphletImage}
+                        fileName="aadhaaraware-pamphlet"
+                    />
                 </div>
             </CardContent>
         </Card>
@@ -270,5 +282,4 @@ export default function Resources() {
     </section>
   );
 }
-
     

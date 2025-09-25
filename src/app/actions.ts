@@ -131,13 +131,18 @@ export async function generatePosterImage(
   }
 }
 
-export async function generatePamphletImage(): Promise<{
+export async function generatePamphletImage(
+  prompt: string
+): Promise<{
   success: boolean;
   imageUrl?: string;
   error?: string;
 }> {
+   if (!prompt) {
+    return { success: false, error: "Prompt cannot be empty." };
+  }
   try {
-    const result = await genPamphlet();
+    const result = await genPamphlet({ prompt });
     return { success: true, imageUrl: result.imageUrl };
   } catch (error: any) {
     console.error("Error in pamphlet generation action:", error);
@@ -147,5 +152,4 @@ export async function generatePamphletImage(): Promise<{
     };
   }
 }
-
     
