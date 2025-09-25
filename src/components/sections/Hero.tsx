@@ -38,7 +38,7 @@ export default function Hero() {
             <a href="/#info-hub" onClick={handleScrollTo}>{langContent.learnButton}</a>
           </Button>
            <Button size="lg" variant="secondary" asChild>
-            <a href="/#scholarship-checker" onClick={handleScrollTo}>
+            <a href="/#scholarship-checker-cta" onClick={handleScrollTo}>
                 <Sparkles className="mr-2 h-4 w-4" />
                 {langContent.checkEligibilityButton}
             </a>
