@@ -1,15 +1,63 @@
 
-import { Check, HelpCircle, Landmark, Link as LinkIcon, QrCode, X } from 'lucide-react';
+'use client';
+
+import { Check, HelpCircle, Landmark, Link as LinkIcon, QrCode, X, AlertCircle, Download, Loader2 } from 'lucide-react';
 import { content } from '@/lib/language-content';
 import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { useEffect, useState } from 'react';
+import { generatePamphletImage } from '@/app/actions';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Skeleton } from '@/components/ui/skeleton';
+import { Button } from '@/components/ui/button';
 
+type PamphletData = {
+    imageUrl?: string;
+    error?: string;
+};
 
-export default async function PamphletPage() {
+export default function PamphletPage() {
   const langContent = content['en'];
-  const pamphletImage = PlaceHolderImages.find(p => p.id === 'pamphlet-image');
   const siteUrl = 'https://aadhaaraware.com'; // Replace with actual site URL in production
   const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${encodeURIComponent(siteUrl)}`;
+
+  const [pamphletData, setPamphletData] = useState<PamphletData | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    async function fetchImage() {
+        setIsLoading(true);
+        const result = await generatePamphletImage();
+        if (result.success) {
+            setPamphletData({ imageUrl: result.imageUrl });
+        } else {
+            setPamphletData({ error: result.error });
+        }
+        setIsLoading(false);
+    }
+    fetchImage();
+  }, []);
+
+  const handleDownload = () => {
+    if (pamphletData?.imageUrl) {
+        const link = document.createElement('a');
+        link.href = pamphletData.imageUrl;
+        fetch(pamphletData.imageUrl)
+            .then(response => response.blob())
+            .then(blob => {
+                const url = window.URL.createObjectURL(blob);
+                link.href = url;
+                link.download = 'aadhaaraware-pamphlet-image.png';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                window.URL.revokeObjectURL(url);
+            })
+            .catch(() => {
+                link.target = '_blank';
+                link.click();
+            });
+    }
+  };
 
   return (
     <div className="p-6 bg-background font-sans text-foreground">
@@ -48,16 +96,31 @@ export default async function PamphletPage() {
         </div>
 
         <div className="bg-card p-6 shadow-xl rounded-lg flex flex-col items-center justify-between">
-            {pamphletImage && (
-                <div className="w-full aspect-square relative">
-                    <Image 
-                        src={pamphletImage.imageUrl}
-                        alt={pamphletImage.description}
-                        data-ai-hint={pamphletImage.imageHint}
-                        fill
-                        className="object-contain"
-                    />
-                </div>
+            <div className="w-full aspect-square relative">
+            {isLoading && <Skeleton className="h-full w-full" />}
+            {!isLoading && pamphletData?.error && (
+                <Alert variant="destructive" className="h-full flex flex-col justify-center items-center">
+                    <AlertCircle className="h-6 w-6" />
+                    <AlertTitle className="mt-4">Image Generation Failed</AlertTitle>
+                    <AlertDescription>{pamphletData.error}</AlertDescription>
+                </Alert>
+            )}
+            {!isLoading && pamphletData?.imageUrl && (
+                <>
+                 <Image 
+                    src={pamphletData.imageUrl}
+                    alt="AI generated pamphlet infographic"
+                    fill
+                    className="object-contain"
+                />
+                </>
+            )}
+            </div>
+            {pamphletData?.imageUrl && (
+                <Button onClick={handleDownload} className="w-full mt-4">
+                    <Download className="mr-2 h-4 w-4" />
+                    Download Image
+                </Button>
             )}
              <div className="text-center mt-6">
                 <h3 className="font-bold flex items-center gap-2 justify-center"><QrCode className="text-primary h-5 w-5"/>{langContent.qrCodeTitle}</h3>
@@ -75,3 +138,5 @@ export default async function PamphletPage() {
     </div>
   );
 }
+
+    

@@ -65,7 +65,6 @@ function PosterGeneratorDialog() {
         if (generatedImage) {
             const link = document.createElement('a');
             link.href = generatedImage;
-            link.download = 'generated-poster.png';
             // To make it work for data URIs and cross-origin URLs, we fetch and create a blob
             fetch(generatedImage)
                 .then(response => response.blob())
@@ -271,3 +270,5 @@ export default function Resources() {
     </section>
   );
 }
+
+    

@@ -6,6 +6,8 @@ import { transcribeAudio } from "@/ai/flows/transcribe-audio";
 import { scholarshipEligibility, type ScholarshipEligibilityInput } from "@/ai/flows/scholarship-eligibility";
 import { documentAssistant, type DocumentAssistantInput } from "@/ai/flows/document-assistant";
 import { generatePosterImage as genPoster } from "@/ai/flows/generate-poster-image";
+import { generatePamphletImage as genPamphlet } from "@/ai/flows/generate-pamphlet-image";
+
 
 export async function askAssistant(
   query: string,
@@ -128,3 +130,22 @@ export async function generatePosterImage(
     };
   }
 }
+
+export async function generatePamphletImage(): Promise<{
+  success: boolean;
+  imageUrl?: string;
+  error?: string;
+}> {
+  try {
+    const result = await genPamphlet();
+    return { success: true, imageUrl: result.imageUrl };
+  } catch (error: any) {
+    console.error("Error in pamphlet generation action:", error);
+    return {
+      success: false,
+      error: error.message || "Sorry, I encountered an error generating the pamphlet image. Please try again later.",
+    };
+  }
+}
+
+    
