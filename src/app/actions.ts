@@ -5,6 +5,7 @@ import { aadhaarDBTAssistant } from "@/ai/flows/aadhaar-dbt-assistant";
 import { transcribeAudio } from "@/ai/flows/transcribe-audio";
 import { scholarshipEligibility, type ScholarshipEligibilityInput } from "@/ai/flows/scholarship-eligibility";
 import { documentAssistant, type DocumentAssistantInput } from "@/ai/flows/document-assistant";
+import { generatePosterImage as genPoster } from "@/ai/flows/generate-poster-image";
 
 export async function askAssistant(
   query: string,
@@ -102,6 +103,28 @@ export async function getDocumentChecklist(
     return {
       success: false,
       error: "Sorry, I encountered an error generating the document list. Please try again later.",
+    };
+  }
+}
+
+export async function generatePosterImage(
+  prompt: string
+): Promise<{
+  success: boolean;
+  imageUrl?: string;
+  error?: string;
+}> {
+  if (!prompt) {
+    return { success: false, error: "Prompt cannot be empty." };
+  }
+  try {
+    const result = await genPoster({ prompt });
+    return { success: true, imageUrl: result.imageUrl };
+  } catch (error: any) {
+    console.error("Error in poster generation action:", error);
+    return {
+      success: false,
+      error: error.message || "Sorry, I encountered an error generating the poster. Please try again later.",
     };
   }
 }
