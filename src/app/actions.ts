@@ -109,6 +109,14 @@ export async function getDocumentChecklist(
   }
 }
 
+function handleImageGenerationError(error: any): string {
+    console.error("Error in image generation action:", error);
+    if (typeof error.message === 'string' && error.message.includes('billed users')) {
+        return "This feature requires a billing-enabled Google Cloud project. Please enable billing and try again.";
+    }
+    return error.message || "Sorry, I encountered an error generating the image. Please try again later.";
+}
+
 export async function generatePosterImage(
   prompt: string
 ): Promise<{
@@ -123,10 +131,9 @@ export async function generatePosterImage(
     const result = await genPoster({ prompt });
     return { success: true, imageUrl: result.imageUrl };
   } catch (error: any) {
-    console.error("Error in poster generation action:", error);
     return {
       success: false,
-      error: error.message || "Sorry, I encountered an error generating the poster. Please try again later.",
+      error: handleImageGenerationError(error),
     };
   }
 }
@@ -145,10 +152,9 @@ export async function generatePamphletImage(
     const result = await genPamphlet({ prompt });
     return { success: true, imageUrl: result.imageUrl };
   } catch (error: any) {
-    console.error("Error in pamphlet generation action:", error);
     return {
       success: false,
-      error: error.message || "Sorry, I encountered an error generating the pamphlet image. Please try again later.",
+      error: handleImageGenerationError(error),
     };
   }
 }
