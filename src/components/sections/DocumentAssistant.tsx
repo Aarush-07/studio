@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { FileCheck, ArrowRight } from 'lucide-react';
 import { useLanguage } from '@/hooks/use-language';
 import { content } from '@/lib/language-content';
-import { handleScrollTo } from '../common/Header';
+import Link from 'next/link';
 
 export default function DocumentAssistant() {
   const { language } = useLanguage();
@@ -26,10 +26,10 @@ export default function DocumentAssistant() {
         </CardHeader>
         <CardContent className="flex justify-center">
           <Button size="lg" asChild>
-            <a href="/#document-assistant" onClick={handleScrollTo}>
+            <Link href="/document-assistant">
               {langContent.docAssistantGenerateButton}
               <ArrowRight className="ml-2 h-5 w-5" />
-            </a>
+            </Link>
           </Button>
         </CardContent>
       </Card>

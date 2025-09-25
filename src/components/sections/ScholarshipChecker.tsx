@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Sparkles, ArrowRight } from 'lucide-react';
 import { useLanguage } from '@/hooks/use-language';
 import { content } from '@/lib/language-content';
-import { handleScrollTo } from '@/components/common/Header';
+import Link from 'next/link';
 
 export default function ScholarshipChecker() {
   const { language } = useLanguage();
@@ -26,10 +26,10 @@ export default function ScholarshipChecker() {
         </CardHeader>
         <CardContent className="flex justify-center">
           <Button size="lg" asChild>
-            <a href="/#scholarship-checker" onClick={handleScrollTo}>
+            <Link href="/scholarship-checker">
               Start Checker
               <ArrowRight className="ml-2 h-5 w-5" />
-            </a>
+            </Link>
           </Button>
         </CardContent>
       </Card>
