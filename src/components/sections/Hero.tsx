@@ -35,10 +35,10 @@ export default function Hero() {
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
           <Button size="lg" asChild>
-            <a href="/#info-hub" onClick={handleScrollTo}>{langContent.learnButton}</a>
+            <a href="/home#info-hub" onClick={handleScrollTo}>{langContent.learnButton}</a>
           </Button>
            <Button size="lg" variant="secondary" asChild>
-            <a href="/#scholarship-checker-cta" onClick={handleScrollTo}>
+            <a href="/home#scholarship-checker-cta" onClick={handleScrollTo}>
                 <Sparkles className="mr-2 h-4 w-4" />
                 {langContent.checkEligibilityButton}
             </a>

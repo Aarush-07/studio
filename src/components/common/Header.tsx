@@ -5,7 +5,7 @@ import * as React from 'react';
 import Link from 'next/link';
 import AppIcon from '@/app/icon';
 import { Button } from '@/components/ui/button';
-import { Menu, Globe } from 'lucide-react';
+import { Menu, Globe, LogOut } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import {
   DropdownMenu,
@@ -16,12 +16,25 @@ import {
 import { useLanguage } from '@/hooks/use-language';
 import { content } from '@/lib/language-content';
 import AccessibilityControls from './AccessibilityControls';
+import { useRouter } from 'next/navigation';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
+
 
 export const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, onLinkClick?: () => void) => {
   const href = e.currentTarget.getAttribute('href');
-  if (href && href.startsWith('/#')) {
+  if (href && href.startsWith('/home#')) {
     e.preventDefault();
-    const targetId = href.substring(2);
+    const targetId = href.substring(6);
     const targetElement = document.getElementById(targetId);
     if (targetElement) {
       const headerOffset = 80; // height of sticky header + a little margin
@@ -43,13 +56,13 @@ const NavLinks = ({ className, onLinkClick }: { className?: string; onLinkClick?
 
   return (
     <nav className={className}>
-      <Link href="/" onClick={(e) => handleScrollTo(e, onLinkClick)} className="text-sm font-medium hover:underline underline-offset-4">
+      <Link href="/home" onClick={(e) => handleScrollTo(e, onLinkClick)} className="text-sm font-medium hover:underline underline-offset-4">
         {content[language].home}
       </Link>
-      <Link href="/#resources" onClick={(e) => handleScrollTo(e, onLinkClick)} className="text-sm font-medium hover:underline underline-offset-4">
+      <Link href="/home#resources" onClick={(e) => handleScrollTo(e, onLinkClick)} className="text-sm font-medium hover:underline underline-offset-4">
         {content[language].resources}
       </Link>
-      <Link href="/#faq" onClick={(e) => handleScrollTo(e, onLinkClick)} className="text-sm font-medium hover:underline underline-offset-4">
+      <Link href="/home#faq" onClick={(e) => handleScrollTo(e, onLinkClick)} className="text-sm font-medium hover:underline underline-offset-4">
         {content[language].faq}
       </Link>
     </nav>
@@ -77,13 +90,42 @@ const LanguageSwitcher = () => {
   );
 };
 
+const LogoutButton = () => {
+    const router = useRouter();
+    const handleLogout = () => {
+        router.push('/');
+    }
+    return (
+        <AlertDialog>
+            <AlertDialogTrigger asChild>
+                <Button variant="ghost" size="icon">
+                    <LogOut className="h-5 w-5" />
+                    <span className="sr-only">Logout</span>
+                </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+                <AlertDialogHeader>
+                <AlertDialogTitle>Are you sure you want to log out?</AlertDialogTitle>
+                <AlertDialogDescription>
+                    You will be returned to the login page.
+                </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogAction onClick={handleLogout}>Logout</AlertDialogAction>
+                </AlertDialogFooter>
+            </AlertDialogContent>
+        </AlertDialog>
+    );
+}
+
 export default function Header() {
   const [isSheetOpen, setIsSheetOpen] = React.useState(false);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-14 items-center">
-        <Link href="/" className="mr-6 flex items-center space-x-2">
+        <Link href="/home" className="mr-6 flex items-center space-x-2">
           <AppIcon className="h-6 w-6" />
           <span className="font-headline text-lg font-bold sm:inline-block">
             AadhaarAware
@@ -93,6 +135,7 @@ export default function Header() {
           <NavLinks className="hidden md:flex items-center space-x-6" />
           <AccessibilityControls />
           <LanguageSwitcher />
+          <LogoutButton />
           <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="md:hidden">
@@ -102,7 +145,7 @@ export default function Header() {
             </SheetTrigger>
             <SheetContent side="right">
               <div className="p-4">
-                <Link href="/" className="mr-6 flex items-center space-x-2 mb-6">
+                <Link href="/home" className="mr-6 flex items-center space-x-2 mb-6">
                   <AppIcon className="h-6 w-6" />
                   <span className="font-headline text-lg font-bold">
                     AadhaarAware

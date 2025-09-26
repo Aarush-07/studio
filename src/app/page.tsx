@@ -1,45 +1,97 @@
 
 'use client';
 
-import AiAssistant from '@/components/sections/AiAssistant';
-import Benefits from '@/components/sections/Benefits';
-import Faq from '@/components/sections/Faq';
-import Hero from '@/components/sections/Hero';
-import InformationHub from '@/components/sections/InformationHub';
-import StepByStepGuide from '@/components/sections/StepByStepGuide';
-import Header from '@/components/common/Header';
-import Footer from '@/components/common/Footer';
-import Resources from '@/components/sections/Resources';
-import ScholarshipChecker from '@/components/sections/ScholarshipChecker';
-import EnableDbt from '@/components/sections/EnableDbt';
-import DocumentAssistant from '@/components/sections/DocumentAssistant';
-import ClientOnly from '@/components/common/ClientOnly';
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { useToast } from '@/hooks/use-toast';
+import AppIcon from './icon';
+import { LogIn } from 'lucide-react';
 
-export default function Home() {
+export default function LoginPage() {
+  const router = useRouter();
+  const { toast } = useToast();
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+
+    // Basic validation
+    if (!username || !password) {
+      toast({
+        variant: 'destructive',
+        title: 'Login Failed',
+        description: 'Please enter both username and password.',
+      });
+      setIsLoading(false);
+      return;
+    }
+
+    // Mock login logic
+    // In a real app, you'd call an authentication API here
+    setTimeout(() => {
+      // Simulate a successful login
+      console.log('Login successful for user:', username);
+      router.push('/home');
+    }, 1000);
+  };
+
   return (
-    <div className="flex min-h-screen flex-col bg-background">
-      <ClientOnly>
-        <Header />
-      </ClientOnly>
-      <main className="flex-1">
-        <Hero />
-        <ClientOnly>
-          <div className="container mx-auto space-y-28 py-24 md:space-y-36">
-            <InformationHub />
-            <Benefits />
-            <StepByStepGuide />
-            <EnableDbt />
-            <ScholarshipChecker />
-            <DocumentAssistant />
-            <Faq />
-            <Resources />
-            <AiAssistant />
-          </div>
-        </ClientOnly>
-      </main>
-      <ClientOnly>
-        <Footer />
-      </ClientOnly>
-    </div>
+    <main className="flex min-h-screen flex-col items-center justify-center bg-background p-4">
+      <div className="max-w-md w-full">
+        <Card className="shadow-2xl border-primary/20">
+          <CardHeader className="text-center">
+            <div className="flex justify-center items-center gap-2 mb-4">
+              <AppIcon className="h-8 w-8" />
+              <h1 className="font-headline text-2xl font-bold">AadhaarAware</h1>
+            </div>
+            <CardTitle className="font-headline text-3xl">Welcome Back</CardTitle>
+            <CardDescription>Please sign in to access your dashboard.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={handleLogin} className="space-y-6">
+              <div className="space-y-2">
+                <Label htmlFor="username">Username</Label>
+                <Input
+                  id="username"
+                  type="text"
+                  placeholder="Enter your username"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  disabled={isLoading}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="password">Password</Label>
+                <Input
+                  id="password"
+                  type="password"
+                  placeholder="Enter your password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  disabled={isLoading}
+                />
+              </div>
+              <Button type="submit" className="w-full" disabled={isLoading}>
+                {isLoading ? (
+                  <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-primary-foreground"></div>
+                ) : (
+                  <>
+                    <LogIn className="mr-2 h-4 w-4" />
+                    Sign In
+                  </>
+                )}
+              </Button>
+            </form>
+          </CardContent>
+        </Card>
+      </div>
+    </main>
   );
 }
