@@ -50,7 +50,7 @@ export default function Benefits() {
       <div className="mt-12 aspect-w-16 aspect-h-9">
         <iframe 
             className="w-full h-full rounded-lg shadow-xl"
-            src="https://www.youtube.com/embed/FcIAI3clCTs" 
+            src="https://www.youtube.com/embed/FcIAI3clCTs?loop=1&playlist=FcIAI3clCTs" 
             title="YouTube video player" 
             frameBorder="0" 
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
