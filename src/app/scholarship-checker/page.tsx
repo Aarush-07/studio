@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/componentsui/select';
 import { Switch } from '@/components/ui/switch';
 import { ExternalLink, Loader2, Sparkles, ArrowLeft, SearchX } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
@@ -46,6 +46,7 @@ export default function ScholarshipCheckerPage() {
   const { toast } = useToast();
   const { language } = useLanguage();
   const langContent = content[language];
+  const [isRedirecting, setIsRedirecting] = useState(false);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -82,10 +83,13 @@ export default function ScholarshipCheckerPage() {
   return (
     <div className="min-h-screen bg-background">
        <div className="container mx-auto px-4 py-8">
-        <Button variant="outline" asChild className="mb-4">
+        <Button variant="outline" asChild className="mb-4" disabled={isRedirecting} onClick={() => setIsRedirecting(true)}>
             <Link href="/home">
-                <ArrowLeft className="mr-2 h-4 w-4" />
-                Back to Home
+              {isRedirecting ? (
+                <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Redirecting...</>
+              ) : (
+                <><ArrowLeft className="mr-2 h-4 w-4" /> Back to Home</>
+              )}
             </Link>
         </Button>
         <Card className="shadow-lg border-primary/20 border-2">

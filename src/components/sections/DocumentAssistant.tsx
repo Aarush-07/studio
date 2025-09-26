@@ -1,9 +1,10 @@
 
 'use client';
 
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { FileCheck, ArrowRight } from 'lucide-react';
+import { FileCheck, ArrowRight, Loader2 } from 'lucide-react';
 import { useLanguage } from '@/hooks/use-language';
 import { content } from '@/lib/language-content';
 import Link from 'next/link';
@@ -11,6 +12,7 @@ import Link from 'next/link';
 export default function DocumentAssistant() {
   const { language } = useLanguage();
   const langContent = content[language];
+  const [isLoading, setIsLoading] = useState(false);
 
   return (
     <section id="document-assistant-cta" className="w-full">
@@ -25,10 +27,19 @@ export default function DocumentAssistant() {
             </CardDescription>
         </CardHeader>
         <CardContent className="flex justify-center">
-          <Button size="lg" asChild>
+          <Button size="lg" asChild disabled={isLoading} onClick={() => setIsLoading(true)}>
             <Link href="/document-assistant">
-              {langContent.docAssistantGenerateButton}
-              <ArrowRight className="ml-2 h-5 w-5" />
+              {isLoading ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Please wait...
+                </>
+              ) : (
+                <>
+                  {langContent.docAssistantGenerateButton}
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </>
+              )}
             </Link>
           </Button>
         </CardContent>

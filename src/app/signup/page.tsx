@@ -29,6 +29,7 @@ export default function SignupPage() {
   const router = useRouter();
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
+  const [isRedirecting, setIsRedirecting] = useState(false);
 
   const form = useForm<z.infer<typeof signupSchema>>({
     resolver: zodResolver(signupSchema),
@@ -67,6 +68,10 @@ export default function SignupPage() {
     }
   }
 
+  const handleBackToLoginClick = () => {
+    setIsRedirecting(true);
+  };
+
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-background p-4">
       <div className="max-w-md w-full">
@@ -89,7 +94,7 @@ export default function SignupPage() {
                     <FormItem>
                       <FormLabel>Username</FormLabel>
                       <FormControl>
-                        <Input placeholder="Choose a username" {...field} />
+                        <Input placeholder="Choose a username" {...field} disabled={isLoading} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -102,7 +107,7 @@ export default function SignupPage() {
                     <FormItem>
                       <FormLabel>Password</FormLabel>
                       <FormControl>
-                        <Input type="password" placeholder="Create a password" {...field} />
+                        <Input type="password" placeholder="Create a password" {...field} disabled={isLoading} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -115,7 +120,7 @@ export default function SignupPage() {
                     <FormItem>
                       <FormLabel>Confirm Password</FormLabel>
                       <FormControl>
-                        <Input type="password" placeholder="Confirm your password" {...field} />
+                        <Input type="password" placeholder="Confirm your password" {...field} disabled={isLoading} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -132,10 +137,13 @@ export default function SignupPage() {
             </Form>
           </CardContent>
           <CardFooter className="flex justify-center">
-            <Button variant="link" asChild>
+            <Button variant="link" asChild disabled={isRedirecting} onClick={handleBackToLoginClick}>
                 <Link href="/">
-                    <ArrowLeft className="mr-2 h-4 w-4" />
-                    Back to Login
+                  {isRedirecting ? (
+                      <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Heading to Login...</>
+                    ) : (
+                      <><ArrowLeft className="mr-2 h-4 w-4" /> Back to Login</>
+                  )}
                 </Link>
             </Button>
           </CardFooter>

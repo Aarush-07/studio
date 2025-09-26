@@ -19,6 +19,7 @@ export default function LoginPage() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [isSigningUp, setIsSigningUp] = useState(false);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -58,6 +59,11 @@ export default function LoginPage() {
     }
     
     setIsLoading(false);
+  };
+  
+  const handleSignUpClick = () => {
+    setIsSigningUp(true);
+    // The navigation will be handled by the Link component
   };
 
   return (
@@ -110,10 +116,13 @@ export default function LoginPage() {
             <Separator className="my-6" />
             <div className="text-center">
                 <p className="text-sm text-muted-foreground mb-2">Don't have an account?</p>
-                <Button variant="outline" className="w-full" asChild>
+                <Button variant="outline" className="w-full" asChild disabled={isSigningUp} onClick={handleSignUpClick}>
                   <Link href="/signup">
-                    <UserPlus className="mr-2 h-4 w-4" />
-                    Sign Up
+                    {isSigningUp ? (
+                      <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Redirecting...</>
+                    ) : (
+                      <><UserPlus className="mr-2 h-4 w-4" /> Sign Up</>
+                    )}
                   </Link>
                 </Button>
               </div>

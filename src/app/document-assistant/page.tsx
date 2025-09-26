@@ -40,6 +40,8 @@ export default function DocumentAssistantPage() {
   const { toast } = useToast();
   const { language } = useLanguage();
   const langContent = content[language];
+  const [isRedirecting, setIsRedirecting] = useState(false);
+
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -85,10 +87,13 @@ export default function DocumentAssistantPage() {
   return (
     <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-8">
-        <Button variant="outline" asChild className="mb-4">
+        <Button variant="outline" asChild className="mb-4" disabled={isRedirecting} onClick={() => setIsRedirecting(true)}>
             <Link href="/home">
-                <ArrowLeft className="mr-2 h-4 w-4" />
-                Back to Home
+              {isRedirecting ? (
+                <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Redirecting...</>
+              ) : (
+                <><ArrowLeft className="mr-2 h-4 w-4" /> Back to Home</>
+              )}
             </Link>
         </Button>
         <Card className="shadow-lg border-primary/20 border-2">
