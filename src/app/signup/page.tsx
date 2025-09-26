@@ -45,17 +45,26 @@ export default function SignupPage() {
     // Simulate network delay
     await new Promise(resolve => setTimeout(resolve, 1000));
     
-    // In a real app, you would call a server action here to create the user in a database.
-    console.log('Simulating signup for user:', values.username);
+    // Store user credentials in localStorage
+    try {
+        localStorage.setItem('user', JSON.stringify({ username: values.username, password: values.password }));
+        
+        toast({
+          title: 'Signup Successful!',
+          description: 'You can now log in with your new credentials.',
+        });
 
-    setIsLoading(false);
-    
-    toast({
-      title: 'Signup Successful!',
-      description: 'You can now log in with the demo credentials.',
-    });
+        router.push('/');
 
-    router.push('/');
+    } catch (error) {
+        toast({
+            variant: 'destructive',
+            title: 'Signup Failed',
+            description: 'Could not save your credentials. Please try again.',
+        });
+    } finally {
+        setIsLoading(false);
+    }
   }
 
   return (

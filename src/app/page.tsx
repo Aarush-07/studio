@@ -9,9 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import AppIcon from './icon';
-import { LogIn, Info, UserPlus } from 'lucide-react';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { login } from './actions';
+import { LogIn, UserPlus, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import { Separator } from '@/components/ui/separator';
 
@@ -35,17 +33,28 @@ export default function LoginPage() {
       setIsLoading(false);
       return;
     }
+    
+    // Simulate checking credentials stored in localStorage
+    await new Promise(resolve => setTimeout(resolve, 500));
 
-    const result = await login(username, password);
-
-    if (result.success) {
-      router.push('/home');
+    const storedUser = localStorage.getItem('user');
+    if (storedUser) {
+      const user = JSON.parse(storedUser);
+      if (user.username === username && user.password === password) {
+        router.push('/home');
+      } else {
+        toast({
+          variant: 'destructive',
+          title: 'Login Failed',
+          description: 'Invalid username or password. Please try again.',
+        });
+      }
     } else {
-      toast({
-        variant: 'destructive',
-        title: 'Login Failed',
-        description: result.error || 'Invalid username or password. Please try again.',
-      });
+         toast({
+          variant: 'destructive',
+          title: 'No User Found',
+          description: 'Please sign up to create an account.',
+        });
     }
     
     setIsLoading(false);
@@ -89,7 +98,7 @@ export default function LoginPage() {
               </div>
               <Button type="submit" className="w-full" disabled={isLoading}>
                 {isLoading ? (
-                  <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-primary-foreground"></div>
+                   <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Signing In...</>
                 ) : (
                   <>
                     <LogIn className="mr-2 h-4 w-4" />
@@ -109,16 +118,6 @@ export default function LoginPage() {
                 </Button>
               </div>
           </CardContent>
-          <CardFooter>
-            <Alert>
-              <Info className="h-4 w-4" />
-              <AlertTitle>Demo Credentials</AlertTitle>
-              <AlertDescription>
-                Username: <strong>student</strong><br />
-                Password: <strong>AadhaarAware</strong>
-              </AlertDescription>
-            </Alert>
-          </CardFooter>
         </Card>
       </div>
     </main>
