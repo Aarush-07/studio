@@ -86,6 +86,8 @@ export const content: Record<Language, any> = {
     // Scholarship Checker
     scholarshipCheckerTitle: "Scholarship Eligibility Checker",
     scholarshipCheckerDescription: "Fill in your details to find government scholarships you may be eligible for.",
+    scholarshipCheckerFailureTitle: 'No Scholarships Found',
+    scholarshipCheckerFailureDesc: "Based on the details provided, we couldn't find any matching scholarships at the moment. You can try adjusting your criteria or check official portals directly.",
     // Document Assistant
     docAssistantTitle: 'AI Document Assistant',
     docAssistantDescription: 'Enter scholarship details to get a personalized checklist of required documents.',
@@ -221,7 +223,7 @@ export const content: Record<Language, any> = {
     qrGeneratorButton: 'उत्पन्न करें',
     qrDownloadButton: 'क्यूआर डाउनलोड करें',
     awarenessMaterialsTitle: 'जागरूकता सामग्री',
-    awarenessMaterialsDescription: 'अपने समुदाय या संस्थान में जागरूकता फैलाने के لیے प्रिंट करने योग्य पोस्टर और पैम्फलेट डाउनलोड करें।',
+    awarenessMaterialsDescription: 'अपने समुदाय या संस्थान में जागरूकता फैलाने के लिए प्रिंट करने योग्य पोस्टर और पैम्फलेट डाउनलोड करें।',
     downloadPosterButton: 'पोस्टर देखें',
     downloadPamphletButton: 'पैम्फलेट देखें',
     officialLinksTitle: 'आधिकारिक लिंक',
@@ -235,6 +237,8 @@ export const content: Record<Language, any> = {
     // Scholarship Checker
     scholarshipCheckerTitle: "छात्रवृत्ति पात्रता परीक्षक",
     scholarshipCheckerDescription: "आप पात्र हो सकने वाली सरकारी छात्रवृत्तियों को खोजने के लिए अपना विवरण भरें।",
+    scholarshipCheckerFailureTitle: 'कोई छात्रवृत्ति नहीं मिली',
+    scholarshipCheckerFailureDesc: "दिए गए विवरणों के आधार पर, हम इस समय कोई मेल खाने वाली छात्रवृत्ति नहीं ढूंढ सके। आप अपने मानदंडों को समायोजित करने का प्रयास कर सकते हैं या सीधे आधिकारिक पोर्टलों की जांच कर सकते हैं।",
     // Document Assistant
     docAssistantTitle: 'एआई दस्तावेज़ सहायक',
     docAssistantDescription: 'आवश्यक दस्तावेज़ों की व्यक्तिगत सूची प्राप्त करने के लिए छात्रवृत्ति विवरण दर्ज करें।',
@@ -384,6 +388,8 @@ export const content: Record<Language, any> = {
     // Scholarship Checker
     scholarshipCheckerTitle: "கல்வி உதவித்தொகை தகுதி சரிபார்ப்பாளர்",
     scholarshipCheckerDescription: "நீங்கள் தகுதிபெறக்கூடிய அரசாங்க கல்வி உதவித்தொகைகளைக் கண்டறிய உங்கள் விவரங்களை நிரப்பவும்.",
+    scholarshipCheckerFailureTitle: 'உதவித்தொகை எதுவும் கிடைக்கவில்லை',
+    scholarshipCheckerFailureDesc: "வழங்கப்பட்ட விவரங்களின் அடிப்படையில், தற்போது பொருந்தக்கூடிய உதவித்தொகைகள் எதுவும் எங்களால் கண்டுபிடிக்க முடியவில்லை. உங்கள் அளவுகோல்களை சரிசெய்ய முயற்சிக்கலாம் அல்லது அதிகாரப்பூர்வ போர்ட்டல்களை நேரடியாகச் சரிபார்க்கலாம்.",
     // Document Assistant
     docAssistantTitle: 'AI ஆவண உதவியாளர்',
     docAssistantDescription: 'தேவையான ஆவணங்களின் தனிப்பயனாக்கப்பட்ட சரிபார்ப்புப் பட்டியலைப் பெற கல்வி உதவித்தொகை விவரங்களை உள்ளிடவும்.',
@@ -533,6 +539,8 @@ export const content: Record<Language, any> = {
     // Scholarship Checker
     scholarshipCheckerTitle: "സ്കോളർഷിപ്പ് യോഗ്യതാ പരിശോധകൻ",
     scholarshipCheckerDescription: "നിങ്ങൾക്ക് യോഗ്യതയുള്ള സർക്കാർ സ്കോളർഷിപ്പുകൾ കണ്ടെത്താൻ നിങ്ങളുടെ വിശദാംശങ്ങൾ പൂരിപ്പിക്കുക.",
+    scholarshipCheckerFailureTitle: 'സ്കോളർഷിപ്പുകളൊന്നും കണ്ടെത്തിയില്ല',
+    scholarshipCheckerFailureDesc: "നൽകിയിട്ടുള്ള വിശദാംശങ്ങൾ അനുസരിച്ച്, ഞങ്ങൾക്ക് ഇപ്പോൾ പൊരുത്തപ്പെടുന്ന സ്കോളർഷിപ്പുകളൊന്നും കണ്ടെത്താനായില്ല. നിങ്ങൾക്ക് നിങ്ങളുടെ മാനദണ്ഡങ്ങൾ ക്രമീകരിക്കാൻ ശ്രമിക്കുകയോ അല്ലെങ്കിൽ ഔദ്യോഗിക പോർട്ടലുകൾ നേരിട്ട് പരിശോധിക്കുകയോ ചെയ്യാം.",
     // Document Assistant
     docAssistantTitle: 'AI ഡോക്യുമെന്റ് അസിസ്റ്റന്റ്',
     docAssistantDescription: 'ആവശ്യമായ രേഖകളുടെ വ്യക്തിഗത ചെക്ക്‌ലിസ്റ്റ് ലഭിക്കുന്നതിന് സ്കോളർഷിപ്പ് വിശദാംശങ്ങൾ നൽകുക.',

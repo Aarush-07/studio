@@ -34,12 +34,7 @@ export default function AiAssistant() {
   const { language } = useLanguage();
   const langContent = content[language];
   
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      role: "assistant",
-      content: langContent.aiAssistantWelcome,
-    },
-  ]);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [recordingStatus, setRecordingStatus] = useState<RecordingStatus>("idle");
   const [micError, setMicError] = useState(false);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
@@ -50,7 +45,7 @@ export default function AiAssistant() {
 
   useEffect(() => {
     setMessages([{ role: "assistant", content: langContent.aiAssistantWelcome }]);
-  }, [language, langContent.aiAssistantWelcome]);
+  }, [langContent.aiAssistantWelcome]);
 
   useEffect(() => {
     if (micError) {

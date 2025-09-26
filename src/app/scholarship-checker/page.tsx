@@ -289,9 +289,9 @@ export default function ScholarshipCheckerPage() {
                     ) : (
                         <Alert className="max-w-md mx-auto">
                             <SearchX className="h-4 w-4" />
-                            <AlertTitle>No Scholarships Found</AlertTitle>
+                            <AlertTitle>{langContent.scholarshipCheckerFailureTitle}</AlertTitle>
                             <AlertDescription>
-                                Based on the details provided, we couldn't find any matching scholarships at the moment. You can try adjusting your criteria or check official portals directly.
+                                {langContent.scholarshipCheckerFailureDesc}
                             </AlertDescription>
                         </Alert>
                     )}
@@ -303,7 +303,3 @@ export default function ScholarshipCheckerPage() {
     </div>
   );
 }
-
-    
-
-    
