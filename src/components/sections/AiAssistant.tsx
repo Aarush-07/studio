@@ -41,6 +41,7 @@ export default function AiAssistant() {
     },
   ]);
   const [recordingStatus, setRecordingStatus] = useState<RecordingStatus>("idle");
+  const [micError, setMicError] = useState(false);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
 
@@ -50,6 +51,17 @@ export default function AiAssistant() {
   useEffect(() => {
     setMessages([{ role: "assistant", content: langContent.aiAssistantWelcome }]);
   }, [language, langContent.aiAssistantWelcome]);
+
+  useEffect(() => {
+    if (micError) {
+      toast({
+        variant: "destructive",
+        title: "Microphone Error",
+        description: "Could not access microphone. Please check your browser permissions and try again.",
+      });
+      setMicError(false); // Reset the error state
+    }
+  }, [micError, toast]);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -99,11 +111,7 @@ export default function AiAssistant() {
       setRecordingStatus("recording");
     } catch (error) {
       console.error("Error accessing microphone:", error);
-      toast({
-        variant: "destructive",
-        title: "Microphone Error",
-        description: "Could not access microphone. Please check your browser permissions and try again.",
-      });
+      setMicError(true);
     }
   };
 
