@@ -2,9 +2,10 @@
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Clock, Landmark, ShieldCheck, Layers } from "lucide-react";
+import { Clock, Landmark, ShieldCheck, Layers, Youtube } from "lucide-react";
 import { useLanguage } from '@/hooks/use-language';
 import { content } from '@/lib/language-content';
+import { Button } from "../ui/button";
 
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
   <h2 className="font-headline text-3xl font-bold text-center md:text-4xl">{children}</h2>
@@ -47,15 +48,13 @@ export default function Benefits() {
       <SectionDescription>
         {langContent.benefitsDescription}
       </SectionDescription>
-      <div className="mt-12 aspect-w-16 aspect-h-9">
-        <iframe 
-            className="w-full h-full rounded-lg shadow-xl"
-            src="https://www.youtube.com/embed/FcIAI3clCTs?loop=1&playlist=FcIAI3clCTs" 
-            title="YouTube video player" 
-            frameBorder="0" 
-            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-            allowFullScreen>
-        </iframe>
+      <div className="mt-8 text-center">
+        <Button size="lg" asChild>
+          <a href="https://youtu.be/FcIAI3clCTs" target="_blank" rel="noopener noreferrer">
+            <Youtube className="mr-2 h-5 w-5" />
+            Watch Video on YouTube
+          </a>
+        </Button>
       </div>
       <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         {benefits.map((benefit, index) => (
