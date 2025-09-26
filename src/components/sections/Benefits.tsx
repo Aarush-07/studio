@@ -47,6 +47,16 @@ export default function Benefits() {
       <SectionDescription>
         {langContent.benefitsDescription}
       </SectionDescription>
+      <div className="mt-12 aspect-w-16 aspect-h-9">
+        <iframe 
+            className="w-full h-full rounded-lg shadow-xl"
+            src="https://www.youtube.com/embed/FcIAI3clCTs" 
+            title="YouTube video player" 
+            frameBorder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowFullScreen>
+        </iframe>
+      </div>
       <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         {benefits.map((benefit, index) => (
           <Card key={index} className="text-center shadow-md hover:shadow-xl transition-shadow duration-300">
