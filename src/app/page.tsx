@@ -9,9 +9,11 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import AppIcon from './icon';
-import { LogIn, Info } from 'lucide-react';
+import { LogIn, Info, UserPlus } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { login } from './actions';
+import Link from 'next/link';
+import { Separator } from '@/components/ui/separator';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -96,6 +98,16 @@ export default function LoginPage() {
                 )}
               </Button>
             </form>
+            <Separator className="my-6" />
+            <div className="text-center">
+                <p className="text-sm text-muted-foreground mb-2">Don't have an account?</p>
+                <Button variant="outline" className="w-full" asChild>
+                  <Link href="/signup">
+                    <UserPlus className="mr-2 h-4 w-4" />
+                    Sign Up
+                  </Link>
+                </Button>
+              </div>
           </CardContent>
           <CardFooter>
             <Alert>
