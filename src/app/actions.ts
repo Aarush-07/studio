@@ -9,6 +9,28 @@ import { generatePosterImage as generatePosterImageFlow } from "@/ai/flows/gener
 import { generatePamphletImage as generatePamphletImageFlow } from "@/ai/flows/generate-pamphlet-image";
 
 
+export async function login(
+  username: string,
+  password?: string
+): Promise<{
+  success: boolean;
+  error?: string;
+}> {
+  if (!process.env.DEMO_USERNAME || !process.env.DEMO_PASSWORD) {
+    console.error("Demo credentials are not set in environment variables.");
+    return {
+      success: false,
+      error: "Server configuration error. Please contact the administrator.",
+    };
+  }
+
+  if (username === process.env.DEMO_USERNAME && password === process.env.DEMO_PASSWORD) {
+    return { success: true };
+  }
+
+  return { success: false, error: "Invalid username or password." };
+}
+
 export async function askAssistant(
   query: string,
   language: string

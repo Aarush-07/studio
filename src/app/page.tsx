@@ -11,6 +11,7 @@ import { useToast } from '@/hooks/use-toast';
 import AppIcon from './icon';
 import { LogIn, Info } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { login } from './actions';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -19,11 +20,10 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
 
-    // Basic validation
     if (!username || !password) {
       toast({
         variant: 'destructive',
@@ -34,22 +34,19 @@ export default function LoginPage() {
       return;
     }
 
-    // Mock login logic with security check
-    setTimeout(() => {
-      if (username === 'student' && password === 'AadhaarAware') {
-        // Simulate a successful login
-        console.log('Login successful for user:', username);
-        router.push('/home');
-      } else {
-        // Simulate a failed login
-        toast({
-          variant: 'destructive',
-          title: 'Login Failed',
-          description: 'Invalid username or password. Please try again.',
-        });
-        setIsLoading(false);
-      }
-    }, 1000);
+    const result = await login(username, password);
+
+    if (result.success) {
+      router.push('/home');
+    } else {
+      toast({
+        variant: 'destructive',
+        title: 'Login Failed',
+        description: result.error || 'Invalid username or password. Please try again.',
+      });
+    }
+    
+    setIsLoading(false);
   };
 
   return (
