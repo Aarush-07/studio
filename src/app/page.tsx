@@ -3,13 +3,14 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import AppIcon from './icon';
-import { LogIn } from 'lucide-react';
+import { LogIn, Info } from 'lucide-react';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -99,6 +100,16 @@ export default function LoginPage() {
               </Button>
             </form>
           </CardContent>
+          <CardFooter>
+            <Alert>
+              <Info className="h-4 w-4" />
+              <AlertTitle>Demo Credentials</AlertTitle>
+              <AlertDescription>
+                Username: <strong>student</strong><br />
+                Password: <strong>AadhaarAware</strong>
+              </AlertDescription>
+            </Alert>
+          </CardFooter>
         </Card>
       </div>
     </main>
