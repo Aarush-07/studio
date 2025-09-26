@@ -45,6 +45,7 @@ export async function transcribeAndAsk(
     return { success: false, error: "Audio data cannot be empty." };
   }
   try {
+    // First, transcribe the audio
     const transcriptionResult = await transcribeAudio({ audioDataUri });
     const query = transcriptionResult.transcription;
 
@@ -56,6 +57,7 @@ export async function transcribeAndAsk(
       };
     }
 
+    // Then, use the transcription to ask the assistant
     const assistantResult = await aadhaarDBTAssistant({ query, language });
     return {
       success: true,
@@ -70,6 +72,7 @@ export async function transcribeAndAsk(
     };
   }
 }
+
 
 export async function checkScholarshipEligibility(
   input: ScholarshipEligibilityInput

@@ -13,7 +13,7 @@ import { z } from 'genkit';
 
 const TranscribeAudioInputSchema = z.object({
   audioDataUri: z.string().describe(
-    "A chunk of audio to be transcribed, as a data URI. Expected format: 'data:audio/webm;base64,<encoded_data>'."
+    "An audio recording to be transcribed, as a data URI. Expected format: 'data:audio/webm;base64,<encoded_data>'."
   ),
 });
 export type TranscribeAudioInput = z.infer<typeof TranscribeAudioInputSchema>;
@@ -35,11 +35,11 @@ const transcribeAudioFlow = ai.defineFlow(
   },
   async (input) => {
     const { text } = await ai.generate({
-      // Use a model that supports webm directly
-      model: 'googleai/gemini-1.5-pro', 
+      // Using a model that's strong at transcription and supports various audio formats.
+      model: 'googleai/gemini-1.5-flash', 
       prompt: [
         {
-          text: `You are a transcription service. Transcribe the following audio accurately. Do not add any extra commentary, just provide the raw text transcription.`,
+          text: `You are a transcription service. Transcribe the following audio accurately. Provide only the raw text transcription without any additional commentary or formatting.`,
         },
         { media: { url: input.audioDataUri } },
       ],

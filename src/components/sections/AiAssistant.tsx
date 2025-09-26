@@ -75,7 +75,7 @@ export default function AiAssistant() {
   const handleStartRecording = async () => {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      mediaRecorderRef.current = new MediaRecorder(stream);
+      mediaRecorderRef.current = new MediaRecorder(stream, { mimeType: 'audio/webm' });
       audioChunksRef.current = [];
 
       mediaRecorderRef.current.ondataavailable = (event) => {
@@ -88,7 +88,9 @@ export default function AiAssistant() {
         reader.readAsDataURL(audioBlob);
         reader.onloadend = async () => {
           const base64Audio = reader.result as string;
-          await handleAudioSubmit(base64Audio);
+          if (base64Audio) {
+            await handleAudioSubmit(base64Audio);
+          }
         };
         stream.getTracks().forEach(track => track.stop());
       };
@@ -100,7 +102,7 @@ export default function AiAssistant() {
       toast({
         variant: "destructive",
         title: "Microphone Error",
-        description: "Could not access microphone. Please check your browser permissions.",
+        description: "Could not access microphone. Please check your browser permissions and try again.",
       });
     }
   };
@@ -115,38 +117,38 @@ export default function AiAssistant() {
   const handleAudioSubmit = async (audioDataUri: string) => {
     setMessages((prev) => [
       ...prev,
-      { role: "user", content: "🎤 Audio sent. Processing..." },
+      { role: "user", content: `🎤 ${langContent.aiAssistantCardTitle}...` },
       { role: "loading", content: "" },
     ]);
     
     const result = await transcribeAndAsk(audioDataUri, language);
 
-    if (result.success && result.answer) {
-      setMessages((prev) => {
-        const newMessages = [...prev];
-        newMessages[newMessages.length - 2] = {
+    setMessages((prev) => {
+      const newMessages = [...prev];
+      const userMessageIndex = newMessages.length - 2;
+      const loadingMessageIndex = newMessages.length - 1;
+
+      if (result.success && result.answer && result.transcription) {
+        newMessages[userMessageIndex] = {
           role: "user",
-          content: result.transcription || "Could not transcribe audio.",
+          content: result.transcription,
         };
-        newMessages[newMessages.length - 1] = {
+        newMessages[loadingMessageIndex] = {
           role: "assistant",
           content: result.answer,
         };
-        return newMessages;
-      });
-    } else {
-      setMessages((prev) => {
-        const newMessages = [...prev];
-        newMessages.splice(-2); // remove user placeholder and loading indicator
-        return newMessages;
-      });
-      toast({
-        variant: "destructive",
-        title: "Error",
-        description:
-          result.error || "An unknown error occurred. Please try again.",
-      });
-    }
+      } else {
+        // Remove user placeholder and loading indicator on failure
+        newMessages.splice(userMessageIndex, 2);
+        toast({
+          variant: "destructive",
+          title: "Error",
+          description: result.error || "An unknown error occurred. Please try again.",
+        });
+      }
+      return newMessages;
+    });
+
     setRecordingStatus("idle");
   }
 
@@ -163,34 +165,33 @@ export default function AiAssistant() {
 
     const result = await askAssistant(userInput, language);
 
-    if (result.success && result.answer) {
-      setMessages((prev) => {
+    setMessages((prev) => {
         const newMessages = [...prev];
-        newMessages[newMessages.length - 1] = {
-          role: "assistant",
-          content: result.answer as string,
-        };
+        const loadingMessageIndex = newMessages.length - 1;
+
+        if (result.success && result.answer) {
+            newMessages[loadingMessageIndex] = {
+            role: "assistant",
+            content: result.answer as string,
+            };
+        } else {
+            // Remove loading indicator on failure
+            newMessages.splice(loadingMessageIndex, 1);
+            toast({
+                variant: "destructive",
+                title: "Error",
+                description:
+                result.error || "An unknown error occurred. Please try again.",
+            });
+        }
         return newMessages;
-      });
-    } else {
-      setMessages((prev) => {
-         const newMessages = [...prev];
-        newMessages.pop(); // remove loading indicator
-        return newMessages;
-      });
-      toast({
-        variant: "destructive",
-        title: "Error",
-        description:
-          result.error || "An unknown error occurred. Please try again.",
-      });
-    }
+    });
   }
 
   const MicButton = () => {
     if (recordingStatus === "recording") {
       return (
-        <Button size="icon" onMouseUp={handleStopRecording} onTouchEnd={handleStopRecording} className="bg-red-500 hover:bg-red-600">
+        <Button size="icon" onClick={handleStopRecording} className="bg-red-500 hover:bg-red-600">
           <MicOff className="h-4 w-4" />
           <span className="sr-only">Stop Recording</span>
         </Button>
@@ -205,7 +206,7 @@ export default function AiAssistant() {
       );
     }
     return (
-      <Button size="icon" onMouseDown={handleStartRecording} onTouchStart={handleStartRecording}>
+      <Button size="icon" type="button" onClick={handleStartRecording}>
         <Mic className="h-4 w-4" />
         <span className="sr-only">Record Audio</span>
       </Button>
@@ -287,7 +288,7 @@ export default function AiAssistant() {
                         <FormItem className="flex-1">
                           <FormControl>
                             <Input
-                              placeholder={recordingStatus === 'recording' ? 'Recording... Release to send.' : langContent.aiAssistantPlaceholder}
+                              placeholder={recordingStatus === 'recording' ? 'Recording... click mic to stop.' : langContent.aiAssistantPlaceholder}
                               {...field}
                               disabled={isLoading}
                               autoComplete="off"
@@ -296,7 +297,7 @@ export default function AiAssistant() {
                         </FormItem>
                       )}
                     />
-                    <Button type="submit" size="icon" disabled={isLoading || !!form.watch('prompt') === false}>
+                    <Button type="submit" size="icon" disabled={isLoading || !form.watch('prompt')}>
                         <SendHorizonal className="h-4 w-4" />
                       <span className="sr-only">Send</span>
                     </Button>
