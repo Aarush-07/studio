@@ -33,12 +33,21 @@ export default function LoginPage() {
       return;
     }
 
-    // Mock login logic
-    // In a real app, you'd call an authentication API here
+    // Mock login logic with security check
     setTimeout(() => {
-      // Simulate a successful login
-      console.log('Login successful for user:', username);
-      router.push('/home');
+      if (username === 'student' && password === 'AadhaarAware') {
+        // Simulate a successful login
+        console.log('Login successful for user:', username);
+        router.push('/home');
+      } else {
+        // Simulate a failed login
+        toast({
+          variant: 'destructive',
+          title: 'Login Failed',
+          description: 'Invalid username or password. Please try again.',
+        });
+        setIsLoading(false);
+      }
     }, 1000);
   };
 
