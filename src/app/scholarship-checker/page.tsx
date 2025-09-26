@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/componentsui/select';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 import { ExternalLink, Loader2, Sparkles, ArrowLeft, SearchX } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
@@ -303,3 +303,7 @@ export default function ScholarshipCheckerPage() {
     </div>
   );
 }
+
+    
+
+    
